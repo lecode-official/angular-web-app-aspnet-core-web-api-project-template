@@ -6,7 +6,7 @@ Copier asks questions **in declaration order**, and a question may only referenc
 
 ## Types and Validation
 
-Every question is declared with `type: str`, and none restricts its answer to a list of `choices`. Every question accepts free text, and its `validator` rejects an answer that would break the generated project, with a message that says what is allowed.
+Every question is declared with `type: str`. Only `license` restricts the answer to a list of `choices`. Every other question accepts free text, and its `validator` rejects an answer that would break the generated project, with a message that says what is allowed.
 
 An answer ends up in file names, C# and TypeScript code, HTML, XML, JSON, YAML, Markdown and Python strings. Rather than escaping every answer for every format it lands in, the validators only allow characters that are safe in all of them. Each validator uses the `regex_search` filter of the `jinja2_ansible_filters` extension, which Copier always loads, so none of them costs a `--trust`.
 
@@ -28,13 +28,13 @@ The `product_slug` default lowercases the product name and turns every run of ch
 
 ## Authorship
 
-| Question           | Default          | Validation                                                                                                 | Feeds        |
-| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | ------------ |
-| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet. |
-| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | Nothing yet. |
-| `copyright_year`   | the current year | Exactly four digits.                                                                                       | Nothing yet. |
-| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet. |
-| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | Nothing yet. |
+| Question           | Default          | Validation                                                                                                 | Feeds                                                        |
+| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet.                                                 |
+| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | The license text, for the licenses that take a substitution. |
+| `copyright_year`   | the current year | Exactly four digits.                                                                                       | The same place.                                              |
+| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet.                                                 |
+| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | Nothing yet.                                                 |
 
 The maintainer's name and URL are meant to be written into a Markdown link, `[name](url)`, which is why the name may not contain square brackets and the URL may not contain parentheses. `author` follows the same rule as `maintainer_name`, because it is that question's default.
 
@@ -50,6 +50,20 @@ The `copyright_year` default is rendered as `[[ '%Y' | strftime ]]`, so it is al
 
 The branch names are limited to the characters Git allows in a branch name that are also safe in the YAML and JSON they end up in.
 
+## License
+
+| Question  | Default      | Validation            | Feeds               |
+| --------- | ------------ | --------------------- | ------------------- |
+| `license` | `UNLICENSED` | One of the `choices`. | The `LICENSE` file. |
+
+### `license`
+
+An SPDX identifier, which becomes the `LICENSE` file's content. See [licensing](licensing.md) — in particular for why only some of these take a copyright substitution.
+
+The default is `UNLICENSED`, a proprietary notice that reserves all rights, rather than the `LGPL-3.0-or-later` of the C# library project template. A web app is far more often proprietary than a library, and a project that is published as open source chooses its license deliberately, while a default that grants a license would publish the code of a project that never meant to.
+
+The choices are the C# library project template's, plus the GNU Affero General Public License, `AGPL-3.0-or-later` and `AGPL-3.0-only`. It is the GPL written for software that is used over a network: the GPL only obliges whoever distributes the software to share its source, and a web app is used without being distributed, so only the AGPL extends that obligation to whoever runs a modified version for others to use.
+
 ## Adding a Question
 
 1. Declare it in [`copier.yml`](../../copier.yml), **after** any question it references. Give it a `help` string. It is the only explanation a person rendering the template sees.
@@ -64,5 +78,6 @@ A question that only ever has one sensible answer, and is not expected to grow a
 ## Related
 
 - [Template structure](template-structure.md) — where the answers are recorded, and why that file lives inside the body.
+- [Licensing](licensing.md) — the `license` question in detail.
 - [Authoring](authoring.md) — using an answer in a template file.
 - [Rendering and updating](rendering-and-updating.md) — how recorded answers are replayed during an update.

@@ -6,7 +6,7 @@ This article covers spell checking at the root.
 
 [CSpell](https://cspell.org/) checks the template's own files against the root's [`.cspell.json`](../../.cspell.json). The template's documentation is written in American English only, so unlike a generated project, the root installs no further language dictionaries. It enables the keyword dictionaries of the languages the repository talks about, such as `csharp`, `python`, `bash` and `node`, plus a set of general technical dictionaries.
 
-It ignores `template/`, whose files are Jinja templates, and itself, because its `flagWords` would otherwise report it as full of spelling mistakes.
+It ignores `template/`, whose files are Jinja templates, `licenses/`, whose texts are verbatim, and itself, because its `flagWords` would otherwise report it as full of spelling mistakes.
 
 ## Running It
 
@@ -14,7 +14,7 @@ It ignores `template/`, whose files are Jinja templates, and itself, because its
 npm run lint:cspell
 ```
 
-The script checks the root's Markdown and [`copier.yml`](../../copier.yml), and the Python scripts under `scripts/` and `.github/scripts/` once there are any. The editor extension and the Claude Code hook check every file you open or edit, so a word in a configuration file is flagged there even though the script does not cover it.
+The script checks the root's Markdown, [`copier.yml`](../../copier.yml) and the Python scripts under [`scripts/`](../../scripts/), and under `.github/scripts/` once there are any. The editor extension and the Claude Code hook check every file you open or edit, so a word in a configuration file is flagged there even though the script does not cover it.
 
 ## Handling Findings
 

@@ -12,7 +12,7 @@ That decides what each side may talk about:
 - **The template's reasoning lives at the root.** Why a body file uses `| trim`, why a table has no placeholder in it, why a question is declared where it is: that goes into an article under [`docs/`](../README.md) or a comment in [`copier.yml`](../../copier.yml), never into the body.
 - **Never hide it in the body either.** An `[% if false %]` block is the workaround this layout exists to remove (see [template structure](../project-template/template-structure.md)). A Jinja comment, `[# … #]`, is no better: it disappears on render, but the line it stood on stays behind as an empty line, and the explanation is invisible to anyone reading the documentation.
 
-The same goes for links. A body file never links to anything outside `template/`, because a generated project has no `docs/` or `copier.yml` of its own, so the link breaks in every project rendered from it. When a body comment refers to an article, it refers to the generated project's own article.
+The same goes for links. A body file never links to anything outside `template/`, because a generated project has no `docs/`, `licenses/` or `copier.yml` of its own, so the link breaks in every project rendered from it. When a body comment refers to an article, it refers to the generated project's own article.
 
 ## Comments in Configuration Files
 
@@ -24,6 +24,14 @@ Both sides carry heavily commented configuration: the JSONC files ([`dprint.json
 - **A comment is filled to the 150-character limit**, and broken only where the next word would not fit (see [line length](line-length.md)).
 
 A root comment refers to an article by its path, as in `(see docs/project-template/template-structure.md)`. A body comment refers to the generated project's article instead, either by its title, as in `(see Dependency Management)`, or by its path inside the generated project.
+
+## Python Docstrings and Comments
+
+The root's [`scripts/`](../../scripts/) holds Python, written this way:
+
+- A module docstring explains what the script is for, who runs it and when, and why it exists.
+- Every function has a docstring with a one-line summary that starts with a third-person verb (`Downloads a text file.`), followed by `Args:`, `Returns:` and `Raises:` sections where they apply.
+- Docstrings are prose and end their sentences with periods. `#` comments follow the plain-comment rule, as everywhere else.
 
 ## Prose and Plain Comments
 
