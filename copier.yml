@@ -1,0 +1,186 @@
+# The Copier configuration for this template, a template for full-stack web apps with an Angular frontend and an ASP.NET Core web API; this file stays
+# at the repository root, outside the template body: Copier only ever looks for "copier.*" at the root of the cloned template and never recurses into
+# subdirectories, so a copy of this file inside "template/" would be silently ignored and, worse, copied into every generated project as an ordinary
+# file
+
+# The directory that holds the template body; everything outside it (this file, the repository's own README, AGENTS.md, docs, linter configuration,
+# and the vendored license texts) belongs to the template itself and is never copied into a generated project; this is what makes it possible to
+# document the template in the template, and to lint the template's own files with different settings than the files it generates
+_subdirectory: template
+
+# The oldest Copier version the template supports, the same as the C# library project template's: Copier 9.6.0 is the first release that passes
+# "_copier_operation" to the "_exclude" patterns below, but before 9.10.3, an update from a release that did not exclude a file yet deletes that file
+# instead of leaving it alone, which would happen to every file the template only creates that a later release starts to exclude
+_min_copier_version: "9.10.3"
+
+# By default, files that should be processed by the Jinja templating engine, which add the ".jinja" extension to the file name (in addition to the
+# original extension); unfortunately, many tools that are used during the development of this template do not work with the ".jinja" file extension,
+# e.g., dprint will interpret all files with the ".jinja" extension as HTML files and will throw an error (for Markdown) or will remove all
+# whitespaces (for JSON); by removing the file extension, Copier will process all files as Jinja templates (if it fails to read a file as a template,
+# e.g., if the file is a binary file, it will simply copy the file)
+_templates_suffix: ""
+
+# The default Jinja delimiters ("{{ }}", "{% %}", "{# #}") are remapped here, which this template requires: the Angular templates of the web app use
+# their own double-brace interpolation syntax, which has to pass through untouched, and so do the "${{ … }}" expressions of the GitHub Actions
+# workflows; the same delimiters are used by the other Copier templates, so that conventions and snippets stay copy-pasteable between them; as a
+# bonus, it also stops YAML/JSON formatters from mangling the delimiters (e.g., rewriting double braces into "{ { x } }")
+_envops:
+  block_start_string: "[%"
+  block_end_string: "%]"
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  comment_start_string: "[#"
+  comment_end_string: "#]"
+
+# Excludes some files and directories from being copied when a new project is created from the template; note that these patterns are matched against
+# the paths of the generated project, not against the paths in the template, so none of them carries a "template/" prefix; note also that defining
+# this key replaces Copier's defaults rather than extending them, and that the defaults are empty anyway whenever "_subdirectory" names a real
+# directory, since nothing outside that directory is reachable in the first place; the patterns follow the ".gitignore" syntax, so a pattern without a
+# leading slash matches at any depth: that is what the editor and operating system leftovers need, while the root-level directories and files are
+# anchored with a leading slash, because an unanchored "build" would also drop any nested directory of that name
+_exclude:
+  - "~*"
+  - .DS_Store
+  - Thumbs.db
+  - /TODO.md
+  - /build
+  - /coverage
+  - /coverage-report
+  - /node_modules
+  - /.venv
+
+  # The patterns that only apply to an update exclude the files that every project fills with its own content, and may also rename or delete, such as
+  # the read me; Copier creates them when a project is generated, but an update neither changes them nor creates them again, so a template change can
+  # neither conflict with a project's own content nor bring back a placeholder the project has replaced or deleted, and it only reaches a project
+  # through the update message and the migration guide; this replaces "_skip_if_exists", which re-creates a listed file that a project has deleted on
+  # every update; every pattern keeps exactly this form, on a line of its own, with the anchored path between "%]" and "[%", so that the continuous
+  # integration can read them to check that an update leaves the files alone; a placeholder in the path is read as "*"
+  - "[% if _copier_operation == 'update' %]/README.md[% endif %]"
+
+# The message shown after a project is generated; it only lists what has to happen before the first commit, so that the steps are written down in one
+# place, inside the project, where they stay readable after the terminal is closed
+_message_after_copy: |-
+  Generated [[ product_name ]]. Before the first commit, in the new project:
+
+    git init --initial-branch=[[ default_branch ]]
+
+# The message shown after a project is updated; a message cannot tell which version the project was updated from, because no variable holds it outside
+# of migrations, which would need "--trust", so the version-specific hints are worded for every project that updates from before a release, newest
+# first, and each release adds its own; the migration guide on GitHub covers every hint in detail
+_message_after_update: |-
+  Updated [[ product_name ]] to the newest version of the Angular web app and ASP.NET Core web API project template. After every update:
+
+  - Resolve the conflicts Copier left, as conflict markers in the files or as .rej files next to them.
+  - Read the template's changelog for every release since the previous update:
+    https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/CHANGELOG.md
+
+  Copier never updates the files a project fills with its own content, such as README.md. When one of them changed in the template, it is
+  listed below, so that it can be updated by hand.
+
+  The migration guide describes every step in detail, for every release:
+  https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/docs/project-template/migration-guide.md
+
+# Questions that Copier will ask upon project creation; the answers will be recorded in the ".copier-answers.yml" file; if the answers file already
+# exists, the questions will be answered automatically, which is helpful when an existing project is updated to the latest version of the template;
+# the questions are asked in the order they are declared here, and a question may only reference the answers of the questions above it
+
+# Every validator below uses "regex_search" from the "jinja2_ansible_filters" extension that Copier always loads, so none of them needs "--trust"; an
+# answer ends up in file names, C# and TypeScript code, HTML, XML, JSON, YAML, and Python strings, so the validators only allow characters that are
+# safe in all of them, instead of escaping every answer for every file format it lands in
+
+product_name:
+  type: str
+  help: >-
+    The human-readable name of the product (e.g., "Task Board"). It names the solution file, the projects, the web app, and the documentation website,
+    so it may contain spaces and dots, but only letters, digits, spaces, dots, hyphens, underscores, and plus signs.
+  validator: >-
+    [% if not product_name | regex_search('^[A-Za-z0-9]([A-Za-z0-9 ._+-]*[A-Za-z0-9+])?$') %]The product name must start with a letter or a digit,
+    must not end with a space, a dot, a hyphen, or an underscore, and may only contain letters, digits, spaces, dots, hyphens, underscores, and plus
+    signs.[% endif %]
+
+# The default turns every run of characters other than a lowercase letter or a digit into a single dash, so "Task Board 2.0" becomes "task-board-2-0"
+product_slug:
+  type: str
+  default: "[[ product_name | lower | regex_replace('[^a-z0-9]+', '-') | regex_replace('^-+|-+$', '') ]]"
+  help: A lowercase, dash-separated identifier used for the repository directory and for the root package name.
+  validator: >-
+    [% if not product_slug | regex_search('^[a-z0-9]+(-[a-z0-9]+)*$') %]The product slug may only contain lowercase letters and digits, separated by
+    single dashes.[% endif %]
+
+product_description:
+  type: str
+  help: >-
+    A single sentence describing the product. It is used for the read me, the package metadata, and the documentation website, so it must not
+    contain double quotes, backslashes, or the characters "<", ">", and "&".
+  validator: >-
+    [% if not product_description | trim %]The product description must not be empty.[% elif product_description | regex_search('["\\\\<>&]')
+    %]The product description must not contain double quotes, backslashes, or the characters "<", ">", and "&".[% endif %]
+
+author:
+  type: str
+  help: The author of the product, used for the package metadata.
+  validator: >-
+    [% if not author | trim %]The author must not be empty.[% elif author | regex_search('["\\\\<>&\\[\\]]') %]The author must not contain double
+    quotes, backslashes, square brackets, or the characters "<", ">", and "&".[% endif %]
+
+copyright_holder:
+  type: str
+  default: "[[ author ]]"
+  help: The copyright holder, used for the copyright notice in the project files and, for some licenses, in the license text itself.
+  validator: >-
+    [% if not copyright_holder | trim %]The copyright holder must not be empty.[% elif copyright_holder | regex_search('["\\\\<>&]') %]The copyright
+    holder must not contain double quotes, backslashes, or the characters "<", ">", and "&".[% endif %]
+
+# The default is the year the project is generated in; "strftime" comes from the "jinja2_ansible_filters" extension that Copier always loads, so it
+# needs no "--trust"; an update reuses the recorded answer, so the year a project's copyright notice starts at never moves after generation
+copyright_year:
+  type: str
+  default: "[[ '%Y' | strftime ]]"
+  help: The year the copyright notice starts at.
+  validator: "[% if not copyright_year | regex_search('^[0-9]{4}$') %]The copyright year must be a four-digit year.[% endif %]"
+
+repository_url:
+  type: str
+  help: >-
+    The browse URL of the repository, without a trailing slash (e.g., "https://github.com/user-name/task-board"). The read me links to the
+    repository's workflows at this address, and the documentation website rewrites links that point outside of the documentation directory into
+    absolute URLs at it.
+  validator: >-
+    [% if not repository_url | regex_search('^https?://[^\\s"<>]*[^\\s"<>/]$') %]The repository URL must be an HTTP or HTTPS URL without spaces and
+    without a trailing slash.[% endif %]
+
+# Both branch names end up in the workflows, the editor settings, and the documentation, so they are limited to the characters Git allows in a branch
+# name that are also safe in YAML and JSON
+default_branch:
+  type: str
+  default: main
+  help: The branch that releases are cut from and that the documentation website is deployed from.
+  validator: >-
+    [% if not default_branch | regex_search('^[A-Za-z0-9]([A-Za-z0-9._/-]*[A-Za-z0-9])?$') or '..' in default_branch %]The default branch must be a
+    valid branch name made of letters, digits, dots, slashes, hyphens, and underscores.[% endif %]
+
+integration_branch:
+  type: str
+  default: development
+  help: >-
+    The long-lived branch that feature branches are merged into before a release is merged into the default branch. Like the default branch, it is
+    protected against commits through the editor's own Git user interface.
+  validator: >-
+    [% if not integration_branch | regex_search('^[A-Za-z0-9]([A-Za-z0-9._/-]*[A-Za-z0-9])?$') or '..' in integration_branch %]The integration branch
+    must be a valid branch name made of letters, digits, dots, slashes, hyphens, and underscores.[% elif integration_branch == default_branch %]The
+    integration branch must differ from the default branch.[% endif %]
+
+maintainer_name:
+  type: str
+  default: "[[ author ]]"
+  help: The person or team named in "SECURITY.md" and "CODE_OF_CONDUCT.md" as the contact for reports.
+  validator: >-
+    [% if not maintainer_name | trim %]The maintainer name must not be empty.[% elif maintainer_name | regex_search('["\\\\<>&\\[\\]]') %]The
+    maintainer name must not contain double quotes, backslashes, square brackets, or the characters "<", ">", and "&".[% endif %]
+
+maintainer_url:
+  type: str
+  help: A profile or contact URL for the maintainer, either an HTTP or HTTPS URL, or a "mailto:" link.
+  validator: >-
+    [% if not maintainer_url | regex_search('^(https?://|mailto:)[^\\s"<>()]+$') %]The maintainer URL must be an HTTP or HTTPS URL, or a "mailto:"
+    link, without spaces or parentheses.[% endif %]

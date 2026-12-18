@@ -1,3 +1,70 @@
-# Angular Web App & ASP.NET Core Web API Project Template
+# Angular Web App and ASP.NET Core Web API Project Template
 
-A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core Web API.
+A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project that contains nothing but its read me.
+
+The template shares its conventions, its tooling, and much of its documentation with the [C# library project template](https://github.com/lecode-official/csharp-library-project-template), and the two are kept in step wherever they can be.
+
+## Generating a Project
+
+Install [Copier](https://copier.readthedocs.io/en/stable/#installation), then:
+
+```shell
+copier copy gh:lecode-official/angular-web-app-aspnet-core-web-api-project-template my-new-web-app
+```
+
+Copier asks a handful of questions and writes the rendered project into `my-new-web-app`. Every answer is validated, so an answer that would break the generated project is rejected with a message that says what is allowed. **No `--trust` flag is needed** — this template deliberately uses no tasks, no migrations and no Jinja extensions, so nothing runs on your machine during generation.
+
+## Updating a Project
+
+A project generated from this template records its answers in `.copier-answers.yml`, so it can pull in later template changes:
+
+```shell
+copier update
+```
+
+Copier re-renders the old and the new version of the template and applies the difference to your working tree, leaving conflicts for you to resolve. Commit your work first — `copier update` requires a clean working tree. Afterwards, Copier lists what to do by hand. Files that every project fills with its own content, such as the read me, are created once and never touched by an update.
+
+## How This Template Is Laid Out
+
+This repository is **not** itself a renderable project. It is split in two:
+
+```text
+.
+├── copier.yml          the questions and the Copier settings
+├── README.md           this file — the template's own documentation
+├── AGENTS.md           rules for working on the template
+├── CONTRIBUTING.md     how to contribute, next to CODE_OF_CONDUCT.md, SECURITY.md, and CONTRIBUTORS.md
+├── .github/            the template repository's own issue forms, pull request template, and Dependabot
+└── template/           ← the template body; only this is ever rendered
+```
+
+Everything outside `template/` belongs to the template itself and is never copied into a generated project. That split is the whole point: the template can be documented and linted in its own repository, with its own settings, without any of it ending up in a generated project.
+
+## Requirements
+
+- **Copier 9.10.3 or newer**, the floor `copier.yml` declares with `_min_copier_version`.
+- **Git and Node.js**, to work on the template's own files, with the formatter and the linters that check them.
+- **Betterleaks**, which `npm run lint` runs to scan the files for secrets.
+- **The GitHub CLI**, optionally, to run the scripts that set up a repository on GitHub.
+
+## Use of AI
+
+This template is developed with the help of AI, and that is disclosed rather than hidden. A project template is mostly boilerplate — configuration files, workflows, scaffolding, and the documentation that explains them — and most of that boilerplate was produced with AI. What was not delegated is every decision about the template: which tools it uses, which conventions it enforces, which questions it asks, and how a generated project is laid out. Each of those decisions was made by a human, and every change an AI produced was reviewed, verified by rendering the template, and, where necessary, rewritten before it was committed. Concretely, AI is used for:
+
+- **Boilerplate** — the configuration files, the workflows, the project scaffolding, and the sample code of the template body.
+- **Documentation** — writing and revising the documentation, the read me files, and the comments in the configuration files.
+- **Design assets** — drafting the placeholder logo, from which the final design was chosen and refined.
+- **Difficult bugs** — tracking down rendering and build problems where a second pair of eyes helps.
+- **Research and review** — researching tools and their configuration, and reviewing the template for inconsistencies. The resulting decisions are always made by a human.
+
+Every commit message states whether AI was involved and, if it was, what exactly the AI did. Such commits additionally carry a `Co-Authored-By` trailer for every AI model involved, naming the exact model and version, for example `Co-Authored-By: Claude Opus 5.5 Medium <noreply@anthropic.com>`, so that the extent of AI involvement, and what produced it, can be traced through the Git history. Commits without such a note were written entirely by hand.
+
+If you are contributing to the template yourself, see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the AI-assistance rules that apply to contributions.
+
+## Contributing
+
+Bug reports, feature requests, and changes to the template are all welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full process, including how AI-assisted contributions are handled, and [`SECURITY.md`](SECURITY.md) for reporting a vulnerability privately. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md), and everyone who has contributed is listed in [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+
+## License
+
+The template repository is licensed under the MIT license (see [`LICENSE`](LICENSE)). That license covers the template itself, not the projects generated from it.

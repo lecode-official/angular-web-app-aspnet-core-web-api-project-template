@@ -1,0 +1,29 @@
+{
+    "name": "angular-web-app-aspnet-core-web-api-project-template",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A Copier template for full-stack web apps with an Angular frontend and an ASP.NET Core web API.",
+    "type": "module",
+    "scripts": {
+        "format": "npx dprint fmt",
+        "lint:dprint": "npx dprint check \"**/*\"",
+        "lint:markdownlint": "npx markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\" \"!template/**\" \"!licenses/**\" \"!**/.venv/**\"",
+        "lint:cspell": "npx cspell lint --no-progress \"**/*.md\" \"copier.yml\" \"scripts/**/*.py\" \".github/scripts/**/*.py\"",
+        "lint:betterleaks": "betterleaks fs . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact --no-banner --no-color",
+        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks"
+    },
+    "devDependencies": {
+        "cspell": "10.7.0",
+        "dprint": "0.67.1",
+        "markdownlint-cli2": "0.24.2",
+        "markdownlint-rule-relative-links": "5.1.4",
+        "npm-run-all2": "9.1.0"
+    },
+    "packageManager": "npm@11.21.3",
+    "engines": {
+        "node": ">=26"
+    },
+    "allowScripts": {
+        "dprint@0.67.1": true
+    }
+}
