@@ -6,7 +6,7 @@ Guidance for AI assistants working on this Copier template. Humans should read t
 
 This repository is a [Copier](https://copier.readthedocs.io/) template that generates full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is **not** itself a web app, and it is not a renderable project either — it is split in two:
 
-- **The root** — `copier.yml`, this file, [`README.md`](README.md), the community files ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTORS.md`](CONTRIBUTORS.md)), [`docs/`](docs/README.md), and the linter configuration that checks *these* files. None of it is ever copied into a generated project.
+- **The root** — `copier.yml`, this file, [`README.md`](README.md), the community files ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTORS.md`](CONTRIBUTORS.md)), [`docs/`](docs/README.md), [`licenses/`](licenses/), [`scripts/`](scripts/), and the linter configuration that checks *these* files. None of it is ever copied into a generated project.
 - **[`template/`](template/)** — the template body. `copier.yml` sets `_subdirectory: template`, so this is the only directory Copier walks.
 
 Start from [docs/project-template/template-structure.md](docs/project-template/template-structure.md). That split is the single most important thing to understand before changing anything here.
@@ -18,7 +18,7 @@ The template is kept in step with the [C# library project template](https://gith
 - **Know which side of the split you are editing.** A change under `template/` changes every project generated from now on. A change at the root changes only this repository. Confusing the two is the mistake to watch for.
 - **The delimiters are remapped**: `[[ expression ]]`, `[% block %]`, `[# comment #]`. Plain `{{ }}` is literal text in a template file, which is what lets the Angular templates keep their interpolations, and the GitHub Actions workflows their `${{ … }}` expressions, unescaped ([docs/project-template/authoring.md](docs/project-template/authoring.md)).
 - **Never add an `[% if false %]` block.** It is the workaround this layout exists to remove — documentation about the template belongs at the root, not hidden inside the body. `grep -rn "if false" template/` returning nothing is a check worth keeping.
-- **Never introduce an unsafe feature.** `_tasks`, `_migrations` and `_jinja_extensions` all force every consumer to render with `--trust`. If `copier copy` starts demanding `--trust`, something regressed.
+- **Never introduce an unsafe feature.** `_tasks`, `_migrations` and `_jinja_extensions` all force every consumer to render with `--trust`. The license handling deliberately uses a Jinja `include` instead, precisely to avoid that ([docs/project-template/licensing.md](docs/project-template/licensing.md)). If `copier copy` starts demanding `--trust`, something regressed.
 - **Follow the conventions of the side you are on.** Root files follow [docs/conventions/](docs/conventions/README.md). Body files follow the generated project's own conventions to the letter, plus what [docs/conventions/](docs/conventions/README.md) adds about writing them as templates.
 - **Verify by rendering, not only by linting.** No linter in this repository checks the body, and no hook fires when you edit it. A file can be valid as a template and broken once rendered ([docs/conventions/testing.md](docs/conventions/testing.md)).
 - **Run `npm run lint` before finishing.** It checks this repository's own files, not the body's.
@@ -30,6 +30,7 @@ The template is kept in step with the [C# library project template](https://gith
 
 - **The two-level layout, or anything about how Copier walks this repository** → [docs/project-template/template-structure.md](docs/project-template/template-structure.md).
 - **Adding, changing, or removing a question or its validator** → [docs/project-template/questions.md](docs/project-template/questions.md).
+- **Anything touching `LICENSE` or `licenses/`** → [docs/project-template/licensing.md](docs/project-template/licensing.md). Check its table before substituting anything into a license text.
 - **Adding a file to the body, or verifying a change** → [docs/project-template/authoring.md](docs/project-template/authoring.md) and [docs/conventions/testing.md](docs/conventions/testing.md).
 - **What a consumer does with the template, the files an update leaves alone, or the messages after copying and updating** → [docs/project-template/rendering-and-updating.md](docs/project-template/rendering-and-updating.md).
 - **What a project does by hand when it updates to a release** → [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md).
@@ -55,8 +56,9 @@ The template is kept in step with the [C# library project template](https://gith
 
 **This is important.** A change here is not done until the documentation reflects it:
 
-- The documentation describes the template as it is, not as it is planned. A change that adds something the C# library project template's documentation already covers, such as the licenses, the generated project's documentation, or the continuous integration, brings that documentation over in the same change, verbatim wherever it applies, together with the links and the routes above that point to it.
+- The documentation describes the template as it is, not as it is planned. A change that adds something the C# library project template's documentation already covers, such as the generated project's documentation, or the continuous integration, brings that documentation over in the same change, verbatim wherever it applies, together with the links and the routes above that point to it.
 - A new or changed question, default, or validator updates the tables in [docs/project-template/questions.md](docs/project-template/questions.md), including its validation rule and what it feeds.
+- A new license updates the table in [docs/project-template/licensing.md](docs/project-template/licensing.md) **and** `scripts/refresh-licenses.py`.
 - A change that a generated project has to carry over by hand, such as a change to the read me or to another file the template only creates, adds a hint to `_message_after_update` in `copier.yml` and a step to the release's section of [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md), as [writing the update message](docs/project-template/rendering-and-updating.md#writing-the-update-message) describes.
 - A new or changed `_exclude` pattern that only applies to an update updates the list in [docs/project-template/rendering-and-updating.md](docs/project-template/rendering-and-updating.md#files-the-template-only-creates).
 - A change to a Dependabot configuration updates [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md). A new ecosystem in a Dependabot configuration gets its own `Dependabot:` label, in both the GitHub workflow article and the label script of the development setup.

@@ -4,11 +4,12 @@ This article covers code formatting, which is owned entirely by [dprint](https:/
 
 ## The Root's Configuration
 
-The root's [`dprint.json`](../../dprint.json) formats the template's own files: Markdown, JSON, YAML and TOML. It has no plugin for C#, TypeScript, HTML or XML, because the root has no such files.
+The root's [`dprint.json`](../../dprint.json) formats the template's own files: Markdown, JSON, YAML and TOML. It has no plugin for C#, TypeScript, HTML or XML, because the root has no such files, and nothing at the root formats Python, so the scripts under [`scripts/`](../../scripts/) are kept tidy by hand.
 
-It excludes two things:
+It excludes three things:
 
 - **`template/`**, because the files in it are Jinja templates rather than valid documents of their own type. Formatting them here would mangle them, or fail on them outright.
+- **`licenses/`**, because the vendored license texts are verbatim copies of upstream documents.
 - **The lock files**, whose formatting belongs to the tool that writes them.
 
 ## Running It

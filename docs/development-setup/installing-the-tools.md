@@ -39,6 +39,10 @@ Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanni
 
 Rendering the template needs [Copier](https://copier.readthedocs.io/en/stable/#installation), at least the version `_min_copier_version` in [`copier.yml`](../../copier.yml) names. Install it as an isolated command-line tool rather than into a project's Python environment, for example with `pipx install copier` or `uv tool install copier`.
 
+## Python
+
+[`scripts/refresh-licenses.py`](../../scripts/refresh-licenses.py), which refreshes the vendored license texts, needs [Python](https://www.python.org/downloads/), and only its standard library.
+
 ## The GitHub CLI
 
 The [GitHub CLI](https://cli.github.com/), `gh`, is optional. It is only needed to run the scripts that work on GitHub directly, such as the ones in [setting up GitHub](setting-up-github.md), and it is a convenient way to create branches from issues and to open and merge pull requests (see [GitHub workflow](../conventions/github-workflow.md)). After installing it, sign in once:
