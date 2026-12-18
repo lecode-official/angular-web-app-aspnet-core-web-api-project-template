@@ -68,3 +68,4 @@ gh api --method PATCH 'repos/{owner}/{repo}' -f merge_commit_title=PR_TITLE -f m
 
 - [Installing the tools](installing-the-tools.md) — installing and signing in to the GitHub CLI.
 - [GitHub workflow](../conventions/github-workflow.md) — what the labels mean and how the settings are used.
+- [Setting up GitHub](../../template/docs/developer-manual/development-setup/setting-up-github.md) — the same setup for a generated project.

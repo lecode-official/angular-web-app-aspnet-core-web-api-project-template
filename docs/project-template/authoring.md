@@ -64,7 +64,8 @@ A placeholder breaks a URL in Markdown, since its spaces end the link: `<[[ repo
 
 1. Put it under [`template/`](../../template/), at the path it should have in the generated project.
 2. Use `[[ answer_name ]]` for anything project-specific. If the value is not a question yet, add one — see [questions](questions.md).
-3. Render and check.
+3. If it is a Markdown article, list it in the generated project's [documentation index](../../template/docs/README.md), and in the relevant section index. Both are hand-maintained.
+4. Render and check.
 
 ## Avoid Markdown Tables with Placeholders
 

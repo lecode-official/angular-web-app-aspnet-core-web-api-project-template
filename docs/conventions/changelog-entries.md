@@ -55,3 +55,4 @@ The message of a release tag repeats the release's list of changes, so the chang
 - [Commit messages](commit-messages.md) — the tag message that repeats a release's changes.
 - [Rendering and updating](../project-template/rendering-and-updating.md) — what a consumer does with a release.
 - [Migration guide](../project-template/migration-guide.md) — the steps by hand, release by release.
+- [Changelog](../../template/docs/developer-manual/conventions/changelog-entries.md) — the generated project's own changelog conventions.

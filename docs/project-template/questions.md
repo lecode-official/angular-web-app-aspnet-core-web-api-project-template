@@ -16,11 +16,11 @@ The body does not use every answer yet. An answer that feeds nothing is still as
 
 ## Naming
 
-| Question              | Default                     | Validation                                                                                                                                                                 | Feeds                                                                     |
-| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `product_name`        | —                           | Only letters, digits, spaces, dots, hyphens, underscores and plus signs. Starts with a letter or a digit, and does not end with a space, a dot, a hyphen or an underscore. | The title of the read me, and the messages after generating and updating. |
-| `product_slug`        | derived from `product_name` | Lowercase letters and digits in groups separated by single dashes, `^[a-z0-9]+(-[a-z0-9]+)*$`.                                                                             | Nothing yet.                                                              |
-| `product_description` | —                           | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                                                                                         | The read me.                                                              |
+| Question              | Default                     | Validation                                                                                                                                                                 | Feeds                                                                                                                   |
+| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `product_name`        | —                           | Only letters, digits, spaces, dots, hyphens, underscores and plus signs. Starts with a letter or a digit, and does not end with a space, a dot, a hyphen or an underscore. | The title of the read me and of the documentation, the community files, and the messages after generating and updating. |
+| `product_slug`        | derived from `product_name` | Lowercase letters and digits in groups separated by single dashes, `^[a-z0-9]+(-[a-z0-9]+)*$`.                                                                             | The clone directory in the article on installing the tools.                                                             |
+| `product_description` | —                           | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                                                                                         | The read me, the index of the documentation, and the index of the User Manual.                                          |
 
 The product name and the slug are deliberately separate, because the product name is a display name that ends up in file names with spaces, while the slug is a URL- and directory-safe identifier.
 
@@ -28,13 +28,13 @@ The `product_slug` default lowercases the product name and turns every run of ch
 
 ## Authorship
 
-| Question           | Default          | Validation                                                                                                 | Feeds                                                        |
-| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet.                                                 |
-| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | The license text, for the licenses that take a substitution. |
-| `copyright_year`   | the current year | Exactly four digits.                                                                                       | The same place.                                              |
-| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet.                                                 |
-| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | Nothing yet.                                                 |
+| Question           | Default          | Validation                                                                                                 | Feeds                                                                                  |
+| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | Nothing yet.                                                                           |
+| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | The license text, for the licenses that take a substitution.                           |
+| `copyright_year`   | the current year | Exactly four digits.                                                                                       | The same place.                                                                        |
+| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | `SECURITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTORS.md`, as the contact for reports. |
+| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | The same three files.                                                                  |
 
 The maintainer's name and URL are meant to be written into a Markdown link, `[name](url)`, which is why the name may not contain square brackets and the URL may not contain parentheses. `author` follows the same rule as `maintainer_name`, because it is that question's default.
 
@@ -42,19 +42,19 @@ The `copyright_year` default is rendered as `[[ '%Y' | strftime ]]`, so it is al
 
 ## Repository
 
-| Question             | Default       | Validation                                                                                                               | Feeds                                        |
-| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| `repository_url`     | —             | Starts with `http://` or `https://`, contains no whitespace, `"`, `<` or `>`, and does not end with a slash.             | Nothing yet.                                 |
-| `default_branch`     | `main`        | Letters, digits, dots, slashes, hyphens and underscores, starting and ending with a letter or a digit, and without `..`. | The `git init` in the message after copying. |
-| `integration_branch` | `development` | The same rule as `default_branch`, and different from `default_branch`.                                                  | Nothing yet.                                 |
+| Question             | Default       | Validation                                                                                                               | Feeds                                                                                                                             |
+| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `repository_url`     | —             | Starts with `http://` or `https://`, contains no whitespace, `"`, `<` or `>`, and does not end with a slash.             | The link to the security policy in the issue forms, and the remote in the first steps and in the article on installing the tools. |
+| `default_branch`     | `main`        | Letters, digits, dots, slashes, hyphens and underscores, starting and ending with a letter or a digit, and without `..`. | The `git init` in the message after copying, the first steps, and the Git and GitHub workflow.                                    |
+| `integration_branch` | `development` | The same rule as `default_branch`, and different from `default_branch`.                                                  | The first steps, and the Git and GitHub workflow.                                                                                 |
 
 The branch names are limited to the characters Git allows in a branch name that are also safe in the YAML and JSON they end up in.
 
 ## License
 
-| Question  | Default      | Validation            | Feeds               |
-| --------- | ------------ | --------------------- | ------------------- |
-| `license` | `UNLICENSED` | One of the `choices`. | The `LICENSE` file. |
+| Question  | Default      | Validation            | Feeds                                                                             |
+| --------- | ------------ | --------------------- | --------------------------------------------------------------------------------- |
+| `license` | `UNLICENSED` | One of the `choices`. | The `LICENSE` file, the read me, `CONTRIBUTING.md`, and the architecture article. |
 
 ### `license`
 

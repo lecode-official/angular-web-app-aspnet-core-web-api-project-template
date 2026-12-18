@@ -27,6 +27,8 @@ cd my-new-web-app
 git init --initial-branch=main
 ```
 
+Everything else is described in the generated project's own [first steps](../../template/docs/developer-manual/first-steps.md), which the message points to: publishing the project on GitHub and setting up its labels and its repository settings, and replacing the placeholder documentation. The steps live in the project, rather than in this article, so that they stay readable there after the terminal is closed.
+
 ## Updating a Project
 
 The generated project's `.copier-answers.yml` records which template and which version it came from, plus every answer. That is what makes an update possible:
@@ -81,7 +83,8 @@ It leaves a file you deleted deleted, even when the template changed that file.
 
 Some files every project fills with its own content. The template only provides a starting point for them:
 
-- `README.md` at the root of the project.
+- `README.md`, `CHANGELOG.md` and `CONTRIBUTORS.md` at the root of the project.
+- `docs/user-manual/README.md`, the index of the User Manual.
 
 Copier creates them when the project is generated, like any other file. An update then never touches them: it neither changes them nor creates them again. So a template change can neither conflict with the project's own content nor bring back a placeholder the project has replaced, renamed, or deleted.
 
