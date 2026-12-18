@@ -6,7 +6,7 @@ The template is never run as a program of its own. A vulnerability in it is some
 
 ## Supported Versions
 
-The template has a single maintained line of development. Only the most recent release receives security fixes, and a generated project picks them up with `copier update`. There is no long-term-support version to backport to.
+The template has a single maintained line of development. Only the most recent release receives security fixes, and a generated project picks them up with `copier update` (see [rendering and updating](docs/project-template/rendering-and-updating.md)). There is no long-term-support version to backport to.
 
 ## Reporting a Vulnerability
 
