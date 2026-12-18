@@ -49,20 +49,27 @@ _exclude:
   - /node_modules
   - /.venv
 
-  # The patterns that only apply to an update exclude the files that every project fills with its own content, and may also rename or delete, such as
-  # the read me; Copier creates them when a project is generated, but an update neither changes them nor creates them again, so a template change can
-  # neither conflict with a project's own content nor bring back a placeholder the project has replaced or deleted, and it only reaches a project
-  # through the update message and the migration guide; this replaces "_skip_if_exists", which re-creates a listed file that a project has deleted on
+  # The patterns that only apply to an update exclude the files that every project fills with its own content, and may also rename or delete: the
+  # read me, the changelog, the list of contributors, and the index of the User Manual; Copier creates them when a project is generated, but an update
+  # neither changes them nor creates them again, so a template change can neither conflict with a project's own content nor bring back a placeholder
+  # the project has replaced or deleted, and it only reaches a project through the update message and the migration guide (see
+  # docs/project-template/rendering-and-updating.md); this replaces "_skip_if_exists", which re-creates a listed file that a project has deleted on
   # every update; every pattern keeps exactly this form, on a line of its own, with the anchored path between "%]" and "[%", so that the continuous
   # integration can read them to check that an update leaves the files alone; a placeholder in the path is read as "*"
   - "[% if _copier_operation == 'update' %]/README.md[% endif %]"
+  - "[% if _copier_operation == 'update' %]/CHANGELOG.md[% endif %]"
+  - "[% if _copier_operation == 'update' %]/CONTRIBUTORS.md[% endif %]"
+  - "[% if _copier_operation == 'update' %]/docs/user-manual/README.md[% endif %]"
 
-# The message shown after a project is generated; it only lists what has to happen before the first commit, so that the steps are written down in one
-# place, inside the project, where they stay readable after the terminal is closed
+# The message shown after a project is generated; it only lists what has to happen before the first commit, and points to the generated project's
+# first steps article for everything else, so that the steps are written down in one place, inside the project, where they stay readable after the
+# terminal is closed (see docs/project-template/rendering-and-updating.md)
 _message_after_copy: |-
   Generated [[ product_name ]]. Before the first commit, in the new project:
 
     git init --initial-branch=[[ default_branch ]]
+
+  Everything else, from setting up GitHub to replacing the placeholders, is described in docs/developer-manual/first-steps.md.
 
 # The message shown after a project is updated; a message cannot tell which version the project was updated from, because no variable holds it outside
 # of migrations, which would need "--trust", so the version-specific hints are worded for every project that updates from before a release, newest

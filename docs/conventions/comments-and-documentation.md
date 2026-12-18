@@ -45,6 +45,7 @@ Whatever the kind, a comment explains a non-obvious *why*: a hidden constraint, 
 ## Where an Article Goes
 
 - **An article about the template** goes under the root's [`docs/`](../README.md), in the section it belongs to, and is listed in [`docs/README.md`](../README.md), in its section's `README.md`, and in the root [`README.md`](../../README.md).
+- **An article for the generated project** goes under [`template/docs/`](../../template/docs/README.md), and is listed in the generated project's documentation index, and its section index (see [authoring](../project-template/authoring.md#adding-a-file-to-the-body)).
 
 ## Related
 

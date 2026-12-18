@@ -1,0 +1,40 @@
+# First Steps
+
+This article covers what to do once, right after [[ product_name ]] was generated from the Angular web app and ASP.NET Core web API project template: turning it into a repository, publishing it on GitHub, and replacing what the template only provides as a placeholder. The message Copier shows after generating the project lists only the first of these steps. This article covers all of them, in the order they are best done in.
+
+## Creating the Repository
+
+The generated project is complete, but it is not a Git repository yet. Install the [tools](development-setup/installing-the-tools.md) first, then, in the root of the project:
+
+```shell
+git init --initial-branch=[[ default_branch ]]
+```
+
+## Publishing It on GitHub
+
+Create an empty repository on GitHub at <[[ repository_url ]]>, without a read me, a license, or a `.gitignore`, since the project brings its own. Then [set it up](development-setup/setting-up-github.md), with its labels and its repository settings, **before** the first push, so that the issue forms find the labels they preset.
+
+Then push the project, and create the integration branch next to the default branch (see [Git workflow](conventions/git-workflow.md#the-branches)):
+
+```shell
+git remote add origin [[ repository_url ]]
+git push --set-upstream origin [[ default_branch ]]
+git switch --create [[ integration_branch ]]
+git push --set-upstream origin [[ integration_branch ]]
+```
+
+## Replacing the Placeholders
+
+The template provides a few things that only exist so that the project works on day one. Replace them with the real thing:
+
+- **The documentation.** The index of the [User Manual](../user-manual/README.md) only says what it is for. Rewrite it for the people who use [[ product_name ]].
+
+## What to Read First
+
+- [Architecture](architecture.md) — where things live in the repository.
+- [Contributing](contribution-guide.md) — the process every change goes through.
+- [Conventions](conventions/README.md) — how the documentation and the Git history are written.
+
+## Related
+
+- [Development setup](development-setup/README.md) — installing the tools, and setting up GitHub.

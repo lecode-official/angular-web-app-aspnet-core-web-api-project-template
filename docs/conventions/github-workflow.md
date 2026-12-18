@@ -1,6 +1,6 @@
 # GitHub Workflow
 
-This article covers what GitHub adds on top of the [Git workflow](git-workflow.md) in this repository: issues, their titles, labels, milestones, pull requests, and releases. It is the same as the GitHub workflow of the C# library project template, except for the examples. The Git workflow says how a change travels from a work branch into a release. This article says how that journey is planned, tracked, and recorded on GitHub.
+This article covers what GitHub adds on top of the [Git workflow](git-workflow.md) in this repository: issues, their titles, labels, milestones, pull requests, and releases. It follows the generated project's [GitHub workflow](../../template/docs/developer-manual/conventions/github-workflow.md), and the two are the same except for the examples, the Dependabot pull requests, and what this article adds about a template. The Git workflow says how a change travels from a work branch into a release. This article says how that journey is planned, tracked, and recorded on GitHub.
 
 ## Issues
 
@@ -152,3 +152,4 @@ The GitHub Release is titled like the tag's release, `Release vX.Y.Z`, and its n
 - [Commit messages](commit-messages.md) — the rules for the merge message and the AI disclosure.
 - [Versioning](versioning.md) — creating the release tag and the GitHub Release.
 - [Changelog](changelog-entries.md) — the release's entry, which the GitHub Release repeats.
+- [GitHub workflow](../../template/docs/developer-manual/conventions/github-workflow.md) — the same rules, as the generated project states them.

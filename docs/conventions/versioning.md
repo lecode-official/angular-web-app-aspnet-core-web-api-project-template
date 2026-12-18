@@ -52,3 +52,4 @@ After the release pull request is merged, `development` is fast-forwarded to `ma
 - [GitHub workflow](github-workflow.md) — the release issue, the release pull request, and the milestone.
 - [Commit messages](commit-messages.md) — the tag message rules.
 - [Git workflow](git-workflow.md) — what a tag is, bringing `development` back in step after a release, and who creates the tag.
+- [Versioning](../../template/docs/developer-manual/conventions/versioning.md) — the generated project's own versioning rules.

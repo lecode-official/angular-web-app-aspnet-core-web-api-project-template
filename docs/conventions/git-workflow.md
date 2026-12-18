@@ -1,6 +1,6 @@
 # Git Workflow
 
-This article covers how this repository uses Git: its branches and their names, keeping a branch up to date, tags, and who runs which Git commands, and why. It applies to everyone, but the last part matters most for AI assistants, which can otherwise commit a change before anyone has looked at it.
+This article covers how this repository uses Git: its branches and their names, keeping a branch up to date, tags, and who runs which Git commands, and why. It follows the generated project's [Git workflow](../../template/docs/developer-manual/conventions/git-workflow.md) and adds what is different about a template. It applies to everyone, but the last part matters most for AI assistants, which can otherwise commit a change before anyone has looked at it.
 
 ## The Branches
 
@@ -104,3 +104,4 @@ Render into a directory outside the repository, such as `/tmp/render-test`, so t
 - [GitHub workflow](github-workflow.md) — the issues, labels, milestones, and pull requests around a branch, and the GitHub Release around a tag.
 - [Versioning](versioning.md) — the version number and creating the release tag.
 - [Changelog](changelog-entries.md) — the release's entry, which the tag message repeats.
+- [Git workflow](../../template/docs/developer-manual/conventions/git-workflow.md) — the same rules, as the generated project states them.

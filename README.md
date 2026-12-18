@@ -14,6 +14,8 @@ copier copy gh:lecode-official/angular-web-app-aspnet-core-web-api-project-templ
 
 Copier asks a handful of questions and writes the rendered project into `my-new-web-app`. Every answer is validated, so an answer that would break the generated project is rejected with a message that says what is allowed. **No `--trust` flag is needed** — this template deliberately uses no tasks, no migrations and no Jinja extensions, so nothing runs on your machine during generation.
 
+Afterwards, Copier lists what to do before the first commit: create the Git repository. Everything else, from setting up GitHub to replacing the placeholders, is described in the generated project's own [first steps](template/docs/developer-manual/first-steps.md).
+
 See [rendering and updating](docs/project-template/rendering-and-updating.md) for the full walkthrough, and [questions](docs/project-template/questions.md) for what each question means.
 
 ## Updating a Project

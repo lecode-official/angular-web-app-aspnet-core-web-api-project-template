@@ -11,3 +11,4 @@ Working on the template's own files needs only Git, Node.js, and Betterleaks. Ve
 ## Related
 
 - [Tooling](../tooling/README.md) — what each installed tool does.
+- [Development setup](../../template/docs/developer-manual/development-setup/README.md) — the same setup for a generated project.
