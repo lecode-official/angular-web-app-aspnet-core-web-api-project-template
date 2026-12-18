@@ -14,6 +14,8 @@ copier copy gh:lecode-official/angular-web-app-aspnet-core-web-api-project-templ
 
 Copier asks a handful of questions and writes the rendered project into `my-new-web-app`. Every answer is validated, so an answer that would break the generated project is rejected with a message that says what is allowed. **No `--trust` flag is needed** — this template deliberately uses no tasks, no migrations and no Jinja extensions, so nothing runs on your machine during generation.
 
+See [rendering and updating](docs/project-template/rendering-and-updating.md) for the full walkthrough, and [questions](docs/project-template/questions.md) for what each question means.
+
 ## Updating a Project
 
 A project generated from this template records its answers in `.copier-answers.yml`, so it can pull in later template changes:
@@ -22,7 +24,7 @@ A project generated from this template records its answers in `.copier-answers.y
 copier update
 ```
 
-Copier re-renders the old and the new version of the template and applies the difference to your working tree, leaving conflicts for you to resolve. Commit your work first — `copier update` requires a clean working tree. Afterwards, Copier lists what to do by hand. Files that every project fills with its own content, such as the read me, are created once and never touched by an update.
+Copier re-renders the old and the new version of the template and applies the difference to your working tree, leaving conflicts for you to resolve. Commit your work first — `copier update` requires a clean working tree. Afterwards, Copier lists what to do by hand, and the [migration guide](docs/project-template/migration-guide.md) covers it in detail, release by release. Files that every project fills with its own content, such as the read me, are created once and never touched by an update (see [rendering and updating](docs/project-template/rendering-and-updating.md#files-the-template-only-creates)).
 
 ## How This Template Is Laid Out
 
@@ -34,11 +36,26 @@ This repository is **not** itself a renderable project. It is split in two:
 ├── README.md           this file — the template's own documentation
 ├── AGENTS.md           rules for working on the template
 ├── CONTRIBUTING.md     how to contribute, next to CODE_OF_CONDUCT.md, SECURITY.md, and CONTRIBUTORS.md
+├── docs/               how the template works and how to change it
 ├── .github/            the template repository's own issue forms, pull request template, and Dependabot
 └── template/           ← the template body; only this is ever rendered
 ```
 
-Everything outside `template/` belongs to the template itself and is never copied into a generated project. That split is the whole point: the template can be documented and linted in its own repository, with its own settings, without any of it ending up in a generated project.
+Everything outside `template/` belongs to the template itself and is never copied into a generated project. That split is the whole point, and [template structure](docs/project-template/template-structure.md) explains what it buys.
+
+## Documentation
+
+The [documentation index](docs/README.md) lists every article. It is split into four sections:
+
+- [Project template](docs/project-template/README.md) — the repository as a Copier template.
+  - [Template structure](docs/project-template/template-structure.md) — the two-level layout, and the four problems it solves.
+  - [Questions](docs/project-template/questions.md) — every question, what it feeds, and how to add one.
+  - [Rendering and updating](docs/project-template/rendering-and-updating.md) — generating a project, and keeping it in step with the template.
+  - [Migration guide](docs/project-template/migration-guide.md) — what a project does by hand when it updates, release by release.
+  - [Authoring](docs/project-template/authoring.md) — the delimiters, adding a file, and verifying a change.
+- [Development setup](docs/development-setup/README.md) — what to install and set up before working on the template.
+- [Conventions](docs/conventions/README.md) — how the files on both sides of the split are written, styled, named, committed, and released.
+- [Tooling](docs/tooling/README.md) — the formatter, the linters, the secret scanner, the editor setup, and the Claude Code hooks used to work on the template.
 
 ## Requirements
 
@@ -46,6 +63,8 @@ Everything outside `template/` belongs to the template itself and is never copie
 - **Git and Node.js**, to work on the template's own files, with the formatter and the linters that check them.
 - **Betterleaks**, which `npm run lint` runs to scan the files for secrets.
 - **The GitHub CLI**, optionally, to run the scripts that set up a repository on GitHub.
+
+The [development setup](docs/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
 
 ## Use of AI
 
@@ -57,7 +76,7 @@ This template is developed with the help of AI, and that is disclosed rather tha
 - **Difficult bugs** — tracking down rendering and build problems where a second pair of eyes helps.
 - **Research and review** — researching tools and their configuration, and reviewing the template for inconsistencies. The resulting decisions are always made by a human.
 
-Every commit message states whether AI was involved and, if it was, what exactly the AI did. Such commits additionally carry a `Co-Authored-By` trailer for every AI model involved, naming the exact model and version, for example `Co-Authored-By: Claude Opus 5.5 Medium <noreply@anthropic.com>`, so that the extent of AI involvement, and what produced it, can be traced through the Git history. Commits without such a note were written entirely by hand.
+Every commit message states whether AI was involved and, if it was, what exactly the AI did. Such commits additionally carry a `Co-Authored-By` trailer for every AI model involved, naming the exact model and version, for example `Co-Authored-By: Claude Opus 5.5 Medium <noreply@anthropic.com>`, so that the extent of AI involvement, and what produced it, can be traced through the Git history. Commits without such a note were written entirely by hand. See [commit messages](docs/conventions/commit-messages.md).
 
 If you are contributing to the template yourself, see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the AI-assistance rules that apply to contributions.
 
