@@ -49,16 +49,20 @@ _exclude:
   - /node_modules
   - /.venv
 
-  # The patterns that only apply to an update exclude the files that every project fills with its own content, and may also rename or delete: the
-  # read me, the changelog, the list of contributors, and the index of the User Manual; Copier creates them when a project is generated, but an update
-  # neither changes them nor creates them again, so a template change can neither conflict with a project's own content nor bring back a placeholder
-  # the project has replaced or deleted, and it only reaches a project through the update message and the migration guide (see
-  # docs/project-template/rendering-and-updating.md); this replaces "_skip_if_exists", which re-creates a listed file that a project has deleted on
-  # every update; every pattern keeps exactly this form, on a line of its own, with the anchored path between "%]" and "[%", so that the continuous
-  # integration can read them to check that an update leaves the files alone; a placeholder in the path is read as "*"
+  # The patterns that only apply to an update exclude the files that every project fills with its own content, and may also rename or delete: the read
+  # me, the changelog, the list of contributors, the index of the User Manual, and the logo with its files and the article that describes it; Copier
+  # creates them when a project is generated, but an update neither changes them nor creates them again, so a template change can neither conflict
+  # with a project's own content nor bring back a placeholder the project has replaced or deleted, and it only reaches a project through the update
+  # message and the migration guide (see docs/project-template/rendering-and-updating.md); this replaces "_skip_if_exists", which re-creates a listed
+  # file that a project has deleted on every update; every pattern keeps exactly this form, on a line of its own, with the anchored path between "%]"
+  # and "[%", so that the continuous integration can read them to check that an update leaves the files alone; a placeholder in the path is read as
+  # "*"
   - "[% if _copier_operation == 'update' %]/README.md[% endif %]"
   - "[% if _copier_operation == 'update' %]/CHANGELOG.md[% endif %]"
   - "[% if _copier_operation == 'update' %]/CONTRIBUTORS.md[% endif %]"
+  - "[% if _copier_operation == 'update' %]/design[% endif %]"
+  - "[% if _copier_operation == 'update' %]/docs/assets/images[% endif %]"
+  - "[% if _copier_operation == 'update' %]/docs/developer-manual/logo-design.md[% endif %]"
   - "[% if _copier_operation == 'update' %]/docs/user-manual/README.md[% endif %]"
 
 # The message shown after a project is generated; it only lists what has to happen before the first commit, and points to the generated project's
@@ -72,7 +76,7 @@ _message_after_copy: |-
 
   npm install writes package-lock.json. Commit it with the first commit, since every later install uses npm ci, which needs it.
 
-  Everything else, from setting up GitHub to replacing the placeholders, is described in docs/developer-manual/first-steps.md.
+  Everything else, from setting up GitHub to replacing the placeholder logo, is described in docs/developer-manual/first-steps.md.
 
 # The message shown after a project is updated; a message cannot tell which version the project was updated from, because no variable holds it outside
 # of migrations, which would need "--trust", so the version-specific hints are worded for every project that updates from before a release, newest
@@ -85,8 +89,8 @@ _message_after_update: |-
   - Read the template's changelog for every release since the previous update:
     https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/CHANGELOG.md
 
-  Copier never updates the files a project fills with its own content, such as README.md. When one of them changed in the template, it is
-  listed below, so that it can be updated by hand.
+  Copier never updates the files a project fills with its own content, such as README.md and the logo. When one of them changed in the
+  template, it is listed below, so that it can be updated by hand.
 
   The migration guide describes every step in detail, for every release:
   https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/docs/project-template/migration-guide.md

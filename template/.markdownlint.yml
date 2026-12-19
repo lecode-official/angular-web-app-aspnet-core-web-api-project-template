@@ -7,10 +7,12 @@ default: true
 # document, furthermore, many editors allow the auto-breaking of lines to fit the text inside the window, which is optimal for prose
 line-length: false
 
-# There are some inline-HTML tags that are allowed, although in general using HTML should be abstained from; <kbd> is for keyboard shortcuts
+# There are some inline-HTML tags that are allowed, although in general using HTML should be abstained from; <kbd> is for keyboard shortcuts, and
+# <img> aligns the logo with the title of the read me
 no-inline-html:
   allowed_elements:
     - kbd
+    - img
 
 # Checks that every relative link points to a file that exists, and that a link to a heading of another file, as in "article.md#section", points
 # to a heading that exists; external links are not checked, so that the linting stays fast and independent of the network; the rule is not built

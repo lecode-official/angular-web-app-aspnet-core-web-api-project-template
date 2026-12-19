@@ -1,6 +1,6 @@
 # Angular Web App and ASP.NET Core Web API Project Template
 
-A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project that contains nothing but its read me.
+A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project with its read me, its documentation, its community files, its formatting and linting, and a placeholder logo.
 
 The template shares its conventions, its tooling, and much of its documentation with the [C# library project template](https://github.com/lecode-official/csharp-library-project-template), and the two are kept in step wherever they can be.
 
@@ -91,4 +91,4 @@ Bug reports, feature requests, and changes to the template are all welcome. See 
 
 ## License
 
-The template repository is licensed under the MIT license (see [`LICENSE`](LICENSE)). That license covers the template itself, not the projects generated from it. A generated project gets the license chosen at render time, from the texts vendored in [`licenses/`](licenses/) — see [licensing](docs/project-template/licensing.md) for where each of those texts comes from and under what terms it is redistributed.
+The template repository is licensed under the MIT license (see [`LICENSE`](LICENSE)). That license covers the template itself, not the projects generated from it. A generated project gets the license chosen at render time, from the texts vendored in [`licenses/`](licenses/) — see [licensing](docs/project-template/licensing.md) for where each of those texts comes from and under what terms it is redistributed. The placeholder logo of a generated project contains the Angular logo, © Google LLC, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) instead (see [the Angular logo](docs/project-template/licensing.md#the-angular-logo-in-the-placeholder-logo)).

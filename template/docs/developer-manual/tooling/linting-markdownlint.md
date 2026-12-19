@@ -9,7 +9,7 @@ Markdown — including this documentation and [`README.md`](../../../README.md) 
 The configuration keeps the default rules and changes two things:
 
 - **Line length is off.** Prose is never hard-wrapped, so do not manually wrap a Markdown line (see [line length](../conventions/line-length.md) and [Markdown style](../conventions/markdown-style.md)).
-- **One inline-HTML element is allowed**: `kbd`, for keyboard shortcuts. Everything else is still reported, because inline HTML in Markdown should stay the exception.
+- **Two inline-HTML elements are allowed**: `kbd`, for keyboard shortcuts, and `img`, which the `README.md` uses to align the logo with its title. Everything else is still reported, because inline HTML in Markdown should stay the exception.
 
 ## The Pull Request Template
 

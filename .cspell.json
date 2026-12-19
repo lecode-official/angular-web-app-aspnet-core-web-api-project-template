@@ -81,6 +81,7 @@
 
     // A list of words that are not in the included default dictionary for American English; the list is kept in alphabetical order
     "words": [
+        "adev",
         "Anson",
         "aspnet",
         "choosealicense",
