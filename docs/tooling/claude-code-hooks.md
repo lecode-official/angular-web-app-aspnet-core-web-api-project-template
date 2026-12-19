@@ -1,6 +1,6 @@
 # Claude Code Hooks
 
-This article covers the Claude Code hooks in the root's [`.claude/settings.json`](../../.claude/settings.json), and which files reach them.
+This article covers the Claude Code hooks in the root's [`.claude/settings.json`](../../.claude/settings.json), which files reach them, and how they differ from the hooks the template body ships.
 
 ## What the Root's Hooks Do
 
@@ -22,13 +22,17 @@ Every hook ignores a file outside the repository, `"$CLAUDE_PROJECT_DIR"/*`, sin
 
 There is no `Stop` hook at the root, because the root has nothing to build.
 
-## Changing a Hook
+## The Body's Hooks
 
-When changing a hook:
+[`template/.claude/settings.json`](../../template/.claude/settings.json) is the **generated project's** hook configuration, and a template file like any other. It runs the same three tools with the generated project's own configuration files at its root, also needs `jq`, ignores files outside the project, and skips SVGs and `node_modules`.
+
+A change to it changes the hooks of every project generated from now on. It is described from the generated project's side in its [Claude Code hooks](../../template/docs/developer-manual/tooling/claude-code-hooks.md) article, and verified in a render, where the hooks actually run.
+
+When changing a hook on either side:
 
 - Filter by path first and act second, so that an irrelevant file exits fast.
 - Guard every tool invocation, so that a missing tool makes the hook a silent no-op.
-- Keep the hooks alike where they do the same job.
+- Keep the root's and the body's hooks alike where they do the same job, so that working on the template and working on a generated project feel the same.
 
 ## Project Instructions
 
@@ -38,3 +42,4 @@ Claude Code reads [`AGENTS.md`](../../AGENTS.md) as its project instructions fro
 
 - [Tooling](README.md) — the tools these hooks run.
 - [`AGENTS.md`](../../AGENTS.md) — the rules an assistant follows beyond what a hook can enforce.
+- [Claude Code hooks](../../template/docs/developer-manual/tooling/claude-code-hooks.md) — the generated project's hooks.

@@ -7,6 +7,7 @@ This section gives an overview of the tools used for development, including code
 3. [Markdown Linting (MarkdownLint)](linting-markdownlint.md)
 4. [Spell Checking (CSpell)](spell-checking-cspell.md)
 5. [Secret Scanning (Betterleaks)](secret-scanning-betterleaks.md)
+6. [Claude Code Hooks](claude-code-hooks.md)
 
 Installing the tools is covered by the [development setup](../development-setup/README.md).
 
@@ -49,7 +50,7 @@ Every script is mirrored as a Visual Studio Code task — see [editor integratio
 
 ## The Docs Are Linted Too
 
-This `docs/` tree is Markdown, so MarkdownLint and CSpell check it and dprint formats it. `README.md` is covered the same way. Keep every article passing all three.
+This `docs/` tree is Markdown, so MarkdownLint and CSpell check it and dprint formats it. `README.md` and `AGENTS.md` are covered the same way. Keep every article passing all three.
 
 ## Related
 

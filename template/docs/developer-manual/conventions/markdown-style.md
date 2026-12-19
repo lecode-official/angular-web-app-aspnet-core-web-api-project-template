@@ -1,6 +1,6 @@
 # Markdown Style
 
-This article covers the conventions for Markdown files (this documentation and `README.md`). Markdown linting itself is handled by MarkdownLint (see [MarkdownLint](../tooling/linting-markdownlint.md)). This is about the conventions on top.
+This article covers the conventions for Markdown files (this documentation, `README.md`, and `AGENTS.md`). Markdown linting itself is handled by MarkdownLint (see [MarkdownLint](../tooling/linting-markdownlint.md)). This is about the conventions on top.
 
 Markdown is the one place the [150-character line limit](line-length.md) does not apply: prose is never hard-wrapped.
 
@@ -26,11 +26,11 @@ When a name is intrinsically lowercase, it stays lowercase even as the first wor
 
 ## Code Spans for Identifiers, Paths, and File Names
 
-Wrap every identifier, file name, path, command, and code snippet in backticks, in prose everywhere — the documentation, `README.md`, and commit messages. Write `` `CHANGELOG.md` ``, `` `docs/developer-manual/README.md` ``, `` `git init` ``, not CHANGELOG.md, docs/developer-manual/README.md, git init. This keeps code visually distinct from surrounding prose and matches how links to source files are already written.
+Wrap every identifier, file name, path, command, and code snippet in backticks, in prose everywhere — the documentation, `README.md`, `AGENTS.md`, and commit messages. Write `` `CHANGELOG.md` ``, `` `docs/developer-manual/README.md` ``, `` `git init` ``, not CHANGELOG.md, docs/developer-manual/README.md, git init. This keeps code visually distinct from surrounding prose and matches how links to source files are already written.
 
 ## Punctuation
 
-- **Prefer a period over a semicolon.** Where a semicolon joins two full sentences, split them into two sentences with a period instead. This applies to all prose — the documentation and `README.md`.
+- **Prefer a period over a semicolon.** Where a semicolon joins two full sentences, split them into two sentences with a period instead. This applies to all prose — the documentation, `README.md`, and `AGENTS.md`.
 - **Use em and en dashes sparingly.** They fit a genuine aside or an abrupt break, not as a default connector. When a comma, a period, or parentheses reads just as well, use that instead.
 
 ## No Horizontal Rules

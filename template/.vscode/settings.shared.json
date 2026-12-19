@@ -61,7 +61,7 @@
         ".editorconfig": ".betterleaks.toml, .betterleaksignore, .copier-answers.yml, .cspell.json, .git-blame-ignore-revs, .gitattributes, .gitignore, .markdownlint.yml, .markdownlint-cli2.yaml, dprint.json",
         "launch.json": "launch.local.json, launch.shared.json",
         "package.json": ".nvmrc, package-lock.json",
-        "README.md": "CHANGELOG.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CONTRIBUTORS.md, LICENSE, SECURITY.md, TODO.md",
+        "README.md": "AGENTS.md, CHANGELOG.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CONTRIBUTORS.md, LICENSE, SECURITY.md, TODO.md",
         "settings.json": "settings.local.json, settings.shared.json",
         "tasks.json": "tasks.local.json, tasks.shared.json",
     },
