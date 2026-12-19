@@ -30,7 +30,7 @@ npm install
 
 This is the one time `npm install` is right in a generated project. The template ships no `package-lock.json`, so `npm ci` has nothing to install from yet, and `npm install` resolves the pinned dependencies and writes the lock file. [Dependency management](../conventions/dependency-management.md#no-lock-files-in-the-body) explains why the template does not ship it. **Commit the lock file with the first commit**, since every later install uses `npm ci`, which needs it.
 
-Everything else is described in the generated project's own [first steps](../../template/docs/developer-manual/first-steps.md), which the message points to: publishing the project on GitHub and setting up its labels and its repository settings, and replacing the placeholder documentation. The steps live in the project, rather than in this article, so that they stay readable there after the terminal is closed.
+Everything else is described in the generated project's own [first steps](../../template/docs/developer-manual/first-steps.md), which the message points to: publishing the project on GitHub and setting up its labels and its repository settings, and replacing the placeholder documentation and logo. The steps live in the project, rather than in this article, so that they stay readable there after the terminal is closed.
 
 ## Updating a Project
 
@@ -74,6 +74,8 @@ A change has to be carried over by hand whenever an update cannot apply it: a ch
 3. **Add the instructions** to the release's section of the [migration guide](migration-guide.md), `Migrate from vX.Y.Z to vX.Y.Z` with the previous and the upcoming release, and add the section first if it does not exist yet. Say what changed, why, and exactly how to carry it over, with the new content where it fits, such as a changed line, a command, or the file to copy from a fresh render.
 4. **Mention it in the changelog entry** of the change (see [changelog](../conventions/changelog-entries.md#writing-the-entries)).
 
+A change to the placeholder logo is the case that is easiest to miss, since nothing conflicts and nothing fails. A project that replaced the logo does not want the change, but a project that still uses the placeholder does, so the hint and the instructions are worded for the latter, as in `If the project still uses the placeholder logo, copy docs/assets/images/ from a fresh render.` The same goes for the logo design article.
+
 ## What an Update Will and Will Not Do
 
 It applies the *difference between two template versions*. So a template change that adds a file gives you that file, and a template change that edits a line you also edited gives you a conflict.
@@ -88,8 +90,9 @@ Some files every project fills with its own content. The template only provides 
 
 - `README.md`, `CHANGELOG.md` and `CONTRIBUTORS.md` at the root of the project.
 - `docs/user-manual/README.md`, the index of the User Manual.
+- The logo: its vector masters and their read me in `design/`, its copies in `docs/assets/images/`, and `docs/developer-manual/logo-design.md`, which describes it.
 
-Copier creates them when the project is generated, like any other file. An update then never touches them: it neither changes them nor creates them again. So a template change can neither conflict with the project's own content nor bring back a placeholder the project has replaced, renamed, or deleted.
+Copier creates them when the project is generated, like any other file. An update then never touches them: it neither changes them nor creates them again, and it does not add a new file under one of the directories either. So a template change can neither conflict with the project's own content nor bring back a placeholder the project has replaced, renamed, or deleted. A project that bakes its logo to PNG, for example, deletes the SVG copies of the placeholder for good (see the generated project's [logo design](../../template/docs/developer-manual/logo-design.md#replacing-the-placeholder)).
 
 The files are excluded from every update by `_exclude` patterns in [`copier.yml`](../../copier.yml) that only apply when `_copier_operation` is `update`. Copier passes `_copier_operation` since 9.6.0, but before 9.10.3, an update from a release that did not exclude a file yet deletes that file instead of leaving it alone, which is what would happen to every file that a later release starts to exclude. That is why the template needs Copier 9.10.3 or newer, like the C# library project template. Each of the patterns keeps the form `"[% if _copier_operation == 'update' %]/README.md[% endif %]"`, on a line of its own, with the anchored path between the two tags, so that a check can read them and fail if an update changes one of the files. A placeholder in the path is read as `*`. `_skip_if_exists` is not used, because it creates a listed file again on every update once a project has deleted it, which would leave a project no way to drop a read me or a placeholder it does not want.
 

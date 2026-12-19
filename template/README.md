@@ -1,10 +1,11 @@
-# [[ product_name ]]
+# <img src="docs/assets/images/header-logo-light.svg#gh-light-mode-only" alt="Logo" height="40" align="top"> <img src="docs/assets/images/header-logo-dark.svg#gh-dark-mode-only" alt="Logo" height="40" align="top"> [[ product_name ]]
 
 [[ product_description ]]
 
 ## Project Structure
 
 - **[`docs/`](docs/README.md)** — the project documentation. Start with [`docs/README.md`](docs/README.md).
+- **[`design/`](design/)** — logo and brand assets. See the [logo design](docs/developer-manual/logo-design.md) guide that governs them.
 
 ## Development
 
@@ -75,3 +76,5 @@ To report a security vulnerability, please do not open a public issue — see [`
 ## License
 
 [[ product_name ]] is licensed under `[[ license ]]`. The full text is in [`LICENSE`](LICENSE). **This is no legal advice and you should read the [license file](LICENSE) for more information.**
+
+The logo contains the Angular logo, © Google LLC, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) instead (see [attribution](design/README.md#attribution)).

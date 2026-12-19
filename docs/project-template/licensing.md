@@ -1,6 +1,6 @@
 # Licensing
 
-This article covers how a generated project's `LICENSE` file is produced, the rule that decides whether a copyright notice may be substituted into it, and the terms under which the vendored license texts are redistributed.
+This article covers how a generated project's `LICENSE` file is produced, the rule that decides whether a copyright notice may be substituted into it, the terms under which the vendored license texts are redistributed, and the license of the Angular logo in the placeholder logo.
 
 ## How the File Is Produced
 
@@ -72,6 +72,14 @@ The answer is an SPDX identifier, with one exception. Two things to know:
 - **`UNLICENSED` is not an SPDX identifier.** It is the identifier npm documents for a package that grants no license at all, and NuGet accepts it as an extension to the expression grammar. It is the right answer for a project that is not published as open source, which is why it is the default.
 - **`GPL-3.0`, `AGPL-3.0` and `LGPL-3.0` without a suffix are deprecated** SPDX identifiers, replaced by the `-only` and `-or-later` forms in SPDX 3.0. Only the current forms are offered, which is also why the SPDX data repository has no `text/GPL-3.0.txt` to vendor.
 
+## The Angular Logo in the Placeholder Logo
+
+The generated project's placeholder logo, in `template/design/` and `template/docs/assets/images/`, contains the Angular logo, © Google LLC. It is not covered by the MIT license of this repository, nor by the license a generated project chooses. The [Angular press kit](https://angular.dev/press-kit) provides it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which permits its use, adapted or not, as long as it is attributed: the creator and the copyright notice, the license with a link to it, the source, and whether it was changed.
+
+The attribution lives in the generated project, since that is where the logo is distributed and shown: in the Attribution section of [`template/design/README.md`](../../template/design/README.md), in a comment in each of the four SVG files, which can be copied around one by one, and in a sentence in the license section of the generated read me, next to which the logo appears. A change to the logo keeps all three, and a change that removes the Angular logo removes them with it.
+
+CC BY 4.0 licenses no trademark rights. Angular's brand guidelines allow the logo only in black, in white, or in its official gradients, so the placeholder uses the official gradient icon unchanged, only scaled and placed in the window. The SVG is the one Angular's own documentation uses, from `adev/shared-docs/pipeline/tutorials/common/src/assets/angular.svg` in the `angular/angular` repository, which matches the gradient icon of the press kit.
+
 ## Adding a License to the Choices
 
 1. Add the identifier to the `license` question's `choices` in [`copier.yml`](../../copier.yml).
@@ -84,3 +92,4 @@ The answer is an SPDX identifier, with one exception. Two things to know:
 - [Template structure](template-structure.md) — why the include can reach outside the rendered subdirectory.
 - [Questions](questions.md) — the `license`, `copyright_holder` and `copyright_year` questions.
 - [Dependency management](../conventions/dependency-management.md) — how the vendored texts are pinned.
+- [Logo design](../../template/docs/developer-manual/logo-design.md) — the generated project's placeholder logo, which contains the Angular logo.

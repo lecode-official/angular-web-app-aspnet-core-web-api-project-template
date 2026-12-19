@@ -36,6 +36,7 @@ git push --set-upstream origin [[ integration_branch ]]
 The template provides a few things that only exist so that the project works on day one. Replace them with the real thing:
 
 - **The documentation.** The index of the [User Manual](../user-manual/README.md) only says what it is for. Rewrite it for the people who use [[ product_name ]].
+- **The logo.** Every generated project ships a browser window with the Angular logo and C# in it as its mark, used in the read me. [Replacing the placeholder](logo-design.md#replacing-the-placeholder) lists the files and the steps.
 
 ## What to Read First
 
@@ -47,3 +48,4 @@ The template provides a few things that only exist so that the project works on 
 
 - [Development setup](development-setup/README.md) — installing the tools, and setting up GitHub.
 - [Dependency management](conventions/dependency-management.md) — why the template ships no lock file.
+- [Logo design](logo-design.md) — the logo that replaces the placeholder.
