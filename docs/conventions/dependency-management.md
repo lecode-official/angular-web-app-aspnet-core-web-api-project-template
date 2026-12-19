@@ -1,6 +1,6 @@
 # Dependency Management
 
-This article covers how dependencies are pinned on both sides of the split: the tools this repository uses on its own files, and the dependencies the template body hands to every generated project. It also covers how they are kept in step with the C# library project template.
+This article covers how dependencies are pinned on both sides of the split: the tools this repository uses on its own files, and the dependencies the template body hands to every generated project.
 
 ## Exact Versions, Never Ranges
 
@@ -24,7 +24,7 @@ The root needs very little, and all of it is pinned:
 - **`github-actions`**, for the actions of the root's own workflows. Its pull request updates both the commit SHA and the version in the comment.
 - **`npm`**, for the formatter and the linters in the root `package.json`.
 
-It does not reach into `template/`, whose dependencies are raised deliberately and verified by rendering. A root npm pull request is therefore never complete on its own. The root and the body run the same tool versions, and so does the C# library project template (see below), so mirror every version it raises in `template/package.json` in the same change, check that it matches that template's, update the `allowScripts` key of `dprint` in both files when its version changes, and render before merging.
+It does not reach into `template/`, whose dependencies are raised deliberately and verified by rendering. A root npm pull request is therefore never complete on its own. The root and the body run the same tool versions (see below), so mirror every version it raises in `template/package.json` in the same change, update the `allowScripts` key of `dprint` in both files when its version changes, and render before merging.
 
 ## The Body's Dependencies
 
@@ -46,10 +46,6 @@ The root and the body run the same tools on their Markdown, `dprint`, `markdownl
 
 The reason is that a root article and a body article are written to the same conventions, and a rule that behaves differently between two versions of a linter would let one side pass what the other rejects. Check both `package.json` files and both `dprint.json` files whenever you bump one of them.
 
-## Keep the Tools in Step with the C# Library Project Template
-
-Both sides run the same tools, in the same versions, as the two sides of the C# library project template, and they are raised together. So are the two pins of `scripts/refresh-licenses.py`, which vendors the license texts of both templates from the same sources. The reason is the same: the two templates share their conventions and much of their documentation, and a rule that behaves differently between two versions of a linter would let one template pass what the other rejects. Check the `package.json` and `dprint.json` files of all four sides whenever you bump one of them.
-
 ## Upgrading a Body Dependency
 
 1. Change the version in the template file.
@@ -69,7 +65,7 @@ Dependabot only covers the root's own actions and npm packages, and Dependabot p
 - **Betterleaks**, in the root's local action, with its checksum.
 - **The Node.js version** in `template/.nvmrc` and the `engines` of both `package.json` files.
 
-Each new version is raised in step with the C# library project template and as described in [upgrading a body dependency](#upgrading-a-body-dependency), its release notes read for anything that breaks, and the template rendered with it. A major release that needs more than a version bump gets an issue of its own instead.
+Each new version is raised as described in [upgrading a body dependency](#upgrading-a-body-dependency), its release notes read for anything that breaks, and the template rendered with it. A major release that needs more than a version bump gets an issue of its own instead.
 
 ## Related
 

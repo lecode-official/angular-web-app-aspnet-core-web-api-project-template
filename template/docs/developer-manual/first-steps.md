@@ -31,6 +31,10 @@ git switch --create [[ integration_branch ]]
 git push --set-upstream origin [[ integration_branch ]]
 ```
 
+## Setting up Visual Studio Code
+
+Visual Studio Code is optional, but the repository ships a configuration for it. [Setting up Visual Studio Code](development-setup/setting-up-visual-studio-code.md) covers installing it and its extensions.
+
 ## Replacing the Placeholders
 
 The template provides a few things that only exist so that the project works on day one. Replace them with the real thing:
@@ -46,6 +50,6 @@ The template provides a few things that only exist so that the project works on 
 
 ## Related
 
-- [Development setup](development-setup/README.md) — installing the tools, and setting up GitHub.
+- [Development setup](development-setup/README.md) — installing the tools, and setting up GitHub and Visual Studio Code.
 - [Dependency management](conventions/dependency-management.md) — why the template ships no lock file.
 - [Logo design](logo-design.md) — the logo that replaces the placeholder.

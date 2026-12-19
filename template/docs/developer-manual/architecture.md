@@ -21,5 +21,5 @@ The project is licensed under `[[ license ]]`, and [`LICENSE`](../../LICENSE) ca
 ## Related
 
 - [File and naming conventions](conventions/file-and-naming-conventions.md) — why the directories and the files are named the way they are.
-- [Tooling](tooling/README.md) — the linters and the code formatter.
+- [Tooling](tooling/README.md) — the linters, the code formatter, and the editor setup.
 - [Contributing](contribution-guide.md) — how to propose and submit changes.

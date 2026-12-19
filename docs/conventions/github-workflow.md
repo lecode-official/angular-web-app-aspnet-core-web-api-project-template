@@ -102,7 +102,7 @@ A pull request that is merged into `main` by mistake is brought back into `devel
 Before it is merged, it is reviewed like any other change:
 
 - **What changed.** Read the release notes of every dependency it raises, and note what the new versions change for the project, above all anything that breaks or that brings new findings.
-- **What has to change with it.** Check whether the documentation or anything else has to change in the same pull request. [Dependency management](dependency-management.md) lists what Dependabot cannot do on its own, such as keeping the root's tools in step with the C# library project template. Such a change is pushed to the pull request's branch.
+- **What has to change with it.** Check whether the documentation or anything else has to change in the same pull request. [Dependency management](dependency-management.md) lists what Dependabot cannot do on its own, such as keeping the body's tools in step with the root's. Such a change is pushed to the pull request's branch.
 - **The checks.** Continuous integration has to pass, like for every other pull request.
 
 It is then merged with a merge commit and a message written by hand, like every other pull request. Its body names the pull request alone, as in `Merged pull request #40.`, since there is no issue to resolve.

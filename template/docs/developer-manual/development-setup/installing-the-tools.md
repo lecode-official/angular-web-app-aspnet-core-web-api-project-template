@@ -58,9 +58,14 @@ The [GitHub CLI](https://cli.github.com/), `gh`, is optional. It is only needed 
 gh auth login
 ```
 
+## Visual Studio Code
+
+Visual Studio Code is the recommended editor, though not required. [Setting up Visual Studio Code](setting-up-visual-studio-code.md) covers installing it and its extensions.
+
 ## Related
 
 - [Setting up GitHub](setting-up-github.md) — the labels and the repository settings.
+- [Setting up Visual Studio Code](setting-up-visual-studio-code.md) — the editor and its extensions.
 - [Tooling](../tooling/README.md) — what each installed tool does.
 - [Dependency management](../conventions/dependency-management.md) — how these pinned versions are kept exact.
 - [Secret scanning (Betterleaks)](../tooling/secret-scanning-betterleaks.md) — what Betterleaks is needed for.

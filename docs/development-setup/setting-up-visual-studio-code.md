@@ -30,3 +30,4 @@ The dprint extension uses the repository's own `dprint`, which `npm ci` installs
 
 - [Installing the tools](installing-the-tools.md) — what the extensions run.
 - [Visual Studio Code integration](../tooling/editor-integration.md) — how the editor configuration works.
+- [Setting up Visual Studio Code](../../template/docs/developer-manual/development-setup/setting-up-visual-studio-code.md) — the same setup for a generated project.

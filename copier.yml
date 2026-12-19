@@ -8,9 +8,9 @@
 # document the template in the template, and to lint the template's own files with different settings than the files it generates
 _subdirectory: template
 
-# The oldest Copier version the template supports, the same as the C# library project template's: Copier 9.6.0 is the first release that passes
-# "_copier_operation" to the "_exclude" patterns below, but before 9.10.3, an update from a release that did not exclude a file yet deletes that file
-# instead of leaving it alone, which would happen to every file the template only creates that a later release starts to exclude
+# The oldest Copier version the template supports: Copier 9.6.0 is the first release that passes "_copier_operation" to the "_exclude" patterns
+# below, but before 9.10.3, an update from a release that did not exclude a file yet deletes that file instead of leaving it alone, which would happen
+# to every file the template only creates that a later release starts to exclude
 _min_copier_version: "9.10.3"
 
 # By default, files that should be processed by the Jinja templating engine, which add the ".jinja" extension to the file name (in addition to the
@@ -22,8 +22,7 @@ _templates_suffix: ""
 
 # The default Jinja delimiters ("{{ }}", "{% %}", "{# #}") are remapped here, which this template requires: the Angular templates of the web app use
 # their own double-brace interpolation syntax, which has to pass through untouched, and so do the "${{ … }}" expressions of the GitHub Actions
-# workflows; the same delimiters are used by the other Copier templates, so that conventions and snippets stay copy-pasteable between them; as a
-# bonus, it also stops YAML/JSON formatters from mangling the delimiters (e.g., rewriting double braces into "{ { x } }")
+# workflows; as a bonus, it also stops YAML/JSON formatters from mangling the delimiters (e.g., rewriting double braces into "{ { x } }")
 _envops:
   block_start_string: "[%"
   block_end_string: "%]"
