@@ -1,6 +1,6 @@
 # Tooling
 
-This section covers the tools used to work on the template: the formatter, the linters, the secret scanner, the editor setup, and the Claude Code hooks. Each article covers the tool as this repository configures it for its own files.
+This section covers the tools used to work on the template: the formatter, the linters, the secret scanner, the editor setup, and the Claude Code hooks. Each article covers the tool as this repository configures it for its own files, and how the same tool reaches the template body.
 
 1. [Visual Studio Code Integration](editor-integration.md)
 2. [Code Formatting (dprint)](formatting-dprint.md)
@@ -11,11 +11,14 @@ This section covers the tools used to work on the template: the formatter, the l
 
 Installing the tools is covered by the [development setup](../development-setup/README.md).
 
-## The Root's Configuration
+## Two Configurations for Every Tool
 
-The root's configuration checks the template's own files, though not every tool checks all of them. dprint formats and checks every Markdown, JSON, YAML and TOML file, the configuration files themselves included. MarkdownLint checks the Markdown: the articles under `docs/`, `README.md`, `AGENTS.md` and `CHANGELOG.md`. CSpell checks only the Markdown, `copier.yml` and the scripts. Betterleaks scans every file but the ones Git ignores, and, unlike the others, the body too (see [Betterleaks](secret-scanning-betterleaks.md#the-roots-configuration)). The configuration lives at the root: [`dprint.json`](../../dprint.json), [`.markdownlint.yml`](../../.markdownlint.yml), [`.markdownlint-cli2.yaml`](../../.markdownlint-cli2.yaml), [`.cspell.json`](../../.cspell.json) and [`.betterleaks.toml`](../../.betterleaks.toml), except for [`.github/.markdownlint.yml`](../../.github/.markdownlint.yml), which extends the root's MarkdownLint configuration for the pull request template (see [MarkdownLint](linting-markdownlint.md#the-pull-request-template)).
+Every tool here but the editor setup and the Claude Code hooks exists twice, once for each side of the [split](../project-template/template-structure.md):
 
-Every root configuration but Betterleaks' excludes `template/`, because the files in it are Jinja templates rather than valid documents of their own type, and `licenses/`, because those texts are verbatim copies that must never be touched. So apart from the secret scan, no tool in this repository checks the body. Check it in a render instead (see [testing](../conventions/testing.md)).
+- **The root's configuration** checks the template's own files, though not every tool checks all of them. dprint formats and checks every Markdown, JSON, YAML and TOML file, the configuration files themselves included. MarkdownLint checks the Markdown: the articles under `docs/`, `README.md`, `AGENTS.md` and `CHANGELOG.md`. CSpell checks only the Markdown, `copier.yml` and the scripts. Betterleaks scans every file but the ones Git ignores, and, unlike the others, the body too (see [Betterleaks](secret-scanning-betterleaks.md#the-roots-configuration)). The configuration lives at the root: [`dprint.json`](../../dprint.json), [`.markdownlint.yml`](../../.markdownlint.yml), [`.markdownlint-cli2.yaml`](../../.markdownlint-cli2.yaml), [`.cspell.json`](../../.cspell.json) and [`.betterleaks.toml`](../../.betterleaks.toml), except for [`.github/.markdownlint.yml`](../../.github/.markdownlint.yml), which extends the root's MarkdownLint configuration for the pull request template (see [MarkdownLint](linting-markdownlint.md#the-pull-request-template)).
+- **The body's configuration** is a template file like any other. It checks the generated project, and only ever runs in a render. It lives where the generated project expects it, at the root of the body: `template/dprint.json`, `template/.cspell.json`, `template/.markdownlint.yml`, `template/.markdownlint-cli2.yaml`, `template/.github/.markdownlint.yml`, and `template/.betterleaks.toml`.
+
+Every root configuration but Betterleaks' excludes `template/`, because the files in it are Jinja templates rather than valid documents of their own type, and `licenses/`, because those texts are verbatim copies that must never be touched. So apart from the secret scan, no tool in this repository checks the body. A render does (see [testing](../conventions/testing.md)).
 
 Formatting and linting are kept separate: **dprint owns all formatting, and the linters only check quality.** No lint rule that would reformat a file is ever enabled.
 
@@ -32,3 +35,4 @@ Each tool also has its own script, `lint:dprint`, `lint:markdownlint`, `lint:csp
 
 - [Conventions](../conventions/README.md) — what the tools and the reviewers enforce.
 - [Testing](../conventions/testing.md) — rendering a change.
+- [Tooling](../../template/docs/developer-manual/tooling/README.md) — the generated project's tooling, which the body configures.

@@ -1,0 +1,33 @@
+{
+    "name": "[[ product_slug ]]",
+    "version": "0.1.0",
+    "private": true,
+    "description": "[[ product_description ]]",
+    "author": "[[ author ]]",
+    "type": "module",
+    "scripts": {
+        "format": "npx dprint fmt",
+        "lint:dprint": "npx dprint check \"**/*\"",
+        "lint:markdownlint": "npx markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\"",
+        "lint:cspell": "npx cspell lint --no-progress \"**/*\"",
+        "lint:betterleaks": "betterleaks fs . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact --no-banner --no-color",
+        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks"
+    },
+    "devDependencies": {
+        "@cspell/dict-de-de": "4.1.5",
+        "@cspell/dict-es-es": "3.0.10",
+        "@cspell/dict-fr-fr": "2.3.3",
+        "cspell": "10.7.0",
+        "dprint": "0.67.1",
+        "markdownlint-cli2": "0.24.2",
+        "markdownlint-rule-relative-links": "5.1.4",
+        "npm-run-all2": "9.1.0"
+    },
+    "packageManager": "npm@11.21.3",
+    "engines": {
+        "node": ">=26"
+    },
+    "allowScripts": {
+        "dprint@0.67.1": true
+    }
+}

@@ -14,6 +14,7 @@ Fork the repository and work on a feature or fix branch (see [Git workflow](docs
 
 - **Match the project's conventions** — [Markdown style](docs/developer-manual/conventions/markdown-style.md) for documentation, and [file and naming conventions](docs/developer-manual/conventions/file-and-naming-conventions.md) for anything new.
 - **Raise the version** in the same branch, before opening the pull request, everywhere it has to move together — see [versioning](docs/developer-manual/conventions/versioning.md).
+- **Run the linters and the formatter before opening the pull request** (see [tooling](docs/developer-manual/tooling/README.md)), so that the review does not start with findings a tool would have reported.
 - **Write commit messages by [the project's rules](docs/developer-manual/conventions/commit-messages.md).**
 
 ## Using AI to Contribute

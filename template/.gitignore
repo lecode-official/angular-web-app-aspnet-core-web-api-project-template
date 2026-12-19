@@ -1,0 +1,36 @@
+
+# Operating system thumbnail databases
+.DS_Store
+Thumbs.db
+
+# IDEs and code editors (Visual Studio Code settings, launch configuration, tasks, and extensions are excluded)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.shared.json
+!.vscode/settings.shared.json
+!.vscode/tasks.shared.json
+.c9/
+.classpath
+.history/*
+.project
+.settings/
+*.launch
+*.sublime-workspace
+.idea
+.vs/
+*.user
+*.suo
+*.DotSettings.user
+
+# Installed packages
+node_modules/
+
+# Local environment configuration, which contains secrets and machine-specific values
+.env
+
+# To Do Lists
+TODO.md
+
+# Miscellaneous tool logs, outputs, and caches
+.VSCodeCounter/
+*.log

@@ -4,9 +4,9 @@ This article covers how a change to the template is tested.
 
 ## Rendering Is the Test Suite
 
-The template has no test project of its own. Its test is a render: generate a project from the working tree, then check that project exactly as a consumer would on day one. [Authoring](../project-template/authoring.md#verifying-a-change) has the commands.
+The template has no test project of its own. Its test is a render: generate a project from the working tree, then run that project's own linters, exactly as a consumer would on day one. [Authoring](../project-template/authoring.md#verifying-a-change) has the commands.
 
-A change is not done until a render of it is right. A render that is broken is a defect in the template, even when the broken file is one the change never touched, because it is broken the same way in every project generated from now on.
+A change is not done until a render of it is green. A render that fails its linters is a defect in the template, even when the failing file is one the change never touched, because it fails the same way in every project generated from now on.
 
 ## Which Renders to Run
 
@@ -31,7 +31,7 @@ copier update --defaults --vcs-ref HEAD --conflict inline
 git status
 ```
 
-`git status` then shows what the update changed. None of it may be a file the template only creates (see [rendering and updating](../project-template/rendering-and-updating.md#files-the-template-only-creates)), and no file may contain conflict markers.
+`git status` then shows what the update changed. None of it may be a file the template only creates (see [rendering and updating](../project-template/rendering-and-updating.md#files-the-template-only-creates)), no file may contain conflict markers, and the project still has to pass its linters.
 
 After every render, check that no placeholder survived, and that none was rendered as a Python list (see [Markdown style](markdown-style.md)):
 

@@ -36,6 +36,8 @@ The rebase replays the branch's own commits on top of the current state, so the 
 
 A rebase rewrites the branch's history, which is why the push needs `--force-with-lease`, which refuses to overwrite the branch if someone else pushed to it in the meantime. Only a work branch is ever rebased. `[[ default_branch ]]` and `[[ integration_branch ]]` are shared, and their history is never rewritten.
 
+Rewriting history moves every commit after the one that changed, which invalidates anything that recorded a commit identifier — [`.git-blame-ignore-revs`](git-blame.md) above all. After a rebase, check whether a recorded identifier still points at a commit on the branch, and correct it in the commit that records it.
+
 ## Merged Branches Are Deleted
 
 A work branch has done its job once it is merged into `[[ integration_branch ]]` and its issue is closed, so it is deleted, on the repository host and locally. That keeps the branch list down to work in progress. GitHub offers to delete the branch right after the merge, and `gh pr merge --delete-branch` does it as part of the merge. Nothing is lost, because the merge commit keeps every commit of the branch in the history. `[[ default_branch ]]` and `[[ integration_branch ]]` are never deleted.
@@ -94,6 +96,7 @@ The staging area is not a step on the way to a commit here, it is how a reviewer
 
 - [Commit messages](commit-messages.md) — what a message should say once you are asked to write one.
 - [GitHub workflow](github-workflow.md) — the issues, labels, milestones, and pull requests around a branch, and the GitHub Release around a tag.
+- [Git blame](git-blame.md) — the revisions that blame skips.
 - [Versioning](versioning.md) — the version bump that happens in the branch, before the pull request, and the release tags.
 - [Changelog](changelog-entries.md) — the release's entry, which the tag message repeats.
 - [Contribution guide](../contribution-guide.md) — the process a change goes through.

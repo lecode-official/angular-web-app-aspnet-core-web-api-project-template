@@ -68,6 +68,9 @@ _message_after_copy: |-
   Generated [[ product_name ]]. Before the first commit, in the new project:
 
     git init --initial-branch=[[ default_branch ]]
+    npm install
+
+  npm install writes package-lock.json. Commit it with the first commit, since every later install uses npm ci, which needs it.
 
   Everything else, from setting up GitHub to replacing the placeholders, is described in docs/developer-manual/first-steps.md.
 
@@ -78,6 +81,7 @@ _message_after_update: |-
   Updated [[ product_name ]] to the newest version of the Angular web app and ASP.NET Core web API project template. After every update:
 
   - Resolve the conflicts Copier left, as conflict markers in the files or as .rej files next to them.
+  - Run "npm install" if package.json changed, so that the lock file is brought up to date, and commit it.
   - Read the template's changelog for every release since the previous update:
     https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/CHANGELOG.md
 

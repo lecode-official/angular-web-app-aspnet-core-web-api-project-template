@@ -1,6 +1,6 @@
 # Secret Scanning (Betterleaks)
 
-This article covers secret scanning at the root, which also covers the template body.
+This article covers secret scanning, at the root and in the template body.
 
 ## The Root's Configuration
 
@@ -30,17 +30,24 @@ The npm script and a history scan pass the same options:
 
 ## The Prefilter Mirrors `.gitignore`
 
-`betterleaks fs` scans every file, including the ones Git ignores, and has no option to honor `.gitignore`. An ignored file is where a secret belongs that is meant to stay on a machine, such as a personal editor setting, so the prefilter skips every path `.gitignore` ignores. The root's `.betterleaks.toml` mirrors the root's `.gitignore`, so change the two lists together.
+`betterleaks fs` scans every file, including the ones Git ignores, and has no option to honor `.gitignore`. An ignored file is where a secret belongs that is meant to stay on a machine, such as a personal editor setting, so the prefilter skips every path `.gitignore` ignores. The same holds on both sides: the root's `.betterleaks.toml` mirrors the root's `.gitignore`, and the body's mirrors the body's. Change the two lists of a side together.
 
 The prefilter also skips `.git/`, which a filesystem scan would otherwise read as files, since the history is scanned by `betterleaks git` instead. The paths of a filesystem scan start with `./`, while those of a history scan do not, so a pattern that is anchored to the root starts with `^(?:\./)?`.
 
 Betterleaks' default prefilter already skips `node_modules/` and the lock files, which the prefilters still name, so that each one reads as a complete mirror.
 
+## The Body's Configuration
+
+`template/.betterleaks.toml` and `template/.betterleaksignore` are template files like any other, and check the generated project. Neither may contain a `[[`, which the remapped delimiters would read as a placeholder (see [authoring](../project-template/authoring.md)). The prefilter is an expression whose list opens with a single `[`, so it never does.
+
 ## Handling Findings
 
 A finding is a real secret until proven otherwise. A secret that was committed or pushed is revoked first, since rewriting the history does not take it back from the clones that already have it. A false positive, such as an example value in an article that only looks like a key, is marked with a `betterleaks:allow` comment on its line. Where that is not possible, as for a revoked secret that stays in the history, the fingerprint that `betterleaks fingerprint` prints for it goes into `.betterleaksignore`, with a comment saying why. The prefilter is never widened to silence a finding in a committed file.
+
+The generated project's [secret scanning](../../template/docs/developer-manual/tooling/secret-scanning-betterleaks.md) article spells this out for its developers.
 
 ## Related
 
 - [Tooling](README.md) — the full tool set.
 - [Dependency management](../conventions/dependency-management.md) — raising the pinned release.
+- [Secret scanning (Betterleaks)](../../template/docs/developer-manual/tooling/secret-scanning-betterleaks.md) — the generated project's secret scanning setup.
