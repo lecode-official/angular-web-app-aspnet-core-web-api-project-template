@@ -33,6 +33,7 @@ When a change is both, the highest one wins. A release that adds three capabilit
 
 The version lives in these places, and nowhere else by default:
 
+- **`package.json`** — the `"version"` field. The npm manifest is private and only declares the tooling, so nothing publishes it, but it is a manifest of this repository all the same, and it carries the same number rather than one of its own. `package-lock.json` repeats it, and `npm install` keeps the two in step.
 - **`CHANGELOG.md`** — the release's own heading and date line (see [changelog](changelog-entries.md)).
 - **Any version literal in the source** — a version a running program reports about itself.
 
@@ -75,3 +76,4 @@ After the release pull request is merged, `[[ integration_branch ]]` is fast-for
 - [Commit messages](commit-messages.md) — how the bump is described, and the [tag message](commit-messages.md#tag-messages) rules.
 - [Changelog](changelog-entries.md) — the release's entry, which the tag message repeats.
 - [GitHub workflow](github-workflow.md) — the release issue, the release pull request, and the milestone.
+- [Dependency management](dependency-management.md) — the lock file that moves with `package.json`.

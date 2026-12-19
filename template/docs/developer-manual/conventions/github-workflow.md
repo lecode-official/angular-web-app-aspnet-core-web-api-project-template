@@ -103,6 +103,7 @@ The release issue lists the order in which the release's other issues are implem
 - **The issues of one item can be worked on at the same time**, by different people. They are listed in their suggested order.
 - **A short note may say why an issue comes where it does**, as in `#18 (adds to the workflow of #17)`. It explains the order, but the items alone decide it.
 - **An issue added to the milestone later**, such as a bug found along the way, is added to the order too.
+- **The dependency issue comes last.** Every milestone has an issue titled `Update the Dependencies for Release vX.Y.Z`, labeled `Type: Implementation`, which raises every dependency to its newest release, as [dependency management](dependency-management.md#raising-every-dependency-before-a-release) describes. It is the last item of the order, so that the versions are as new as possible when the release is made, even when the work on the release takes longer than planned.
 
 The next issue to work on is found by reading the order from top to bottom and from left to right. It is the first issue that is open and assigned to nobody else, within the first item that still has open issues. An issue that is assigned to someone else is their work, so it is skipped. When every open issue of that item is assigned, there is no next issue until one of them is closed. The release issue itself comes last, once every other issue of the milestone is closed.
 

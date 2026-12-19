@@ -6,6 +6,50 @@
 
 - **[`docs/`](docs/README.md)** — the project documentation. Start with [`docs/README.md`](docs/README.md).
 
+## Development
+
+### Developer Setup
+
+Working on [[ product_name ]] requires Git, Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. The GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, and setting up the repository on GitHub.
+
+### Dependencies
+
+Every dependency is pinned to an exact version — the dprint plugins, the linters, and Node.js itself. See [dependency management](docs/developer-manual/conventions/dependency-management.md).
+
+### Code Formatting & Linting
+
+The project separates *formatting* from *linting*: a single formatter, [dprint](https://dprint.dev), owns all code formatting, while the linters only check for quality issues. This split is deliberate — no lint rule that would reformat code is ever added.
+
+#### Formatting
+
+[dprint](https://dprint.dev) is configured in [`dprint.json`](dprint.json) and formats Markdown, JSON, YAML, and TOML:
+
+```shell
+# Formats the entire code base
+npm run format
+```
+
+#### Linting
+
+The linter configuration lives at the repository root, where each tool discovers it on its own:
+
+- **MarkdownLint** ([`.markdownlint.yml`](.markdownlint.yml)) — lints the Markdown files across the repository, including this read me, and checks that their relative links point to files and headings that exist.
+- **CSpell** ([`.cspell.json`](.cspell.json)) — checks the spelling of code, comments, and documentation.
+- **Betterleaks** ([`.betterleaks.toml`](.betterleaks.toml)) — finds secrets, such as API keys and tokens, before they are committed. It is not an npm package, so it is installed separately.
+
+```shell
+# Runs the code formatter in check mode and every linter
+npm run lint
+
+# Runs a single linter
+npm run lint:dprint
+npm run lint:markdownlint
+npm run lint:cspell
+npm run lint:betterleaks
+```
+
+`npm run lint` runs its steps with `run-s --continue-on-error`, so one failing linter does not hide the findings of the others, and the command still fails when any of them does.
+
 ## Use of AI
 
 This project is developed with the help of AI, and that is disclosed rather than hidden. The heart of the project — its architecture, its public API, and the implementation of its core — is written by hand. AI is a tool used for the work around that core, never a substitute for it, and everything an AI produces is reviewed and, where necessary, rewritten before it is committed. Concretely, AI is used for:

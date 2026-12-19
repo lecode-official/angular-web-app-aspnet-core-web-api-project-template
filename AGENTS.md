@@ -34,7 +34,7 @@ The template is kept in step with the [C# library project template](https://gith
 - **Adding a file to the body, or verifying a change** → [docs/project-template/authoring.md](docs/project-template/authoring.md) and [docs/conventions/testing.md](docs/conventions/testing.md).
 - **What a consumer does with the template, the files an update leaves alone, or the messages after copying and updating** → [docs/project-template/rendering-and-updating.md](docs/project-template/rendering-and-updating.md).
 - **What a project does by hand when it updates to a release** → [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md).
-- **Dependabot, or keeping the tools in step with the C# library project template** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
+- **Dependabot, or keeping the root's and the body's tools in step with each other and with the C# library project template** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
 - **Comments, or deciding where an explanation belongs** → [docs/conventions/comments-and-documentation.md](docs/conventions/comments-and-documentation.md).
 - **Markdown, including placeholders in body Markdown and tables** → [docs/conventions/markdown-style.md](docs/conventions/markdown-style.md).
 - **Line length, or a placeholder that changes a line's width** → [docs/conventions/line-length.md](docs/conventions/line-length.md).
@@ -45,7 +45,7 @@ The template is kept in step with the [C# library project template](https://gith
 - **Preparing or making a release: the release issue, the release branch, and the release pull request** → [docs/conventions/github-workflow.md](docs/conventions/github-workflow.md#releases).
 - **Releasing a template version: the version number, the tag, and the GitHub Release** → [docs/conventions/versioning.md](docs/conventions/versioning.md).
 - **Writing a changelog entry, or the date of an unreleased version** → [docs/conventions/changelog-entries.md](docs/conventions/changelog-entries.md).
-- **Adding or upgrading a dependency** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
+- **Adding or upgrading a dependency, at the root or in the body** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
 - **Installing what working on the template needs** → [docs/development-setup/installing-the-tools.md](docs/development-setup/installing-the-tools.md).
 - **The labels or the repository settings on GitHub, and the scripts that create them** → [docs/development-setup/setting-up-github.md](docs/development-setup/setting-up-github.md).
 - **Installing Visual Studio Code and its extensions** → [docs/development-setup/setting-up-visual-studio-code.md](docs/development-setup/setting-up-visual-studio-code.md).

@@ -4,11 +4,19 @@ This article covers what to do once, right after [[ product_name ]] was generate
 
 ## Creating the Repository
 
-The generated project is complete, but it is not a Git repository yet. Install the [tools](development-setup/installing-the-tools.md) first, then, in the root of the project:
+The generated project is complete, but it is not a Git repository yet, and it has no lock file. Install the [tools](development-setup/installing-the-tools.md) first, then, in the root of the project:
 
 ```shell
 git init --initial-branch=[[ default_branch ]]
+npm install
+npm run lint
 ```
+
+This is the one time `npm install` is right. The template ships no `package-lock.json`, so `npm ci` has nothing to install from yet, and `npm install` resolves the pinned dependencies and writes the lock file. Every later install uses `npm ci` (see [dependency management](conventions/dependency-management.md)).
+
+**Commit the lock file with the first commit.** From then on, the project installs with `npm ci`, so every developer gets exactly the locked versions.
+
+Everything should pass right away: the formatter and the linters.
 
 ## Publishing It on GitHub
 
@@ -38,3 +46,4 @@ The template provides a few things that only exist so that the project works on 
 ## Related
 
 - [Development setup](development-setup/README.md) — installing the tools, and setting up GitHub.
+- [Dependency management](conventions/dependency-management.md) — why the template ships no lock file.
