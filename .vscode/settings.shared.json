@@ -93,6 +93,16 @@
     "git.followTagsWhenSync": true,
     "git.rebaseWhenSync": true,
 
+    // Helps to keep the 50/72 rule for commit messages: the commit message box of the source control view warns when the subject is longer than 50
+    // characters or a line of the body is longer than 72 characters, and an editor that is used to write a commit message shows rulers at these two
+    // widths
+    "git.inputValidation": true,
+    "git.inputValidationSubjectLength": 50,
+    "git.inputValidationLength": 72,
+    "[git-commit]": {
+        "editor.rulers": [50, 72],
+    },
+
     // Disables the Python linters in Visual Studio Code, as Python is only used very sparingly here and therefore does not need extensive linting
     "flake8.enabled": false,
     "pylint.enabled": false,
