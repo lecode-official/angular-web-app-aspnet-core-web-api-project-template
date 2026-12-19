@@ -15,6 +15,7 @@ This manual is for people working on the [[ product_name ]] codebase itself: whe
    3. [Markdown Linting (MarkdownLint)](tooling/linting-markdownlint.md)
    4. [Spell Checking (CSpell)](tooling/spell-checking-cspell.md)
    5. [Secret Scanning (Betterleaks)](tooling/secret-scanning-betterleaks.md)
+   6. [Claude Code Hooks](tooling/claude-code-hooks.md)
 6. [Conventions](conventions/README.md)
    1. [Markdown Style](conventions/markdown-style.md)
    2. [Line Length](conventions/line-length.md)

@@ -47,6 +47,7 @@ The template provides a few things that only exist so that the project works on 
 - [Architecture](architecture.md) — where things live in the repository.
 - [Contributing](contribution-guide.md) — the process every change goes through.
 - [Conventions](conventions/README.md) — how the documentation and the Git history are written.
+- [`AGENTS.md`](../../AGENTS.md) — the rules for AI assistants, and which article to read for which task.
 
 ## Related
 

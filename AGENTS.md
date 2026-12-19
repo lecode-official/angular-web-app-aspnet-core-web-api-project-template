@@ -51,7 +51,7 @@ The template is kept in sync with the other project templates of its author, as 
 - **The labels or the repository settings on GitHub, and the scripts that create them** → [docs/development-setup/setting-up-github.md](docs/development-setup/setting-up-github.md).
 - **Installing Visual Studio Code and its extensions** → [docs/development-setup/setting-up-visual-studio-code.md](docs/development-setup/setting-up-visual-studio-code.md).
 - **Formatting, linting, spell checking, secret scanning, or the editor setup** → [docs/tooling/](docs/tooling/README.md).
-- **The Claude Code hooks** → [docs/tooling/claude-code-hooks.md](docs/tooling/claude-code-hooks.md).
+- **The Claude Code hooks, at the root or in the body** → [docs/tooling/claude-code-hooks.md](docs/tooling/claude-code-hooks.md).
 - **The conventions the *generated* project follows** → [template/docs/developer-manual/](template/docs/developer-manual/README.md). Those are the rules for the code the template emits, and they are what a change to `template/` has to keep satisfying.
 
 ## Keep the Documentation up to Date

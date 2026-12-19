@@ -2,7 +2,7 @@
 
 This article covers Markdown linting.
 
-Markdown — including this documentation and [`README.md`](../../../README.md) — is linted by [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), configured in [`.markdownlint.yml`](../../../.markdownlint.yml).
+Markdown — including this documentation, [`README.md`](../../../README.md), and [`AGENTS.md`](../../../AGENTS.md) — is linted by [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), configured in [`.markdownlint.yml`](../../../.markdownlint.yml).
 
 ## Configuration
 

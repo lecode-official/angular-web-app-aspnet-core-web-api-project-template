@@ -2,7 +2,7 @@
 
 This article covers what to install before working on, linting, or formatting [[ product_name ]] locally. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
 
-Not every section is needed for every task: Python is only needed to install Betterleaks on Windows and Linux, and the GitHub CLI only to run the scripts that work on GitHub directly.
+Not every section is needed for every task: Python is only needed to install Betterleaks on Windows and Linux, `jq` only to let the Claude Code hooks run, and the GitHub CLI only to run the scripts that work on GitHub directly.
 
 ## Git
 
@@ -50,6 +50,10 @@ npm run lint
 
 Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanning-betterleaks.md)).
 
+## jq for the Claude Code Hooks
+
+The [Claude Code hooks](../tooling/claude-code-hooks.md) read the path of the edited file with [`jq`](https://jqlang.org/download/), so install it through the system's package manager, for example `brew install jq` on macOS or `sudo apt install jq` on Debian and Ubuntu. Without it, the hooks do not fail. They silently do nothing.
+
 ## The GitHub CLI
 
 The [GitHub CLI](https://cli.github.com/), `gh`, is optional. It is only needed to run the scripts that work on GitHub directly, such as the ones in [setting up GitHub](setting-up-github.md), and it is a convenient way to create branches from issues and to open and merge pull requests (see [GitHub workflow](../conventions/github-workflow.md)). After installing it, sign in once:
@@ -69,3 +73,4 @@ Visual Studio Code is the recommended editor, though not required. [Setting up V
 - [Tooling](../tooling/README.md) — what each installed tool does.
 - [Dependency management](../conventions/dependency-management.md) — how these pinned versions are kept exact.
 - [Secret scanning (Betterleaks)](../tooling/secret-scanning-betterleaks.md) — what Betterleaks is needed for.
+- [Claude Code hooks](../tooling/claude-code-hooks.md) — what `jq` is needed for.
