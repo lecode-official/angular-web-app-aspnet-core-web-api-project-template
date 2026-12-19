@@ -1,11 +1,12 @@
 # Tooling
 
-This section gives an overview of the tools used for development, including linters, the secret scanner, and the code formatter:
+This section gives an overview of the tools used for development, including code editors, linters, the secret scanner, and the code formatter:
 
-1. [Code Formatting (dprint)](formatting-dprint.md)
-2. [Markdown Linting (MarkdownLint)](linting-markdownlint.md)
-3. [Spell Checking (CSpell)](spell-checking-cspell.md)
-4. [Secret Scanning (Betterleaks)](secret-scanning-betterleaks.md)
+1. [Visual Studio Code Integration](editor-integration.md)
+2. [Code Formatting (dprint)](formatting-dprint.md)
+3. [Markdown Linting (MarkdownLint)](linting-markdownlint.md)
+4. [Spell Checking (CSpell)](spell-checking-cspell.md)
+5. [Secret Scanning (Betterleaks)](secret-scanning-betterleaks.md)
 
 Installing the tools is covered by the [development setup](../development-setup/README.md).
 
@@ -27,7 +28,7 @@ Every linter and formatter configuration lives at the repository root, where eac
 - [`.markdownlint-cli2.yaml`](../../../.markdownlint-cli2.yaml)
 - [`dprint.json`](../../../dprint.json)
 
-Some of them have no choice anyway: dprint rejects its own `incremental` setting inside an extended configuration.
+Some of them have no choice anyway: dprint rejects its own `incremental` setting inside an extended configuration. In the explorer of Visual Studio Code, they are nested under `.editorconfig` (see [editor integration](editor-integration.md)).
 
 The one exception is [`.github/.markdownlint.yml`](../../../.github/.markdownlint.yml), which extends `.markdownlint.yml` for the pull request template, since a pull request description does not start with a heading (see [MarkdownLint](linting-markdownlint.md#the-pull-request-template)).
 
@@ -39,6 +40,8 @@ npm run lint       # dprint check, then MarkdownLint, then CSpell, then Betterle
 ```
 
 Each check also has its own script: `lint:dprint`, `lint:markdownlint`, `lint:cspell`, and `lint:betterleaks`. The npm scripts are thin wrappers, so that a single command works the same on every developer's machine. The underlying `npx` invocations are equally fine to run directly.
+
+Every script is mirrored as a Visual Studio Code task — see [editor integration](editor-integration.md).
 
 ## Why the Aggregate Uses `run-s --continue-on-error`
 

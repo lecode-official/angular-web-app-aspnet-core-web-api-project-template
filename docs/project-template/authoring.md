@@ -10,7 +10,7 @@ This article covers working on the template body: the delimiters, adding a file,
 | Block      | `{% … %}` | `[% … %]` |
 | Comment    | `{# … #}` | `[# … #]` |
 
-The remap is required here, so that the Angular templates of the web app keep their own `{{ }}` interpolation, which has to pass through untouched. The C# library project template uses the same delimiters, so articles and snippets stay copy-pasteable between the templates. It also stops YAML and JSON formatters from mangling the delimiters.
+The remap is required here, so that the Angular templates of the web app keep their own `{{ }}` interpolation, which has to pass through untouched. It also stops YAML and JSON formatters from mangling the delimiters.
 
 The practical consequence: **`{{ }}` in a template file is literal text**, which is exactly what lets an Angular template keep its interpolations, and a GitHub Actions workflow its `${{ … }}` expressions, without escaping — they pass straight through.
 

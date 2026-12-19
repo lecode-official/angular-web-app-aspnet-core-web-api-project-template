@@ -41,11 +41,11 @@ On both sides, the linters are configured never to enforce a rule that dprint al
 
 Several JSON files are authored as JSONC, with `//` comments and trailing commas, and each one is listed in `json.jsonTrailingCommaFiles`. That list **replaces** the plugin's defaults rather than extending them, so adding a JSONC file means listing it and keeping every existing entry.
 
-The two configurations list different files, because the two sides have different files: the root lists its own `.cspell.json`, `dprint.json` and `.vscode/*.json`, and the body lists the generated project's own `.cspell.json` and `dprint.json`. A file read by a strict JSON parser, such as `.claude/settings.json`, is deliberately absent from both.
+The two configurations list different files, because the two sides have different files: the root lists its own `.cspell.json`, `dprint.json` and `.vscode/*.json`, and the body lists the generated project's, including its own `.cspell.json` and `.vscode/*.json`. A file read by a strict JSON parser, such as `.claude/settings.json`, is deliberately absent from both.
 
 ## Keep the Plugins in Step
 
-The root and the body use the same Markdown, JSON, YAML and TOML plugins as each other and as the C# library project template, at the same versions, and the same top-level settings: `lineWidth` 150, an indentation of four spaces, Markdown `textWrap` set to `never`. Raise a plugin on both sides and in both templates together (see [dependency management](../conventions/dependency-management.md#keep-the-tools-in-step-with-the-c-library-project-template)).
+The root and the body use the same Markdown, JSON, YAML and TOML plugins, at the same versions, and the same top-level settings: `lineWidth` 150, an indentation of four spaces, Markdown `textWrap` set to `never`. Raise a plugin on both sides in the same change (see [dependency management](../conventions/dependency-management.md#keep-shared-tools-in-step)).
 
 ## Related
 

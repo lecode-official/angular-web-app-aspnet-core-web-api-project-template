@@ -10,7 +10,7 @@ A web app is a page in a browser, so the mark is a browser window. Its title bar
 
 ## Color
 
-The title bar is a gradient from `#512bd4`, the brand color of .NET, the platform of the web API, to `#6c00f5`, the violet the gradient of the Angular logo ends in, so that the window ties the two halves together. The C# is set in the green of the C# library project template's logo, which is built around `#178600`, the color the repository host uses for C#. Each token has a light value, for a light background, and a dark value, for a dark background. In the dark variant, the outline and the page are dark too, so that only the title bar, the Angular logo, and the C# stand out against a dark background:
+The title bar is a gradient from `#512bd4`, the brand color of .NET, the platform of the web API, to `#6c00f5`, the violet the gradient of the Angular logo ends in, so that the window ties the two halves together. The C# is set in a green built around `#178600`, the color the repository host uses for C# in its language statistics. Each token has a light value, for a light background, and a dark value, for a dark background. In the dark variant, the outline and the page are dark too, so that only the title bar, the Angular logo, and the C# stand out against a dark background:
 
 | Token     | Light                  | Dark                   | Used for                                       |
 | --------- | ---------------------- | ---------------------- | ---------------------------------------------- |

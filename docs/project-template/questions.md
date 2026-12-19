@@ -45,8 +45,8 @@ The `copyright_year` default is rendered as `[[ '%Y' | strftime ]]`, so it is al
 | Question             | Default       | Validation                                                                                                               | Feeds                                                                                                                             |
 | -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | `repository_url`     | —             | Starts with `http://` or `https://`, contains no whitespace, `"`, `<` or `>`, and does not end with a slash.             | The link to the security policy in the issue forms, and the remote in the first steps and in the article on installing the tools. |
-| `default_branch`     | `main`        | Letters, digits, dots, slashes, hyphens and underscores, starting and ending with a letter or a digit, and without `..`. | The `git init` in the message after copying, the first steps, and the Git and GitHub workflow.                                    |
-| `integration_branch` | `development` | The same rule as `default_branch`, and different from `default_branch`.                                                  | The first steps, and the Git and GitHub workflow.                                                                                 |
+| `default_branch`     | `main`        | Letters, digits, dots, slashes, hyphens and underscores, starting and ending with a letter or a digit, and without `..`. | The `git init` in the message after copying, the first steps, the Git and GitHub workflow, and the editor's branch protection.    |
+| `integration_branch` | `development` | The same rule as `default_branch`, and different from `default_branch`.                                                  | The first steps, the Git and GitHub workflow, and the editor's branch protection.                                                 |
 
 The branch names are limited to the characters Git allows in a branch name that are also safe in the YAML and JSON they end up in.
 
@@ -60,9 +60,9 @@ The branch names are limited to the characters Git allows in a branch name that 
 
 An SPDX identifier, which becomes the `LICENSE` file's content. See [licensing](licensing.md) — in particular for why only some of these take a copyright substitution.
 
-The default is `UNLICENSED`, a proprietary notice that reserves all rights, rather than the `LGPL-3.0-or-later` of the C# library project template. A web app is far more often proprietary than a library, and a project that is published as open source chooses its license deliberately, while a default that grants a license would publish the code of a project that never meant to.
+The default is `UNLICENSED`, a proprietary notice that reserves all rights, rather than an open source license. A web app is far more often proprietary than a library, and a project that is published as open source chooses its license deliberately, while a default that grants a license would publish the code of a project that never meant to.
 
-The choices are the C# library project template's, plus the GNU Affero General Public License, `AGPL-3.0-or-later` and `AGPL-3.0-only`. It is the GPL written for software that is used over a network: the GPL only obliges whoever distributes the software to share its source, and a web app is used without being distributed, so only the AGPL extends that obligation to whoever runs a modified version for others to use.
+The choices include the GNU Affero General Public License, `AGPL-3.0-or-later` and `AGPL-3.0-only`. It is the GPL written for software that is used over a network: the GPL only obliges whoever distributes the software to share its source, and a web app is used without being distributed, so only the AGPL extends that obligation to whoever runs a modified version for others to use.
 
 ## Adding a Question
 

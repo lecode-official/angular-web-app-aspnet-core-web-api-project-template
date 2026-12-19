@@ -1,11 +1,12 @@
 # Development Setup
 
-This section covers everything to install and set up before working on [[ product_name ]]: the tools, and the repository on GitHub.
+This section covers everything to install and set up before working on [[ product_name ]]: the tools, the repository on GitHub, and the editor.
 
 1. [Installing the Tools](installing-the-tools.md)
 2. [Setting up GitHub](setting-up-github.md)
+3. [Setting up Visual Studio Code](setting-up-visual-studio-code.md)
 
-Working on the project needs Git, Node.js, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. The GitHub CLI is optional. Setting up GitHub is only needed once, when the repository is created.
+Working on the project needs Git, Node.js, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. The GitHub CLI is optional. Setting up GitHub is only needed once, when the repository is created, and Visual Studio Code is optional.
 
 ## Related
 

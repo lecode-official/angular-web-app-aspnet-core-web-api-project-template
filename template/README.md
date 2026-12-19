@@ -11,7 +11,7 @@
 
 ### Developer Setup
 
-Working on [[ product_name ]] requires Git, Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. The GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, and setting up the repository on GitHub.
+Working on [[ product_name ]] requires Git, Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. Visual Studio Code is recommended, and the GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
 
 ### Dependencies
 
@@ -23,7 +23,7 @@ The project separates *formatting* from *linting*: a single formatter, [dprint](
 
 #### Formatting
 
-[dprint](https://dprint.dev) is configured in [`dprint.json`](dprint.json) and formats Markdown, JSON, YAML, and TOML:
+[dprint](https://dprint.dev) is configured in [`dprint.json`](dprint.json) and formats Markdown, JSON, YAML, and TOML. Visual Studio Code is set up to format on save. It can also be invoked manually:
 
 ```shell
 # Formats the entire code base

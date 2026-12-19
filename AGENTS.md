@@ -11,7 +11,7 @@ This repository is a [Copier](https://copier.readthedocs.io/) template that gene
 
 Start from [docs/project-template/template-structure.md](docs/project-template/template-structure.md). That split is the single most important thing to understand before changing anything here.
 
-The template is kept in step with the [C# library project template](https://github.com/lecode-official/csharp-library-project-template), which it shares its conventions, its tooling, and much of its documentation with. Whatever is not specific to C# libraries is copied from there verbatim, and only adapted where it has to be.
+The template is kept in sync with the other project templates of its author, as described in [keep in sync with the other templates](#keep-in-sync-with-the-other-templates).
 
 ## Golden Rules
 
@@ -35,7 +35,7 @@ The template is kept in step with the [C# library project template](https://gith
 - **Adding a file to the body, or verifying a change** → [docs/project-template/authoring.md](docs/project-template/authoring.md) and [docs/conventions/testing.md](docs/conventions/testing.md).
 - **What a consumer does with the template, the files an update leaves alone, or the messages after copying and updating** → [docs/project-template/rendering-and-updating.md](docs/project-template/rendering-and-updating.md).
 - **What a project does by hand when it updates to a release** → [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md).
-- **Dependabot, or keeping the root's and the body's tools in step with each other and with the C# library project template** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
+- **Dependabot, or keeping the root's and the body's tools in step with each other** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
 - **Comments, or deciding where an explanation belongs** → [docs/conventions/comments-and-documentation.md](docs/conventions/comments-and-documentation.md).
 - **Markdown, including placeholders in body Markdown and tables** → [docs/conventions/markdown-style.md](docs/conventions/markdown-style.md).
 - **Line length, or a placeholder that changes a line's width** → [docs/conventions/line-length.md](docs/conventions/line-length.md).
@@ -58,7 +58,7 @@ The template is kept in step with the [C# library project template](https://gith
 
 **This is important.** A change here is not done until the documentation reflects it:
 
-- The documentation describes the template as it is, not as it is planned. A change that adds something the C# library project template's documentation already covers, such as the generated project's tooling, or the continuous integration, brings that documentation over in the same change, verbatim wherever it applies, together with the links and the routes above that point to it.
+- The documentation describes the template as it is, not as it is planned.
 - A new or changed question, default, or validator updates the tables in [docs/project-template/questions.md](docs/project-template/questions.md), including its validation rule and what it feeds.
 - A new license updates the table in [docs/project-template/licensing.md](docs/project-template/licensing.md) **and** `scripts/refresh-licenses.py`.
 - A change that a generated project has to carry over by hand, such as a change to the read me, to the logo, or to another file the template only creates, adds a hint to `_message_after_update` in `copier.yml` and a step to the release's section of [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md), as [writing the update message](docs/project-template/rendering-and-updating.md#writing-the-update-message) describes.
@@ -66,7 +66,20 @@ The template is kept in step with the [C# library project template](https://gith
 - A change to a Dependabot configuration updates [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md). A new ecosystem in a Dependabot configuration gets its own `Dependabot:` label, in both the GitHub workflow article and the label script of the development setup.
 - A new article under `template/docs/` is listed in two places, both hand-maintained: the generated project's documentation index, and its section index.
 - A new article at the root goes into the section directory under `docs/` it belongs to, and is listed in [docs/README.md](docs/README.md) and in that section's `README.md`. A new section, and a new article in the project template section, is also listed in [README.md](README.md).
-- A change to the conventions, the tooling, or the documentation of the C# library project template is carried over here, and a change here that applies to both templates is carried over there, so that the two stay in step.
 - A new route to an article updates the "When Working on X" list above.
 
 Treat the docs as part of the template: a change is not done until they reflect it.
+
+## Keep in Sync With the Other Templates
+
+This template is one of several project templates that are developed side by side and kept in sync with each other, so that every project generated from any of them works the same way. They share their conventions, their tooling, and much of their documentation. The other templates are:
+
+- [C# library project template](https://github.com/lecode-official/csharp-library-project-template)
+
+Keeping them in sync follows these rules:
+
+- **Everything general is synchronized.** Conventions, tooling, configuration, and documentation that are not specific to one template are the same in all of them. They are copied verbatim wherever possible, and adapted only where they have to be. A general change here is carried over to the other templates, and a general change in one of them is carried over here.
+- **The tools run in the same versions.** The npm packages, the dprint plugins, Betterleaks, Node.js, and the pins of `scripts/refresh-licenses.py` are the same in all of the templates, on both sides of the split, and they are raised together, so that a linter never lets one template pass what another one rejects.
+- **A change that adds something another template already has brings it over**, such as the generated project's tooling or the continuous integration, together with its documentation, verbatim wherever it applies, and with the links and the routes above that point to it.
+- **A general problem or feature gets an issue in every template it applies to.** When a bug report or a feature request here would apply to another template too, open the issue for it in that template's repository as well, at the same time, and link the issues to each other.
+- **Mention the other templates nowhere but here.** Developers who use this template need not know that the others exist. So the documentation, the comments, the changelog, the commit messages, and the pull requests never refer to them, unless there is a very good reason, and an issue only links its counterparts in the other repositories.

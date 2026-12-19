@@ -2,8 +2,6 @@
 
 A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project with its read me, its documentation, its community files, its formatting and linting, and a placeholder logo.
 
-The template shares its conventions, its tooling, and much of its documentation with the [C# library project template](https://github.com/lecode-official/csharp-library-project-template), and the two are kept in step wherever they can be.
-
 ## Generating a Project
 
 Install [Copier](https://copier.readthedocs.io/en/stable/#installation), then:

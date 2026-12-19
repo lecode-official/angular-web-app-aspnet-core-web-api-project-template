@@ -23,7 +23,7 @@ This is the documentation for the template itself: how it is laid out, what it a
    7. [GitHub Workflow](conventions/github-workflow.md) — issues, labels, milestones, pull requests, and releases.
    8. [Versioning](conventions/versioning.md) — the template's version, and its tags.
    9. [Changelog](conventions/changelog-entries.md) — recording each release, and the date of an unreleased one.
-   10. [Dependency Management](conventions/dependency-management.md) — exact pins, and keeping the tools in step with the C# library project template.
+   10. [Dependency Management](conventions/dependency-management.md) — exact pins, and keeping the tools of the root and the body in step.
    11. [Testing](conventions/testing.md) — rendering as the test suite.
 4. [Tooling](tooling/README.md) — the tools used to work on the template.
    1. [Visual Studio Code Integration](tooling/editor-integration.md) — the root's shared and local editor configuration.

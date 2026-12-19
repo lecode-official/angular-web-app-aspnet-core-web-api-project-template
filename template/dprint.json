@@ -27,6 +27,16 @@
         "trailingCommas": "jsonc",
         "jsonTrailingCommaFiles": [
             ".cspell.json",
+            ".vscode/extensions.json",
+            ".vscode/launch.json",
+            ".vscode/launch.local.json",
+            ".vscode/launch.shared.json",
+            ".vscode/settings.json",
+            ".vscode/settings.local.json",
+            ".vscode/settings.shared.json",
+            ".vscode/tasks.json",
+            ".vscode/tasks.local.json",
+            ".vscode/tasks.shared.json",
             "dprint.json",
         ],
     },
@@ -51,6 +61,12 @@
     // Glob patterns for files that should be excluded
     "excludes": [
         // Re-includes files using the leading "!" that dprint would otherwise skip because they are ignored by Git
+        "!.vscode/launch.local.json",
+        "!.vscode/launch.shared.json",
+        "!.vscode/settings.local.json",
+        "!.vscode/settings.shared.json",
+        "!.vscode/tasks.local.json",
+        "!.vscode/tasks.shared.json",
         "!TODO.md",
 
         // Generated files: the npm lock file, and the Copier answers file, whose contents and quoting style are written by the tool that owns them

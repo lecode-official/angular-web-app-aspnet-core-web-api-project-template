@@ -24,11 +24,11 @@ There is no `Stop` hook at the root, because the root has nothing to build.
 
 ## Changing a Hook
 
-The root's hooks are the same as the C# library project template's, and stay in step with them. When changing a hook:
+When changing a hook:
 
 - Filter by path first and act second, so that an irrelevant file exits fast.
 - Guard every tool invocation, so that a missing tool makes the hook a silent no-op.
-- Keep the hooks alike where they do the same job, so that working on this template and on the C# library project template feel the same.
+- Keep the hooks alike where they do the same job.
 
 ## Project Instructions
 
