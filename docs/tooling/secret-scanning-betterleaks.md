@@ -16,11 +16,11 @@ npm run lint:betterleaks
 
 The script scans the working tree with `betterleaks fs`, and `npm run lint` runs it after the other linters. Betterleaks is a single program rather than an npm package, so `npm ci` does not install it (see [installing the tools](../development-setup/installing-the-tools.md#betterleaks)).
 
-The local action [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml) installs a pinned release on a Linux runner, and pins the version and the SHA-256 checksum of the archive in one place. The Git history is scanned with `betterleaks git`, which needs a checkout of the full history.
+The `Linters` workflow installs a pinned release, runs `npm run lint`, and then scans every commit with `betterleaks git`, which is why its checkout fetches the full history (see [testing](../conventions/testing.md#continuous-integration)). The `Tests` workflow installs the same release, because every generated project's `npm run lint` runs Betterleaks too. Both install it through the local action [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml), which pins the version and the SHA-256 checksum of the archive in one place.
 
 ## The Options of Every Scan
 
-The npm script and a history scan pass the same options:
+The npm script and the history scan of the workflow pass the same options:
 
 - **`--config .betterleaks.toml`**, because Betterleaks never discovers a configuration on its own. Without it, the scan silently runs with the default configuration and reports the files Git ignores.
 - **`--ignore-file .betterleaksignore`**, for the same reason. A missing ignore file makes the scan incomplete, so the root has one, even while it lists nothing but its header comment.

@@ -39,7 +39,7 @@ This repository is **not** itself a renderable project. It is split in two:
 ├── docs/               how the template works and how to change it
 ├── licenses/           the vendored license texts the LICENSE file pulls from
 ├── scripts/            maintenance scripts, run by hand
-├── .github/            the template repository's own issue forms, pull request template, and Dependabot
+├── .github/            the template repository's own continuous integration, issue forms, pull request template, and Dependabot
 └── template/           ← the template body; only this is ever rendered
 ```
 
@@ -62,12 +62,16 @@ The [documentation index](docs/README.md) lists every article. It is split into 
 
 ## Requirements
 
-- **Copier 9.10.3 or newer**, the floor `copier.yml` declares with `_min_copier_version`.
+- **Copier 9.10.3 or newer**, the floor `copier.yml` declares with `_min_copier_version`. The template's continuous integration renders it with Copier 9.19.1, and with that floor.
 - **Git and Node.js**, to work on the template's own files, with the formatter and the linters that check them.
 - **Betterleaks**, which `npm run lint` runs to scan the files for secrets.
 - **The GitHub CLI**, optionally, to run the scripts that set up a repository on GitHub.
 
 The [development setup](docs/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
+
+## Continuous Integration
+
+Three workflows run on every pull request, and the first two also on every push to `main` and `development`. The [`Linters`](.github/workflows/linters.yml) workflow lints this repository's own files. The [`Tests`](.github/workflows/tests.yml) workflow renders the template body with several answer sets, which together cover every license, and runs each generated project's linters, exactly as a consumer would. The [`Pull Requests`](.github/workflows/pull-requests.yml) workflow checks that a pull request into `main` comes from `development`, and the [`Dependabot Security Updates`](.github/workflows/dependabot-security-updates.yml) workflow points a Dependabot security update, which Dependabot opens against `main`, at `development` and labels it. The [`Release`](.github/workflows/release.yml) workflow tags a release and creates its GitHub Release once the release pull request is merged into `main`. [Testing](docs/conventions/testing.md#continuous-integration) covers what it checks, and why it does not replace rendering a change locally before pushing it.
 
 ## Use of AI
 

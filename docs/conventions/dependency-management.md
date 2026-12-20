@@ -14,8 +14,10 @@ The root needs very little, and all of it is pinned:
 - **`dprint`'s install script** is the one that is allowed to run, through the `allowScripts` map, keyed by exact name and version. A version bump means updating that key too, or the script silently stops being allowed.
 - **The dprint plugins** in the root [`dprint.json`](../../dprint.json) are pinned to an exact release URL.
 - **The verbatim license texts** are pinned to a tagged release of the SPDX license list, through `SPDX_LICENSE_LIST_VERSION` in [`scripts/refresh-licenses.py`](../../scripts/refresh-licenses.py). The choosealicense.com texts have no release tags, so they are pinned to a commit of the repository's `gh-pages` branch through `CHOOSE_A_LICENSE_COMMIT` instead. Review the diff of every refresh before keeping it (see [licensing](../project-template/licensing.md#where-the-texts-come-from)).
-- **Copier itself** is not pinned for consumers, since it runs on their machines, but `_min_copier_version` in [`copier.yml`](../../copier.yml) declares the oldest release the template works with. Raise it in the same change that starts relying on a newer Copier feature, or that finds an older release to misbehave.
-- **Betterleaks**, which the root's linters and every render's linters run, is not an npm package. The local action [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml) pins its version, currently `2.0.3`, and the SHA-256 checksum of its archive. Dependabot sees neither, so raise both by hand, and take the checksum from the checksums file of the new release (see [Betterleaks](../tooling/secret-scanning-betterleaks.md)).
+- **Copier itself** is not pinned for consumers, since it runs on their machines, but `_min_copier_version` in [`copier.yml`](../../copier.yml) declares the oldest release the template works with. Raise it in the same change that starts relying on a newer Copier feature, or that finds an older release to misbehave. The continuous integration renders once with that version, which it reads from `copier.yml`, so the floor it tests is always the declared one (see [testing](testing.md#continuous-integration)).
+- **The Copier the continuous integration renders with** is pinned to an exact version in [`.github/workflows/tests.yml`](../../.github/workflows/tests.yml), currently `9.19.1`, through `PINNED_COPIER_VERSION`. Dependabot does not see a version in a `pip install` command, so raise it by hand, and render with the new version before keeping it.
+- **Betterleaks**, which the root's linters and every render's linters run, is not an npm package. The local action [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml) pins its version, currently `2.0.3`, and the SHA-256 checksum of its archive, for both root workflows. Dependabot sees neither, so raise both by hand, and take the checksum from the checksums file of the new release (see [Betterleaks](../tooling/secret-scanning-betterleaks.md)).
+- **The actions** in that workflow and in [`.github/workflows/linters.yml`](../../.github/workflows/linters.yml) are pinned to the full commit SHA of a release, with the version in a comment next to it, because a tag can be moved and a commit SHA cannot.
 
 ## Dependabot at the Root
 
@@ -62,6 +64,8 @@ Dependabot only covers the root's own actions and npm packages, and Dependabot p
 - **The open Dependabot pull requests**, which are completed as described [above](#dependabot-at-the-root), assigned to the release's milestone and to the user who approves them, and merged (see [GitHub workflow](github-workflow.md#dependabot-pull-requests)).
 - **The npm packages** of the root `package.json` and of `template/package.json`, including `packageManager`, raised together.
 - **The dprint plugins** in the root's and the body's `dprint.json`, whose new versions can format differently, so both sides are formatted and checked with them.
+- **The actions** of the root's workflows, each pinned to the commit SHA of its newest release.
+- **The Copier version** that `PINNED_COPIER_VERSION` in `.github/workflows/tests.yml` names, and **the Python version** of the root's workflows.
 - **Betterleaks**, in the root's local action, with its checksum.
 - **The Node.js version** in `template/.nvmrc` and the `engines` of both `package.json` files.
 
@@ -72,5 +76,6 @@ Each new version is raised as described in [upgrading a body dependency](#upgrad
 - [Installing the tools](../development-setup/installing-the-tools.md) — installing the root's dependencies.
 - [Betterleaks](../tooling/secret-scanning-betterleaks.md) — the secret scanner that is not an npm package.
 - [GitHub workflow](github-workflow.md) — the Dependabot pull requests and the dependency issue of a release.
+- [Testing](testing.md) — the continuous integration that renders with the pinned Copier.
 - [Dependency management](../../template/docs/developer-manual/conventions/dependency-management.md) — the generated project's full rule set.
 - [Licensing](../project-template/licensing.md) — the vendored license texts and where they are pinned.

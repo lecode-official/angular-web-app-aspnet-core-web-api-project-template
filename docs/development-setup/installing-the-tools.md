@@ -27,7 +27,7 @@ The [Claude Code hooks](../tooling/claude-code-hooks.md) that run these tools re
 
 ## Betterleaks
 
-`npm run lint` also scans for secrets with [Betterleaks](https://github.com/betterleaks/betterleaks), which is a single program rather than an npm package, so `npm ci` does not install it. Install it once, preferably in the version the local action [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml) pins:
+`npm run lint` also scans for secrets with [Betterleaks](https://github.com/betterleaks/betterleaks), which is a single program rather than an npm package, so `npm ci` does not install it. Install it once, preferably in the version the continuous integration pins in [`.github/actions/install-betterleaks`](../../.github/actions/install-betterleaks/action.yml) pins:
 
 - **macOS:** with [Homebrew](https://brew.sh/), `brew install betterleaks`.
 - **Windows:** with pip, `pip install betterleaks-cli`. The package holds the native program, not a Python implementation, and puts `betterleaks` on the path.
