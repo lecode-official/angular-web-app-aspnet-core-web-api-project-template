@@ -77,7 +77,7 @@ The milestone is created when the release is [planned](#planning-a-release), bef
 
 Every pull request resolves one issue, and it goes from the work branch into `development`. Its title follows the [title rules](#titles), it carries the issue's `Type:` labels and milestone, and its description says what changed and why, in prose, followed by the disclosure of any AI involvement (see [commit messages](commit-messages.md)) and the line `Resolves #42.` that names the issue. A new pull request on GitHub starts from the [pull request template](../../.github/pull_request_template.md), which holds these three parts as text to replace. A pull request is assigned to whoever is responsible for it. One that is only opened may stay unassigned, so that someone else can take it up for a review, but one that is opened and merged on a single instruction, such as ["finish the issue"](git-workflow.md#ask-for-the-thing-you-want), is assigned to the user who gave it.
 
-The only pull request into `main` is the [release pull request](#releases) from `development`. Any other pull request into `main` has its base branch changed to `development` before it is merged.
+The only pull request into `main` is the [release pull request](#releases) from `development`. The `Check Source Branch` check of the `Pull Requests` workflow fails any other pull request into `main`, and once the branches are [protected](../development-setup/setting-up-github.md#branch-protection), such a pull request cannot be merged until its base branch is changed to `development`.
 
 A pull request is merged with a merge commit, never squashed or rebased (see [the branches](git-workflow.md#the-branches)), and with a message written by hand. GitHub's default merge message does not follow the [commit message](commit-messages.md) rules, so the message is written like any other commit message, including the AI disclosure, and passed explicitly. Its subject names the branch, as in `` Merged `feature/changelog-article` ``, and its body names the pull request and the issue it resolves, as in `Merged pull request #49, which resolves #42.`:
 
@@ -91,13 +91,15 @@ GitHub only closes an issue through `Resolves #42.` when the pull request goes i
 
 Dependabot opens a pull request whenever a newer version of a dependency is released (see [dependency management](dependency-management.md)). Such a pull request has no issue, so it carries the `Dependabot:` label of its ecosystem instead of a `Type:` label. Dependabot sets neither a milestone nor an assignee, so whoever approves its merge assigns it to the milestone of the release it is merged into, and to themselves, since they are responsible for it. Dependabot opens it against `development`, like every other pull request, because its configuration sets `target-branch`.
 
-A security update is the exception. Dependabot applies its configuration only to version updates, so it opens a security update against the default branch, `main`, and without a label. Point it at `development` and give it the label of its ecosystem by hand. Dependabot computed the update against `main`, which `development` always contains, so the diff stays the same:
+A security update is the exception. Dependabot applies its configuration only to version updates, so it opens a security update against the default branch, `main`, and without a label. As soon as it is opened, the [`Dependabot Security Updates`](../../.github/workflows/dependabot-security-updates.yml) workflow points it at `development` and gives it the label of its ecosystem (see [testing](testing.md#continuous-integration)). Dependabot computed the update against `main`, which `development` always contains, so the diff stays the same.
+
+The workflow runs as it is on `main`, so it only takes effect once a release has brought it there. Should it not have run, or have failed for an ecosystem that has no label, point the pull request at `development` and label it by hand:
 
 ```shell
 gh pr edit 14 --base development --add-label "Dependabot: npm Update"
 ```
 
-A pull request that is merged into `main` by mistake is brought back into `development` by merging `main` into `development` through a pull request, never by rewriting either branch.
+Until it is pointed at `development`, its `Check Source Branch` check fails, which is what keeps it out of `main` on a protected repository. A pull request that is merged into `main` by mistake is brought back into `development` by merging `main` into `development` through a pull request, never by rewriting either branch.
 
 Before it is merged, it is reviewed like any other change:
 
@@ -142,9 +144,9 @@ A release is prepared and merged in a fixed order:
    - It checks that the version is the same in the changelog and in the root `package.json` (see [versioning](versioning.md#the-templates-version-is-not-the-bodys)), and that every change a generated project has to carry over by hand has its hint in the update message and its step in the [migration guide](../project-template/migration-guide.md).
 3. **The pull request into `development`.** The release branch is merged into `development` like any other work branch, through a pull request titled `Prepared Release vX.Y.Z` with the line `Resolves #41.` that names the release issue. It goes into `development`, so it links the release issue without closing it.
 4. **The release pull request.** A pull request titled `Release vX.Y.Z`, the one pull request title that is not in the past tense, merges `development` into `main`. It carries `Type: Release` and the same `Resolves` line, and since it goes into the default branch, merging it closes the release issue. Its merge message names the release, as in ``Merged `development` for Release v1.1.0``.
-5. **After the merge.** The merge commit is marked with the release's [tag](git-workflow.md#tags), and a GitHub Release is created from that tag. Then `development` is [brought back in step](git-workflow.md#bringing-development-back-in-step) with `main`, and the milestone is closed.
+5. **After the merge.** The `Release` workflow marks the merge commit with the release's [tag](git-workflow.md#tags) and creates a GitHub Release from that tag. Once it has succeeded, `development` is [brought back in step](git-workflow.md#bringing-development-back-in-step) with `main`, and the milestone is closed.
 
-The GitHub Release is titled like the tag's release, `Release vX.Y.Z`, and its notes are the release's bullets from the changelog, which the tag message repeats, wrapped. How the tag and the GitHub Release are created is covered in [creating the tag](versioning.md#creating-the-tag). The tag is what `copier update` moves a generated project to, so the release is not available to any consumer before it exists.
+The GitHub Release is titled like the tag's release, `Release vX.Y.Z`, and its notes are the release's bullets from the changelog, which the tag message repeats, wrapped. How the workflow creates the tag and the GitHub Release, and how both are created by hand when it fails, is covered in [creating the tag](versioning.md#creating-the-tag). The tag is what `copier update` moves a generated project to, so the release is not available to any consumer before it exists.
 
 ## Related
 

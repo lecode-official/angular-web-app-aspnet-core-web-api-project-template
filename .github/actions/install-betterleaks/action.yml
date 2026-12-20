@@ -1,13 +1,13 @@
 # Installs Betterleaks, which "npm run lint" runs at the root and in every generated project, for the workflows of the template repository (see
 # docs/tooling/secret-scanning-betterleaks.md); Betterleaks is a single Go binary rather than an npm package, so it is downloaded from its GitHub
-# release instead of being installed by "npm ci"; it is not part of the template body, whose "Linters" workflow installs Betterleaks itself
+# release instead of being installed by "npm ci"; it is not part of the template body
 name: Install Betterleaks
 description: Downloads the pinned release of Betterleaks, verifies its checksum, and adds it to the path.
 
 # The version and the checksum are pinned here, in one place, for every workflow of the template repository that installs Betterleaks; they are
-# raised by hand, together with the body's pins in "template/.github/workflows/linters.yml", since Dependabot does not see them (see
-# docs/conventions/dependency-management.md); the checksum is the SHA-256 of the Linux x64 archive, as the release's checksums file lists it, and
-# pinning it means that a release asset that is replaced after the fact fails the installation instead of being run
+# raised by hand, since Dependabot does not see them (see docs/conventions/dependency-management.md); the checksum is the SHA-256 of the Linux x64
+# archive, as the release's checksums file lists it, and pinning it means that a release asset that is replaced after the fact fails the installation
+# instead of being run
 inputs:
   version:
     description: The version of Betterleaks to install, without the leading "v".

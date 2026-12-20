@@ -1,0 +1,213 @@
+# The tests of the template body (see docs/conventions/testing.md); it renders the body with several answer sets, and runs every generated project's
+# own linters, exactly as a consumer would; the template repository's own files are linted in "linters.yml"; neither workflow is part of the template
+# body; the name is the display name of the workflow, shown in the "Actions" tab of the GitHub repository and in the checks of a commit or pull request
+name: Tests
+
+# Defines the events that trigger this workflow; it runs on every pull request, including one from a fork, whose pushes happen in another repository,
+# and on every push to "main" and "development", which checks what the merge of a pull request produced; a push to a work branch is checked by its
+# pull request instead, so that no job has to be skipped to keep a pull request from being checked twice, since a ruleset counts a skipped job as a
+# passed check (see docs/development-setup/setting-up-github.md)
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+
+# Grants the workflow's token nothing but read access to the repository contents, instead of whatever the repository's or organization's default is,
+# which may be write access to everything; rendering needs nothing else
+permissions:
+  contents: read
+
+# Cancels a run that is still in progress when a newer commit is pushed to the same branch or pull request, since only the result for the newest
+# commit matters
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The Copier version every job renders with, unless its answer set asks for the minimum version; it is pinned to an exact version, like every other
+# dependency, and raised by hand, since Dependabot does not see it (see docs/conventions/dependency-management.md)
+env:
+  PINNED_COPIER_VERSION: "9.19.1"
+
+# Defines the jobs that make up the workflow; every action is pinned to the full commit SHA of a release, with the version in a comment, because a tag
+# can be moved to point at different code, while a commit SHA cannot; Dependabot keeps the pins up to date (see .github/dependabot.yml)
+jobs:
+  # Renders the template body once per answer set and verifies the generated project; between them, the answer sets cover every license, a product
+  # name with spaces and a dot, the derived defaults of the product slug, the copyright holder, the maintainer's name, and the branch names as well as
+  # answers of their own, and the oldest Copier version the template supports
+  render:
+    name: Render (${{ matrix.name }})
+    runs-on: ubuntu-latest
+
+    # Stops a run that hangs instead of letting it use up the default limit of six hours; a render with its linters takes a few minutes
+    timeout-minutes: 30
+
+    strategy:
+      # Every answer set runs to the end, even when another one fails, so that a single run shows every answer set a change breaks
+      fail-fast: false
+      matrix:
+        include:
+          # The default answers, which leave every question that has a default to it, including the license, "UNLICENSED"
+          - name: Default Answers
+            product_name: Render Test
+
+          # A product name with spaces and a dot, which is the answer most likely to break a file name, a quoted command, or a link, and answers of
+          # their own for every question whose default is derived from another answer or is a branch name, since the branch names end up in the
+          # editor settings and the documentation
+          - name: Spaces and Dots
+            product_name: Render.Test Web App
+            product_slug: render-test
+            copyright_holder: Continuous Integration Contributors
+            maintainer_name: Continuous Integration Maintainers
+            default_branch: trunk
+            integration_branch: next
+            license: MIT
+
+          # One answer set per remaining license, with the default answers otherwise
+          - name: Apache-2.0
+            license: Apache-2.0
+          - name: BSD-2-Clause
+            license: BSD-2-Clause
+          - name: BSD-3-Clause
+            license: BSD-3-Clause
+          - name: MPL-2.0
+            license: MPL-2.0
+          - name: LGPL-3.0-or-later
+            license: LGPL-3.0-or-later
+          - name: LGPL-3.0-only
+            license: LGPL-3.0-only
+          - name: GPL-3.0-or-later
+            license: GPL-3.0-or-later
+          - name: GPL-3.0-only
+            license: GPL-3.0-only
+          - name: AGPL-3.0-or-later
+            license: AGPL-3.0-or-later
+          - name: AGPL-3.0-only
+            license: AGPL-3.0-only
+
+          # The default answers once more, rendered with the oldest Copier version that "_min_copier_version" in "copier.yml" declares, which is the
+          # only way to prove that the floor still holds
+          - name: Minimum Copier Version
+            copier_version: minimum
+
+    # The generated project is rendered into a directory of its own, next to the checkout, so that its tools never pick up the template repository's
+    # configuration files; an answer the answer set leaves empty is not passed to Copier, so that its default is used
+    env:
+      PRODUCT_NAME: ${{ matrix.product_name || 'Render Test' }}
+      PRODUCT_SLUG: ${{ matrix.product_slug }}
+      COPYRIGHT_HOLDER: ${{ matrix.copyright_holder }}
+      MAINTAINER_NAME: ${{ matrix.maintainer_name }}
+      DEFAULT_BRANCH: ${{ matrix.default_branch }}
+      INTEGRATION_BRANCH: ${{ matrix.integration_branch }}
+      LICENSE: ${{ matrix.license }}
+      RENDER_DIRECTORY: ${{ github.workspace }}/../render
+
+    steps:
+      # The full history is fetched, because Copier reads the template from the Git repository, and "--vcs-ref HEAD" refers to the checked-out commit
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Installs Python, which Copier runs on, in an exact version, like every other dependency
+      - name: Set Up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.18"
+
+      # Installs the pinned Copier version, or, for an answer set that asks for the minimum version, the version "_min_copier_version" in "copier.yml"
+      # declares, which is read from there, so that the tested floor cannot fall behind the declared one
+      - name: Install Copier
+        env:
+          COPIER_VERSION: ${{ matrix.copier_version }}
+        run: |
+          if [ "$COPIER_VERSION" = minimum ]; then
+            COPIER_VERSION=$(sed -n 's/^_min_copier_version: "\(.*\)"$/\1/p' copier.yml)
+            if [ -z "$COPIER_VERSION" ]; then
+              echo "::error::No \"_min_copier_version\" was found in copier.yml"
+              exit 1
+            fi
+          fi
+          COPIER_VERSION="${COPIER_VERSION:-$PINNED_COPIER_VERSION}"
+          echo "Installing Copier $COPIER_VERSION"
+          python -m pip install "copier==$COPIER_VERSION"
+
+      # Renders the template without "--trust"; if Copier ever demands it, an unsafe feature has crept into the template, and the render fails here,
+      # which is exactly what should happen (see AGENTS.md)
+      - name: Render Template
+        run: |
+          answers=()
+          [ -n "$PRODUCT_SLUG" ] && answers+=(--data product_slug="$PRODUCT_SLUG")
+          [ -n "$COPYRIGHT_HOLDER" ] && answers+=(--data copyright_holder="$COPYRIGHT_HOLDER")
+          [ -n "$MAINTAINER_NAME" ] && answers+=(--data maintainer_name="$MAINTAINER_NAME")
+          [ -n "$DEFAULT_BRANCH" ] && answers+=(--data default_branch="$DEFAULT_BRANCH")
+          [ -n "$INTEGRATION_BRANCH" ] && answers+=(--data integration_branch="$INTEGRATION_BRANCH")
+          [ -n "$LICENSE" ] && answers+=(--data license="$LICENSE")
+          copier copy --defaults --vcs-ref HEAD \
+            --data product_name="$PRODUCT_NAME" \
+            --data product_description="A project rendered by the continuous integration of the template." \
+            --data author="Continuous Integration" \
+            --data repository_url=https://github.com/lecode-official/render-test \
+            --data maintainer_url=https://github.com/lecode-official \
+            "${answers[@]}" \
+            . "$RENDER_DIRECTORY"
+
+      # The two placeholder checks from docs/project-template/authoring.md: no placeholder survived, and none was rendered as a Python list
+      - name: Check for Surviving Placeholders
+        working-directory: ${{ env.RENDER_DIRECTORY }}
+        run: |
+          status=0
+          if grep -rn '\[\[' .; then
+            echo "::error::A placeholder survived the render"
+            status=1
+          fi
+          if grep -rnE "\['[^']*'\]\(" .; then
+            echo "::error::A link label was rendered as a Python list (see docs/conventions/markdown-style.md)"
+            status=1
+          fi
+          exit $status
+
+      # Installs Node.js in the version the generated project pins in its ".nvmrc"
+      - name: Set Up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
+
+      # Installs the pinned release of Betterleaks, which the generated project's "npm run lint" runs, but which is not an npm package, so
+      # "npm install" does not install it (see docs/tooling/secret-scanning-betterleaks.md)
+      - name: Install Betterleaks
+        uses: ./.github/actions/install-betterleaks
+
+      # A freshly generated project has no "package-lock.json" yet, so it is installed with "npm install", which is what a consumer does first, too
+      - name: Lint Generated Project
+        working-directory: ${{ env.RENDER_DIRECTORY }}
+        run: |
+          npm install
+          npm run lint
+
+  # Sums up every render job in a single check, so that a ruleset requires this one check rather than every job of the matrix, which would have to be
+  # updated whenever an answer set is added (see docs/development-setup/setting-up-github.md); it runs even when a job it needs failed, since a skipped
+  # job would count as a passed check
+  result:
+    name: Tests Passed
+    runs-on: ubuntu-latest
+    needs:
+      - render
+    if: ${{ always() }}
+
+    # Stops a run that hangs instead of letting it use up the default limit of six hours; the check takes seconds
+    timeout-minutes: 5
+
+    steps:
+      # Fails unless every job it needs succeeded, so that a failed, a cancelled, and a skipped job all fail the check
+      - name: Check Results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "::error::Not every render job succeeded: $RESULTS"
+              exit 1
+            fi
+          done
