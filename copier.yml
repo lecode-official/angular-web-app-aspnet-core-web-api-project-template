@@ -72,8 +72,10 @@ _message_after_copy: |-
 
     git init --initial-branch=[[ default_branch ]]
     npm install
+    dotnet restore "source/web-api/[[ product_name ]] Web API.slnx"
 
-  npm install writes package-lock.json. Commit it with the first commit, since every later install uses npm ci, which needs it.
+  npm install writes package-lock.json, and dotnet restore writes a packages.lock.json for every project. Commit all of them with the
+  first commit, so that every later install and restore gets exactly the locked versions.
 
   Everything else, from setting up GitHub to replacing the placeholder logo, is described in docs/developer-manual/first-steps.md.
 
@@ -84,7 +86,8 @@ _message_after_update: |-
   Updated [[ product_name ]] to the newest version of the Angular web app and ASP.NET Core web API project template. After every update:
 
   - Resolve the conflicts Copier left, as conflict markers in the files or as .rej files next to them.
-  - Run "npm install" if package.json changed, so that the lock file is brought up to date, and commit it.
+  - Run "npm install" if package.json changed, and "dotnet restore" if Directory.Packages.props changed, so that the lock files are
+    brought up to date, and commit them.
   - Read the template's changelog for every release since the previous update:
     https://github.com/lecode-official/angular-web-app-aspnet-core-web-api-project-template/blob/main/CHANGELOG.md
 
@@ -105,8 +108,9 @@ _message_after_update: |-
 product_name:
   type: str
   help: >-
-    The human-readable name of the product (e.g., "Task Board"). It names the solution file, the projects, the web app, and the documentation website,
-    so it may contain spaces and dots, but only letters, digits, spaces, dots, hyphens, underscores, and plus signs.
+    The human-readable name of the product (e.g., "Task Board"). It names the product in the documentation, the read me, the solution file of the web
+    API, and the metadata of its assemblies, so it may contain spaces and dots, but only letters, digits, spaces, dots, hyphens, underscores, and plus
+    signs.
   validator: >-
     [% if not product_name | regex_search('^[A-Za-z0-9]([A-Za-z0-9 ._+-]*[A-Za-z0-9+])?$') %]The product name must start with a letter or a digit,
     must not end with a space, a dot, a hyphen, or an underscore, and may only contain letters, digits, spaces, dots, hyphens, underscores, and plus
@@ -129,6 +133,19 @@ product_description:
   validator: >-
     [% if not product_description | trim %]The product description must not be empty.[% elif product_description | regex_search('["\\\\<>&]')
     %]The product description must not contain double quotes, backslashes, or the characters "<", ">", and "&".[% endif %]
+
+# The default capitalizes every dash-separated part of the product slug, joins them, and appends "WebApi", so "task-board" becomes "TaskBoard.WebApi";
+# a part that starts with a digit, as in "2d-editor", gives a namespace the validator rejects, so its author types one by hand; an update reuses the
+# recorded answer, so the default only reaches new projects
+root_namespace:
+  type: str
+  default: "[[ product_slug.split('-') | map('capitalize') | join ]].WebApi"
+  help: >-
+    The root namespace of the web API, in PascalCase and without spaces (e.g., "TaskBoard.WebApi" or "LeCode.TaskBoard"). It names every project of
+    the web API, together with its namespace, as in "TaskBoard.WebApi.Host" for the host.
+  validator: >-
+    [% if not root_namespace | regex_search('^[A-Z][A-Za-z0-9]*(\\.[A-Z][A-Za-z0-9]*)*$') %]The root namespace must consist of one or more PascalCase
+    identifiers separated by dots, each starting with an uppercase letter and containing only letters and digits.[% endif %]
 
 author:
   type: str
@@ -198,6 +215,28 @@ maintainer_url:
   validator: >-
     [% if not maintainer_url | regex_search('^(https?://|mailto:)[^\\s"<>()]+$') %]The maintainer URL must be an HTTP or HTTPS URL, or a "mailto:"
     link, without spaces or parentheses.[% endif %]
+
+target_framework:
+  type: str
+  default: net10.0
+  help: The target framework the web API is built for.
+  choices:
+    .NET 10 (LTS, supported until November 14, 2028): net10.0
+
+# A free string instead of a list of choices: Copier rejects any answer that is not one of the choices, also when it replays a recorded answer during
+# "copier update", so once a version was dropped from the list, every project that had picked it could no longer be updated; the default, and the
+# bands named in the help, are raised whenever a new SDK is released (see docs/project-template/questions.md)
+dotnet_sdk_version:
+  type: str
+  default: "[% if target_framework == 'net10.0' %]10.0.405[% endif %]"
+  help: >-
+    The .NET SDK version pinned exactly in "global.json". The feature bands of .NET 10 that still receive servicing updates are 10.0.4xx (newest
+    tooling, currently 10.0.405) and 10.0.1xx (the original band, currently 10.0.116). Both carry the same runtime and the same security fixes. Any
+    other released SDK version of the target framework's major version is accepted as well.
+  validator: >-
+    [% if not dotnet_sdk_version | regex_search('^[0-9]+\\.[0-9]+\\.[0-9]{3}$') %]The .NET SDK version must be a full release version, e.g.,
+    "10.0.405".[% elif not dotnet_sdk_version.startswith(target_framework[3:] ~ '.') %]The .NET SDK version must belong to the target framework, i.e.,
+    start with "[[ target_framework[3:] ]].".[% endif %]
 
 license:
   type: str

@@ -2,11 +2,11 @@
 
 This article covers every question the template asks, what each answer feeds, how each answer is validated, and how to add a question.
 
-Copier asks questions **in declaration order**, and a question may only reference the answers above it — which is why `product_slug` is declared after `product_name`, `copyright_holder` and `maintainer_name` after `author`, and `integration_branch` after `default_branch`. It is also why the check that the integration branch differs from the default branch sits in the validator of `integration_branch`, not of `default_branch`.
+Copier asks questions **in declaration order**, and a question may only reference the answers above it — which is why `product_slug` is declared after `product_name`, `root_namespace` after `product_slug`, `copyright_holder` and `maintainer_name` after `author`, `integration_branch` after `default_branch`, and `dotnet_sdk_version` after `target_framework`. It is also why the check that the integration branch differs from the default branch sits in the validator of `integration_branch`, not of `default_branch`.
 
 ## Types and Validation
 
-Every question is declared with `type: str`. Only `license` restricts the answer to a list of `choices`. Every other question accepts free text, and its `validator` rejects an answer that would break the generated project, with a message that says what is allowed.
+Every question is declared with `type: str`. Only `target_framework` and `license` restrict the answer to a list of `choices`. Every other question accepts free text, and its `validator` rejects an answer that would break the generated project, with a message that says what is allowed.
 
 An answer ends up in file names, C# and TypeScript code, HTML, XML, JSON, YAML, Markdown and Python strings. Rather than escaping every answer for every format it lands in, the validators only allow characters that are safe in all of them. Each validator uses the `regex_search` filter of the `jinja2_ansible_filters` extension, which Copier always loads, so none of them costs a `--trust`.
 
@@ -16,25 +16,26 @@ The body does not use every answer yet. An answer that feeds nothing is still as
 
 ## Naming
 
-| Question              | Default                     | Validation                                                                                                                                                                 | Feeds                                                                                                                                                                  |
-| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `product_name`        | —                           | Only letters, digits, spaces, dots, hyphens, underscores and plus signs. Starts with a letter or a digit, and does not end with a space, a dot, a hyphen or an underscore. | The title of the read me and of the documentation, `AGENTS.md`, the community files, the read me of the design assets, and the messages after generating and updating. |
-| `product_slug`        | derived from `product_name` | Lowercase letters and digits in groups separated by single dashes, `^[a-z0-9]+(-[a-z0-9]+)*$`.                                                                             | The root `package.json` name, and the clone directory in the article on installing the tools.                                                                          |
-| `product_description` | —                           | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                                                                                         | The root `package.json` description, the read me, `AGENTS.md`, the index of the documentation, and the index of the User Manual.                                       |
+| Question              | Default                     | Validation                                                                                                                                                                             | Feeds                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `product_name`        | —                           | Only letters, digits, spaces, dots, hyphens, underscores and plus signs. Starts with a letter or a digit, and does not end with a space, a dot, a hyphen or an underscore.             | The title of the read me and of the documentation, `AGENTS.md`, the community files, the read me of the design assets, the `Product` and `AssemblyTitle` of the web API's projects, the name of its solution file and every path that names it: the editor's solution path, the build task, the `build:web-api` script, and the `Stop` hook, and the messages after generating and updating. |
+| `product_slug`        | derived from `product_name` | Lowercase letters and digits in groups separated by single dashes, `^[a-z0-9]+(-[a-z0-9]+)*$`.                                                                                         | The root `package.json` name, the clone directory in the article on installing the tools, and the default of `root_namespace`.                                                                                                                                                                                                                                                               |
+| `root_namespace`      | derived from `product_slug` | One or more PascalCase identifiers separated by dots, each starting with an uppercase letter and containing only letters and digits, such as `TaskBoard.WebApi` or `LeCode.TaskBoard`. | The names of the web API's projects, their namespaces and assemblies, and every path that names them: the solution, the project references, the application part of the host, the run task and the launch configuration, the `start:web-api` script, and the documentation.                                                                                                                  |
+| `product_description` | —                           | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                                                                                                     | The root `package.json` description, the read me, `AGENTS.md`, the index of the documentation, and the index of the User Manual.                                                                                                                                                                                                                                                             |
 
 The product name and the slug are deliberately separate, because the product name is a display name that ends up in file names with spaces, while the slug is a URL- and directory-safe identifier.
 
-The `product_slug` default lowercases the product name and turns every run of characters other than a lowercase letter or a digit into a single dash, then strips a leading or trailing dash. So `Task Board 2.0` becomes `task-board-2-0`. An update reuses a project's recorded answers, so a changed default only reaches new projects.
+The `product_slug` default lowercases the product name and turns every run of characters other than a lowercase letter or a digit into a single dash, then strips a leading or trailing dash. So `Task Board 2.0` becomes `task-board-2-0`. The `root_namespace` default capitalizes every dash-separated part of `product_slug`, joins them, and appends `WebApi`, `[[ product_slug.split('-') | map('capitalize') | join ]].WebApi`, so `task-board` becomes `TaskBoard.WebApi`. The suffix says that the projects hold the web API of the product, and not the whole product, and it is only a default: a project that wants its projects named `TaskBoard.Host` and so on answers `TaskBoard`. A part that starts with a digit, as in `2d-editor`, gives a namespace the validator rejects, so its author types one by hand. An update reuses a project's recorded answers, so a changed default only reaches new projects.
 
 ## Authorship
 
-| Question           | Default          | Validation                                                                                                 | Feeds                                                                                  |
-| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | The `author` of the root `package.json`.                                               |
-| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | The license text, for the licenses that take a substitution.                           |
-| `copyright_year`   | the current year | Exactly four digits.                                                                                       | The same place.                                                                        |
-| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | `SECURITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTORS.md`, as the contact for reports. |
-| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | The same three files.                                                                  |
+| Question           | Default          | Validation                                                                                                 | Feeds                                                                                                       |
+| ------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `author`           | —                | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | The `author` of the root `package.json`, and the `Authors` of the web API's projects.                       |
+| `copyright_holder` | `author`         | Not empty, and none of `"`, `\`, `<`, `>` and `&`.                                                         | The license text, for the licenses that take a substitution, and the `Copyright` of the web API's projects. |
+| `copyright_year`   | the current year | Exactly four digits.                                                                                       | The same place.                                                                                             |
+| `maintainer_name`  | `author`         | Not empty, and none of `"`, `\`, `[`, `]`, `<`, `>` and `&`.                                               | `SECURITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTORS.md`, as the contact for reports.                      |
+| `maintainer_url`   | —                | Starts with `http://`, `https://` or `mailto:`, and contains no whitespace, `"`, `<`, `>`, or parentheses. | The same three files.                                                                                       |
 
 The maintainer's name and URL are meant to be written into a Markdown link, `[name](url)`, which is why the name may not contain square brackets and the URL may not contain parentheses. `author` follows the same rule as `maintainer_name`, because it is that question's default.
 
@@ -50,11 +51,33 @@ The `copyright_year` default is rendered as `[[ '%Y' | strftime ]]`, so it is al
 
 The branch names are limited to the characters Git allows in a branch name that are also safe in the YAML and JSON they end up in.
 
-## License
+## Toolchain and License
 
-| Question  | Default      | Validation            | Feeds                                                                             |
-| --------- | ------------ | --------------------- | --------------------------------------------------------------------------------- |
-| `license` | `UNLICENSED` | One of the `choices`. | The `LICENSE` file, the read me, `CONTRIBUTING.md`, and the architecture article. |
+| Question             | Default                  | Validation                                                                                                         | Feeds                                                                                                   |
+| -------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `target_framework`   | `net10.0`                | One of the `choices`, of which `net10.0` is the only one.                                                          | The `TargetFramework` of the web API's projects, and the build output path in the launch configuration. |
+| `dotnet_sdk_version` | `10.0.405` for `net10.0` | A full release version of the form `X.Y.ZZZ`, starting with the target framework's version, `10.0.` for `net10.0`. | The SDK version pinned exactly in `global.json`, and the dependency management article.                 |
+| `license`            | `UNLICENSED`             | One of the `choices`.                                                                                              | The `LICENSE` file, the read me, `CONTRIBUTING.md`, and the architecture article.                       |
+
+### `target_framework`
+
+Only `net10.0` today. .NET 10 is the current LTS release, supported until 14 November 2028. .NET 11 is at release-candidate stage with no stable SDK, so there is nothing else to offer.
+
+It is still a question with `choices` rather than a constant, although it has a single answer. Every generated project records it in `.copier-answers.yml`, so the day a new .NET release is added as a second choice, a project can switch to it with `copier update` and keep every file that depends on it consistent. A constant would have to be turned into a question first. Add a choice here when a new release ships, together with its branch in the `dotnet_sdk_version` default.
+
+### `dotnet_sdk_version`
+
+The version pinned exactly in `global.json`. A .NET SDK version is `major.minor.<band><patch>`, and a new feature band opens when the tooling gains features rather than when the runtime changes, so every band of a release carries the same runtime.
+
+**It is a free string, not a list of choices.** Copier rejects any answer that is not one of a question's `choices`, and it does so also when it replays the recorded answers during `copier update`. With a list, dropping a superseded version from it would make every project that had picked that version impossible to update. A free string keeps every recorded version valid, and the validator still rejects an answer that is not a release version or that belongs to a different .NET release than the target framework.
+
+The `help` text names the feature bands that still receive servicing updates, with the newest patch of each: `10.0.4xx`, currently `10.0.405`, for the newest tooling, and `10.0.1xx`, currently `10.0.116`, for the original band. The `10.0.2xx` and `10.0.3xx` bands stopped receiving patches in May and August 2026, so the help no longer names them, although the validator still accepts their versions.
+
+The default is rendered from `target_framework`, as `[% if target_framework == 'net10.0' %]10.0.405[% endif %]`. When a new SDK ships:
+
+1. Raise the version in the default, if the new SDK is the newest patch of the newest serviced band.
+2. Update the bands and the versions named in the `help` text, and drop a band that stopped receiving patches.
+3. Render a project with the new version (see [testing](../conventions/testing.md)), and raise the SDK versions in the render matrix of [`.github/workflows/tests.yml`](../../.github/workflows/tests.yml) to match.
 
 ### `license`
 

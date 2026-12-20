@@ -30,15 +30,20 @@ It does not reach into `template/`, whose dependencies are raised deliberately a
 
 ## The Body's Dependencies
 
-Everything the body pins becomes a pin in every generated project, so the body follows the generated project's [dependency management](../../template/docs/developer-manual/conventions/dependency-management.md) rules unchanged: exact versions in `template/package.json`, and a Node.js version pinned in `template/.nvmrc`.
+Everything the body pins becomes a pin in every generated project, so the body follows the generated project's [dependency management](../../template/docs/developer-manual/conventions/dependency-management.md) rules unchanged: exact package versions declared once in `template/Directory.Packages.props`, `RestorePackagesWithLockFile` on every project, exact versions in `template/package.json`, and a Node.js version pinned in `template/.nvmrc`.
+
+Two pins are not constants at all:
+
+- **The .NET SDK version** in `template/global.json` is the answer to the `dotnet_sdk_version` question. Its default and its help text name the newest patches of the serviced feature bands, and are raised when a new SDK ships (see [questions](../project-template/questions.md#dotnet_sdk_version)).
+- **The target framework** is the answer to `target_framework`, and a new choice is added when a new .NET release ships.
 
 ## No Lock Files in the Body
 
-The body ships no `package-lock.json`. A generated project runs `npm install` once, right after it is generated, and commits the lock file it writes (see [rendering and updating](../project-template/rendering-and-updating.md#after-generating)). From then on it installs with `npm ci`, like any other project.
+The body ships neither a `package-lock.json` nor any `packages.lock.json`. A generated project runs `npm install` and `dotnet restore` once, right after it is generated, and commits the lock files they write (see [rendering and updating](../project-template/rendering-and-updating.md#after-generating)). From then on it installs with `npm ci`, like any other project.
 
-Generating the lock file during rendering is not an option, because running a command at render time needs a Copier task, and a task forces every consumer to render with `--trust`.
+Generating the lock files during rendering is not an option, because running a command at render time needs a Copier task, and a task forces every consumer to render with `--trust`.
 
-Shipping it in the body would work for a first render, but it breaks `copier update`. A lock file records the whole resolved dependency graph, including every dependency a consumer has added since. As soon as a project's graph differs from the template's, every template change to the lock file arrives as a large merge conflict in a file nobody edits by hand. Without a lock file in the body, a template update only changes version strings in `package.json`, and the consumer's own `npm install` brings their lock file up to date.
+Shipping them in the body would work for a first render, but it breaks `copier update`. A lock file records the whole resolved dependency graph, including every dependency a consumer has added since. As soon as a project's graph differs from the template's, every template change to the lock file arrives as a large merge conflict in a file nobody edits by hand. Without a lock file in the body, a template update only changes version strings in `package.json` or a project file, and the consumer's own `npm install` or `dotnet restore` brings their lock file up to date.
 
 The cost is that a generated project's first install resolves transitive dependencies on the day it runs, rather than to versions the template chose. The direct dependencies are still pinned exactly, and everything is locked from the first commit on.
 
@@ -52,7 +57,7 @@ The reason is that a root article and a body article are written to the same con
 
 1. Change the version in the template file.
 2. Render a project (see [authoring](../project-template/authoring.md#verifying-a-change)).
-3. In the render, run `npm install`, which is what a consumer does first, then lint.
+3. In the render, run `npm install` and `dotnet restore`, which is what a consumer does first, then lint and build.
 4. If the dependency also has a root counterpart, raise that in the same change.
 
 The upgrade reaches existing generated projects through `copier update`, as an ordinary change to their version strings.
@@ -67,9 +72,9 @@ Dependabot only covers the root's own actions and npm packages, and Dependabot p
 - **The actions** of the root's workflows, each pinned to the commit SHA of its newest release.
 - **The Copier version** that `PINNED_COPIER_VERSION` in `.github/workflows/tests.yml` names, and **the Python version** of the root's workflows.
 - **Betterleaks**, in the root's local action, with its checksum.
-- **The Node.js version** in `template/.nvmrc` and the `engines` of both `package.json` files.
+- **The body's own dependencies:** its NuGet packages, the Node.js version in `template/.nvmrc` and the `engines` of both `package.json` files, and the default and the serviced bands of `dotnet_sdk_version` (see [questions](../project-template/questions.md#dotnet_sdk_version)).
 
-Each new version is raised as described in [upgrading a body dependency](#upgrading-a-body-dependency), its release notes read for anything that breaks, and the template rendered with it. A major release that needs more than a version bump gets an issue of its own instead.
+Each new version is raised as described in [upgrading a body dependency](#upgrading-a-body-dependency), its release notes read for anything that breaks, and the template rendered with it. A major release that needs more than a version bump gets an issue of its own instead. A new SDK is an answer, so a generated project only gets it when it updates with the new version, which the update message and the [migration guide](../project-template/migration-guide.md) tell it to do.
 
 ## Related
 

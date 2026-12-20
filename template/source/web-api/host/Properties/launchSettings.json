@@ -1,0 +1,14 @@
+{
+    // The launch profile that "dotnet run" and the debugger of Visual Studio Code use when the web API is started locally; it is never used in
+    // production, where the environment and the address come from the deployment instead
+    "profiles": {
+        "http": {
+            "commandName": "Project",
+            "launchBrowser": false,
+            "applicationUrl": "http://localhost:5100",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        }
+    }
+}

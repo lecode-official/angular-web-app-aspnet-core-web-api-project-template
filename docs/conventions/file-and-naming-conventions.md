@@ -18,7 +18,7 @@ Files with a conventional or tool-mandated name keep that name:
 
 ## The Body Uses the Generated Project's Names
 
-A path under `template/` is the path the file will have in the generated project, so the body follows the generated project's [file and naming conventions](../../template/docs/developer-manual/conventions/file-and-naming-conventions.md): kebab-case by default, and the files everyone recognizes, or whose tool dictates their name, under their standard names.
+A path under `template/` is the path the file will have in the generated project, so the body follows the generated project's [file and naming conventions](../../template/docs/developer-manual/conventions/file-and-naming-conventions.md): kebab-case by default, PascalCase inside a C# project's own source tree, one type per file, the files everyone recognizes, or whose tool dictates their name, under their standard names, project files named after their root namespace, and solution files named after the product and the part of the product they hold.
 
 No file in the body carries a `.jinja` suffix. `_templates_suffix` is empty, so every file is a template under its real name (see [authoring](../project-template/authoring.md#no-jinja-extension)).
 
@@ -26,8 +26,9 @@ No file in the body carries a `.jinja` suffix. `_templates_suffix` is empty, so 
 
 Copier renders path names too, and which answer goes into a path is decided by what the path is for:
 
-- **A directory takes a slug**, never the product name, as in `template/[[ product_slug ]]/`. A slug is lowercase and dash-separated by the question's contract, so the directory follows the kebab-case rule once rendered.
-- **A project or solution file takes the product name**, spaces included, as in `template/source/[[ product_name ]].slnx`. The directory says where the project sits, and the file says what the product is called.
+- **A directory takes no placeholder at all**, and if it ever needs one, a slug, never the product name. A slug is lowercase and dash-separated by the question's contract, so the directory follows the kebab-case rule once rendered. The web API's directories, such as `template/source/web-api/host/`, are named after what they hold, so they are the same in every generated project.
+- **A project file takes the root namespace**, followed by the part of the web API it holds: `template/source/web-api/host/[[ root_namespace ]].Host.csproj`, and likewise for every other layer. A project's file name is its assembly name and its root namespace, so it has to be a valid namespace, which the product name, with its spaces and dots, is not. The directory says where the project sits, and the file says what it is called.
+- **A solution file takes the product name**, spaces included, followed by the part of the product it holds: `template/source/web-api/[[ product_name ]] Web API.slnx`. A solution is opened by people and never referenced by code, so it takes the display name, and the suffix keeps the solutions of different parts of the product from ever having the same name.
 - **Anything else takes no placeholder.** A file named after an answer is a file every consumer has to find under a different name, and every shell command that names it needs quoting.
 
 `[` and `]` are character-class syntax in a glob, so a shell pattern that spells out a placeholder path literally matches nothing. Quote such paths, or match the directory with a `*`.
@@ -38,4 +39,5 @@ One file in the body has a name and place Copier depends on: [`template/.copier-
 
 - [Template structure](../project-template/template-structure.md) — what lives at the root and what lives in the body.
 - [Questions](../project-template/questions.md) — the slugs and names that end up in paths.
+- [C# style](csharp-style.md) — the naming rules inside a C# file.
 - [File and naming conventions](../../template/docs/developer-manual/conventions/file-and-naming-conventions.md) — the generated project's full rule set.

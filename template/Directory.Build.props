@@ -1,0 +1,16 @@
+<Project>
+    <!--
+        Holds the build settings that every .NET project in the repository shares; MSBuild only imports the "Directory.Build.props" closest to a
+        project, so "source/web-api/Directory.Build.props" imports this file explicitly before adding the settings of the web API's projects (see
+        Architecture)
+    -->
+
+    <!-- Dependency Auditing -->
+    <PropertyGroup>
+        <!--
+            Audits the transitive dependencies for known vulnerabilities as well, not only the direct ones; a vulnerable package is reported as a
+            warning on every restore (see Dependency Management)
+        -->
+        <NuGetAuditMode>all</NuGetAuditMode>
+    </PropertyGroup>
+</Project>

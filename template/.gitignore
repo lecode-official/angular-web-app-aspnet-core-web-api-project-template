@@ -25,6 +25,9 @@ Thumbs.db
 # Installed packages
 node_modules/
 
+# Build output; every project's "bin" and "obj" are redirected here (see Architecture)
+/build/
+
 # Local environment configuration, which contains secrets and machine-specific values
 .env
 

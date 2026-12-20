@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <!--
+        The host of the web API, which is the application that is run and deployed: it configures the web server and the middleware pipeline, and it is
+        the composition root, the one place that references every layer and registers their types with the dependency injection container, so that no
+        layer has to know about the implementations of the layer below it (see Architecture); the shared build settings come from
+        "source/web-api/Directory.Build.props"
+    -->
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <AssemblyTitle>[[ product_name ]] Web API</AssemblyTitle>
+    </PropertyGroup>
+
+    <!-- Application Parts -->
+    <PropertyGroup>
+        <!--
+            The Web SDK would otherwise register every referenced assembly that references ASP.NET Core MVC as an application part by itself, but it
+            only decides that again when the list of references changes, so the first controller added to a controllers layer that was built empty
+            before would not be found until a clean build; the controllers layer is registered explicitly below instead
+        -->
+        <GenerateMvcApplicationPartsAssemblyAttributes>false</GenerateMvcApplicationPartsAssemblyAttributes>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- Registers the controllers layer as an application part, so that "AddControllers" in "Program.cs" finds every controller in it -->
+        <AssemblyAttribute Include="Microsoft.AspNetCore.Mvc.ApplicationParts.ApplicationPartAttribute">
+            <_Parameter1>[[ root_namespace ]].Controllers</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
+
+    <!-- Referenced Projects -->
+    <ItemGroup>
+        <ProjectReference Include="../controllers/[[ root_namespace ]].Controllers.csproj" />
+        <ProjectReference Include="../services/[[ root_namespace ]].Services.csproj" />
+        <ProjectReference Include="../repositories/[[ root_namespace ]].Repositories.csproj" />
+        <ProjectReference Include="../gateways/[[ root_namespace ]].Gateways.csproj" />
+    </ItemGroup>
+</Project>

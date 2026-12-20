@@ -212,5 +212,35 @@
                 "color": "terminal.ansiCyan",
             },
         },
+
+        // Builds the solution of the web API; this is also the "preLaunchTask" of the "Debug Web API" launch configuration, so that the debugger always
+        // starts the web API from a fresh build
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "dotnet build \"source/web-api/[[ product_name ]] Web API.slnx\"",
+            "problemMatcher": ["$msCompile"],
+            "group": {
+                "kind": "build",
+                "isDefault": true,
+            },
+            "icon": {
+                "id": "tools",
+                "color": "terminal.ansiRed",
+            },
+        },
+
+        // Runs the web API with the launch profile of its host, so that it listens on the same address in the Development environment as when it is
+        // debugged
+        {
+            "label": "Run Web API",
+            "type": "shell",
+            "command": "dotnet run --project \"source/web-api/host/[[ root_namespace ]].Host.csproj\"",
+            "problemMatcher": ["$msCompile"],
+            "icon": {
+                "id": "play",
+                "color": "terminal.ansiGreen",
+            },
+        },
     ],
 }

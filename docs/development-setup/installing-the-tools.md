@@ -1,6 +1,6 @@
 # Installing the Tools
 
-This article covers what to install before working on the template: what the root needs for its own linters, what rendering a change needs on top, and the optional tools. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
+This article covers what to install before working on the template: what the root needs for its own linters, what rendering and verifying a change needs on top, and the optional tools. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
 
 ## Git
 
@@ -37,7 +37,13 @@ Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanni
 
 ## Copier
 
-Rendering the template needs [Copier](https://copier.readthedocs.io/en/stable/#installation), at least the version `_min_copier_version` in [`copier.yml`](../../copier.yml) names. Install it as an isolated command-line tool rather than into a project's Python environment, for example with `pipx install copier` or `uv tool install copier`.
+Rendering the template needs [Copier](https://copier.readthedocs.io/en/stable/#installation), at least the version `_min_copier_version` in [`copier.yml`](../../copier.yml) names. Install it as an isolated command-line tool rather than into a project's Python environment, for example with `pipx install copier` or `uv tool install copier`. The template's continuous integration renders with the exact version pinned in [`.github/workflows/tests.yml`](../../.github/workflows/tests.yml), so a local render with that version matches it most closely.
+
+## The .NET SDK
+
+A rendered project is verified with its own toolchain, so checking a change to the body needs the [.NET SDK](https://dotnet.microsoft.com/download) too, at the exact version the render's `global.json` pins. That is the answer to the `dotnet_sdk_version` question, so a change that is rendered once per serviced SDK band needs the SDK of each of those renders installed. `global.json` disables roll-forward, so a mismatched SDK fails outright.
+
+The render's own [installing the tools](../../template/docs/developer-manual/development-setup/installing-the-tools.md) article covers it in detail, from the generated project's point of view.
 
 ## Python
 

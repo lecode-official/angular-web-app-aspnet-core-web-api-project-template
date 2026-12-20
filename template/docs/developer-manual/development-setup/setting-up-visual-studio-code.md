@@ -18,9 +18,9 @@ code .
 
 Open the root of the repository as a folder. On first opening it, Visual Studio Code offers to install the extensions recommended in [`extensions.json`](../../../.vscode/extensions.json). Install all of them. If the offer was dismissed, run "Extensions: Show Recommended Extensions" from the command palette and install them from there.
 
-One of them, [Workspace Config Plus](https://marketplace.visualstudio.com/items?itemName=Swellaby.workspace-config-plus), is not optional in practice. The repository splits its editor configuration into a committed shared layer and a personal local layer, and that extension is what merges the two into the configuration the editor actually reads. Without it, **none** of the shared configuration takes effect: format-on-save and the linter integrations silently do nothing, with no error to explain why.
+One of them, [Workspace Config Plus](https://marketplace.visualstudio.com/items?itemName=Swellaby.workspace-config-plus), is not optional in practice. The repository splits its editor configuration into a committed shared layer and a personal local layer, and that extension is what merges the two into the configuration the editor actually reads. Without it, **none** of the shared configuration takes effect: format-on-save, the solution path the C# extension reads, and the linter integrations all silently do nothing, with no error to explain why.
 
-The dprint extension uses the project's own `dprint`, which `npm ci` installs (see [installing the tools](installing-the-tools.md)).
+The C# extension needs the [.NET SDK](installing-the-tools.md#net-sdk) to be installed first, and the dprint extension uses the project's own `dprint`, which `npm ci` installs (see [installing the tools](installing-the-tools.md)).
 
 ## How the Configuration Works
 

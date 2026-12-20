@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+        The controllers layer, the presentation layer of the web API: the controllers of its HTTP interface, its request and response models, which are
+        its public contract, and authentication, but no business logic; it only talks to the services layer below it (see Architecture)
+    -->
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <AssemblyTitle>[[ product_name ]] Web API Controllers</AssemblyTitle>
+    </PropertyGroup>
+
+    <!-- Referenced Frameworks -->
+    <ItemGroup>
+        <!--
+            Brings in ASP.NET Core, which a class library does not reference on its own; the host registers this assembly as an application part, which
+            is how it finds the controllers in it
+        -->
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <!-- Referenced Projects -->
+    <ItemGroup>
+        <ProjectReference Include="../services/[[ root_namespace ]].Services.csproj" />
+    </ItemGroup>
+</Project>

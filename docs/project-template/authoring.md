@@ -25,10 +25,10 @@ Copier copies a file verbatim if it cannot read it as a template, so binary file
 Copier renders path names too, so a directory or a file in the body can carry a placeholder in its name, such as a solution file named after the product:
 
 ```text
-template/source/[[ product_name ]].slnx
+template/source/web-api/[[ product_name ]] Web API.slnx
 ```
 
-This is load-bearing for a C# layout, where a project file is named after the product rather than after its directory ([file and naming conventions](../conventions/file-and-naming-conventions.md#placeholders-in-paths) covers which answer goes into which path).
+This is load-bearing for a C# layout, where a solution or project file is named after an answer rather than after its directory ([file and naming conventions](../conventions/file-and-naming-conventions.md#placeholders-in-paths) covers which answer goes into which path).
 
 One consequence to keep in mind: `[` and `]` are character-class syntax in a glob, so a shell pattern that spells out a literal placeholder path matches nothing. Quote such paths, or match the directory with a `*`.
 
@@ -97,6 +97,7 @@ copier copy --defaults --vcs-ref HEAD --data product_name="Render Test" \
 
 cd /tmp/render-test
 npm install && npm run lint
+dotnet build "source/web-api/Render Test Web API.slnx" --configuration Release
 ```
 
 Then check the things that only a render reveals:

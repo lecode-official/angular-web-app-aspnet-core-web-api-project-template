@@ -6,7 +6,7 @@ This section covers everything to install and set up before working on the templ
 2. [Setting up GitHub](setting-up-github.md)
 3. [Setting up Visual Studio Code](setting-up-visual-studio-code.md)
 
-Working on the template's own files needs only Git, Node.js, and Betterleaks. Verifying a change to the template body by rendering it needs Copier on top. Setting up GitHub is only needed once, for a new repository, and Visual Studio Code is optional.
+Working on the template's own files needs only Git, Node.js, and Betterleaks. Verifying a change to the template body by rendering it needs Copier and the .NET SDK on top. Setting up GitHub is only needed once, for a new repository, and Visual Studio Code is optional.
 
 ## Related
 

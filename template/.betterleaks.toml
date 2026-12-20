@@ -24,6 +24,7 @@ matchesAny(attributes["path"], [
   `\.user$`,
   `\.suo$`,
   `(?:^|/)node_modules/`,
+  `^(?:\./)?build/`,
   `(?:^|/)\.env$`,
   `(?:^|/)TODO\.md$`,
   `(?:^|/)\.VSCodeCounter/`,

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+        The gateways layer, the data access of the web API: thin wrappers around one external source each, such as the database, a cache, or an
+        external service, with the row models of that source; it references no other layer (see Architecture)
+    -->
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <AssemblyTitle>[[ product_name ]] Web API Gateways</AssemblyTitle>
+    </PropertyGroup>
+</Project>

@@ -11,7 +11,9 @@
         "lint:markdownlint": "npx markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\"",
         "lint:cspell": "npx cspell lint --no-progress \"**/*\"",
         "lint:betterleaks": "betterleaks fs . --config .betterleaks.toml --ignore-file .betterleaksignore --allow-signature betterleaks:allow --validate=false --analyze=false --redact --no-banner --no-color",
-        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks"
+        "lint": "run-s --continue-on-error lint:dprint lint:markdownlint lint:cspell lint:betterleaks",
+        "build:web-api": "dotnet build \"source/web-api/[[ product_name ]] Web API.slnx\"",
+        "start:web-api": "dotnet run --project \"source/web-api/host/[[ root_namespace ]].Host.csproj\""
     },
     "devDependencies": {
         "@cspell/dict-de-de": "4.1.5",

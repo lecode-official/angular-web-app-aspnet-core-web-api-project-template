@@ -14,9 +14,21 @@ That decides what each side may talk about:
 
 The same goes for links. A body file never links to anything outside `template/`, because a generated project has no `docs/`, `licenses/` or `copier.yml` of its own, so the link breaks in every project rendered from it. When a body comment refers to an article, it refers to the generated project's own article.
 
+## C# Documentation Comments
+
+The C# in the body follows the generated project's [comments and documentation comments](../../template/docs/developer-manual/conventions/comments-and-documentation.md) article unchanged:
+
+- Every type and every member, including `private` ones, has an XML documentation comment.
+- The wording is fixed: `Represents a ...` for types, `Contains ...` for fields and constants, a third-person verb for methods, `Gets ...` or `Gets or sets ...` for properties.
+- A `<returns>` element starts with "Returns". C# keywords are marked up with `<see langword="..."/>`, types and members with `<see cref="..."/>`, and other code with `<c>...</c>`, because a documentation comment is XML, not Markdown.
+- `<inheritdoc/>` where a member implements or overrides one and has nothing to add.
+- A `<summary>` explains why the member exists, not only what it does.
+
+A documentation comment in the body is read by a generated project's developer, so it describes the generated code in its own terms. A placeholder may appear in one, but it changes the line's rendered width (see [line length](line-length.md)).
+
 ## Comments in Configuration Files
 
-Both sides carry heavily commented configuration: the JSONC files ([`dprint.json`](../../dprint.json), [`.cspell.json`](../../.cspell.json), `.vscode/*.json`), the YAML files ([`copier.yml`](../../copier.yml), [`.markdownlint.yml`](../../.markdownlint.yml), the GitHub configuration), `.editorconfig`, and `.gitignore`. The rules are the same on both sides:
+Both sides carry heavily commented configuration: the JSONC files ([`dprint.json`](../../dprint.json), [`.cspell.json`](../../.cspell.json), `.vscode/*.json`), the YAML files ([`copier.yml`](../../copier.yml), [`.markdownlint.yml`](../../.markdownlint.yml), the GitHub configuration), `.editorconfig`, `.gitignore`, and the XML comments in the body's project files. The rules are the same on both sides:
 
 - **A comment explains why a setting exists**, or what would go wrong without it. A setting whose purpose is obvious from its name needs no comment.
 - **A comment sits on its own line above the setting it describes**, never at the end of that line.
@@ -37,7 +49,7 @@ The root's [`scripts/`](../../scripts/) holds Python, written this way:
 
 The punctuation rule is the same throughout the repository:
 
-- **Prose** ends its sentences with periods and never joins two sentences with a semicolon. That covers Markdown, documentation comments, docstrings, and the `help` strings and `validator` messages in [`copier.yml`](../../copier.yml), which are the only explanation a person rendering the template ever sees.
+- **Prose** ends its sentences with periods and never joins two sentences with a semicolon. That covers Markdown, XML documentation comments, Python docstrings, and the `help` strings and `validator` messages in [`copier.yml`](../../copier.yml), which are the only explanation a person rendering the template ever sees.
 - **Plain comments** (`//`, `#`, `<!-- -->`) do the reverse. Sentences are separated by semicolons, and the last one takes no terminal punctuation.
 
 Whatever the kind, a comment explains a non-obvious *why*: a hidden constraint, an ordering requirement, a workaround, a Copier behavior that would otherwise look like a mistake. A comment that only restates what the code says does not earn its place.
@@ -51,3 +63,5 @@ Whatever the kind, a comment explains a non-obvious *why*: a hidden constraint, 
 
 - [Markdown style](markdown-style.md) — the rules for the articles themselves.
 - [Line length](line-length.md) — how far a comment is filled.
+- [C# style](csharp-style.md) — the code these comments document.
+- [Comments and documentation comments](../../template/docs/developer-manual/conventions/comments-and-documentation.md) — the generated project's full rule set.

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+        The services layer, the business logic of the web API: its use cases, business rules, invariants, and authorization rules, expressed in its own
+        domain model; it owns the interfaces of the repositories it needs, which the repositories layer implements, so it references no other layer and
+        can be tested without any persistence (see Architecture)
+    -->
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <AssemblyTitle>[[ product_name ]] Web API Services</AssemblyTitle>
+    </PropertyGroup>
+</Project>

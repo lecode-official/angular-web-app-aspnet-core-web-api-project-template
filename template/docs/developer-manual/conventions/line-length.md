@@ -4,7 +4,7 @@ This article covers the 150-character line limit: where it is enforced, where it
 
 ## 150 Characters, in Every Language
 
-No line of code exceeds 150 characters. The limit lives in [`dprint.json`](../../../dprint.json) as `lineWidth`, and dprint applies it to every language it formats — JSON, YAML, and TOML. [`.editorconfig`](../../../.editorconfig) states it as `max_line_length` for the editors that read it. The limit applies just as much to the languages dprint does not format, where nothing enforces it automatically.
+No line of code exceeds 150 characters. The limit lives in [`dprint.json`](../../../dprint.json) as `lineWidth`, and dprint applies it to every language it formats — C#, XML (including `.csproj`, `.props`, and `.slnx`), JSON, YAML, and TOML. [`.editorconfig`](../../../.editorconfig) states it as `max_line_length` for the editors that read it. The limit applies just as much to the languages dprint does not format, where nothing enforces it automatically.
 
 This is a hard limit, not a target. There are exactly two exceptions:
 
@@ -15,18 +15,31 @@ This is a hard limit, not a target. There are exactly two exceptions:
 
 dprint reflows code, but it never reflows the inside of a comment or a string. Those are the author's job, and the rule is symmetrical:
 
-**A comment or a string literal split over several lines is filled to the limit. Break only when the next word would not fit.**
+**A comment, an XML documentation comment, or a string literal split over several lines is filled to the limit. Break only when the next word would not fit.**
 
-So a comment line that stops at column 100 while the next word would have fit at column 120 is wrong, and so is a string constant whose pieces are split short of the limit. This matters because the alternative is invisible drift: every author wraps at a slightly different width, and every later edit re-wraps the paragraph differently, so a one-word change shows up as a five-line diff.
+So a documentation comment line that stops at column 100 while the next word would have fit at column 120 is wrong, and so is a string constant whose pieces are split short of the limit. This matters because the alternative is invisible drift: every author wraps at a slightly different width, and every later edit re-wraps the paragraph differently, so a one-word change shows up as a five-line diff.
 
-The same applies to the `//` comments in the JSONC configuration files, and to the `#` comments in the YAML and TOML files and in `.editorconfig`.
+The same applies to the `//` comments in C# and in the JSONC configuration files, to the `<!-- -->` comments in the MSBuild files, and to the `#` comments in the YAML and TOML files and in `.editorconfig`.
 
 ## Two Things That Are Never Reflowed
 
 - **Preformatted lines.** An indented block inside a comment — a usage example, a command, a sample payload — keeps its own line breaks. Indentation is the signal.
-- **List items.** A `-` item in a comment starts its own paragraph and is filled independently. A continuation line of a list item is indented under the item's text.
+- **List items and tag paragraphs.** A `-` item in a comment, and each `<param>`/`<returns>`/`<exception>` tag of an XML documentation comment, starts its own paragraph and is filled independently. A continuation line of a list item is indented under the item's text.
+
+## Splitting a String Literal
+
+When a string is split across lines, each piece is a literal of its own joined with `+`, and **the space between two words stays at the end of the preceding piece**:
+
+```csharp
+private const string Description = "Returns every task of the board that the caller may see. The tasks are ordered by their due date, and a task " +
+    "without one comes last.";
+```
+
+Never `" ...and a task"` plus `" without one..."`: a leading space on the continuation reads as an indentation mistake, and the two forms mixed in one file make it impossible to see at a glance where the space actually is. Continuation pieces are indented one level from the line that opens the statement.
 
 ## Related
 
 - [Formatting (dprint)](../tooling/formatting-dprint.md) — the formatter that owns everything else about layout.
 - [Markdown style](markdown-style.md) — the exempt case.
+- [Comments and documentation comments](comments-and-documentation.md) — what goes inside those blocks.
+- [C# style](csharp-style.md) — the rest of the conventions the formatter does not own.

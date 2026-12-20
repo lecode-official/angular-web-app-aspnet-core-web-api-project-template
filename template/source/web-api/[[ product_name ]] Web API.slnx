@@ -1,0 +1,7 @@
+<Solution>
+    <Project Path="host/[[ root_namespace ]].Host.csproj" />
+    <Project Path="controllers/[[ root_namespace ]].Controllers.csproj" />
+    <Project Path="services/[[ root_namespace ]].Services.csproj" />
+    <Project Path="repositories/[[ root_namespace ]].Repositories.csproj" />
+    <Project Path="gateways/[[ root_namespace ]].Gateways.csproj" />
+</Solution>

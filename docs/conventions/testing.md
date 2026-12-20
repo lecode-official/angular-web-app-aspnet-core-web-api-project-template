@@ -4,16 +4,17 @@ This article covers how a change to the template is tested, locally and in conti
 
 ## Rendering Is the Test Suite
 
-The template has no test project of its own. Its test is a render: generate a project from the working tree, then run that project's own linters, exactly as a consumer would on day one. [Authoring](../project-template/authoring.md#verifying-a-change) has the commands.
+The template has no test project of its own. Its test is a render: generate a project from the working tree, then run that project's own linters and build, exactly as a consumer would on day one. [Authoring](../project-template/authoring.md#verifying-a-change) has the commands.
 
-A change is not done until a render of it is green. A render that fails its linters is a defect in the template, even when the failing file is one the change never touched, because it fails the same way in every project generated from now on.
+A change is not done until a render of it is green. A render that fails its linters or its build is a defect in the template, even when the failing file is one the change never touched, because it fails the same way in every project generated from now on.
 
 ## Which Renders to Run
 
 One render with the default answers catches most mistakes. A change that touches something an answer feeds needs more than one:
 
-- **A product name with spaces and a dot**, such as `Render.Test Web App`. It is the answer most likely to break a file name, a quoted shell command, or a link, so render with it whenever a change uses the product name.
+- **A product name with spaces and a dot**, such as `Render.Test Web App`. It is the answer most likely to break a file name, a quoted shell command, or a link, so render with it whenever a change uses the product name. For a change to the web API, render once with a root namespace of its own that contains a dot too, and leaves out the default's `WebApi` suffix, such as `Example.RenderTest`, since it names every project.
 - **Every answer a change branches on,** for a change inside an `[% if %]` block: every choice of a multiple-choice question, and both answers of a yes-or-no question. A change to `template/LICENSE` or `licenses/` is rendered once per license.
+- **Each serviced SDK band**, for a change to `template/global.json` or the workflows. `dotnet_sdk_version` is a free string, so render once with the newest version of each band its help text names (see [questions](../project-template/questions.md#dotnet_sdk_version)).
 - **An update, for a structural change.** When a file is moved, renamed or restructured, render a project from the last tag, commit it in its own Git repository, and run `copier update --vcs-ref HEAD` in it against your working tree. The conflicts you see there are the conflicts every consumer will see.
 - **The minimum Copier version, for a change that depends on how Copier behaves**, such as a new `_exclude` pattern or a new Copier setting. Render and update once more with the version `_min_copier_version` in [`copier.yml`](../../copier.yml) declares, for example through `uvx --from copier==<version> copier`, and update from the oldest release as well as from the last one. Copier's behavior on an update can depend on what the old release contained.
 
@@ -31,7 +32,7 @@ copier update --defaults --vcs-ref HEAD --conflict inline
 git status
 ```
 
-`git status` then shows what the update changed. None of it may be a file the template only creates (see [rendering and updating](../project-template/rendering-and-updating.md#files-the-template-only-creates)), no file may contain conflict markers, and the project still has to pass its linters.
+`git status` then shows what the update changed. None of it may be a file the template only creates (see [rendering and updating](../project-template/rendering-and-updating.md#files-the-template-only-creates)), no file may contain conflict markers, and the project still has to pass its linters and its build.
 
 After every render, check that no placeholder survived, and that none was rendered as a Python list (see [Markdown style](markdown-style.md)):
 
@@ -50,7 +51,7 @@ The [`Linters`](../../.github/workflows/linters.yml) workflow has one job:
 
 The [`Tests`](../../.github/workflows/tests.yml) workflow has two jobs:
 
-- **Render** renders the body without `--trust`, once per answer set of its matrix. The answer sets are the default answers, whose license is `UNLICENSED`; a product name with spaces and a dot, `Render.Test Web App`, with the MIT license and answers of its own for every question whose default is derived from another answer, and for both branch names, `trunk` and `next`; one set for each remaining license, so that together they cover every license; and the default answers once more with the minimum Copier version, the one `_min_copier_version` in [`copier.yml`](../../copier.yml) declares. Each render is checked for surviving placeholders and for link labels rendered as Python lists, then installed with `npm install` and linted, with Betterleaks installed through the same local action.
+- **Render** renders the body without `--trust`, once per answer set of its matrix. The answer sets are the default answers, whose license is `UNLICENSED` and whose SDK is `10.0.405`; a product name with spaces and a dot, `Render.Test Web App`, with the MIT license, the `10.0.116` SDK, and answers of its own for every question whose default is derived from another answer, among them the root namespace `Example.RenderTest`, and for both branch names, `trunk` and `next`; one set for each remaining license, so that together they cover every license and both serviced SDK bands; and the default answers once more with the minimum Copier version, the one `_min_copier_version` in [`copier.yml`](../../copier.yml) declares. Each render is checked for surviving placeholders and for link labels rendered as Python lists, then installed with `npm install` and linted, with Betterleaks installed through the same local action, and its web API is built with `dotnet build` in Release, with warnings treated as errors, so that a warning in the body, which every generated project would start with, fails the job.
 - **Tests Passed** fails unless every render job succeeded. It sums them up in a single check, so that branch protection requires this one check rather than every job of the matrix, and a new answer set needs no change to the rulesets.
 
 The workflow does not update a project rendered from the last release yet, since there is no release to update from before the first one.

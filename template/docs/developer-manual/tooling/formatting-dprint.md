@@ -2,7 +2,9 @@
 
 This article covers code formatting, which is owned entirely by [dprint](https://dprint.dev).
 
-Configuration lives in [`dprint.json`](../../../dprint.json). dprint formats Markdown, JSON, YAML and TOML. A plugin for a file type the repository has no use for can be removed, together with its configuration section.
+Configuration lives in [`dprint.json`](../../../dprint.json). dprint formats C# through the Roslyn plugin, XML — including `.csproj` and `.slnx`, which are explicitly associated with the markup plugin because their extensions are not recognized by default — and Markdown, JSON, YAML and TOML.
+
+The Roslyn plugin only drives whitespace, newlines, and indentation. It has no equivalent of the `csharp_style_*` or `dotnet_*` analyzer preferences. Those, and most of the structural conventions in [C# style](../conventions/csharp-style.md), are a matter of review instead. A plugin for a file type the repository has no use for can be removed, together with its configuration section.
 
 ## Running It
 
@@ -26,10 +28,13 @@ Because dprint is the single source of truth for formatting, the linters are con
 
 Several JSON files in this repository are authored as JSONC, with `//` comments and trailing commas, including files whose extension has to stay `.json` for the tool that reads them — [`.cspell.json`](../../../.cspell.json), `dprint.json` itself, and the `.vscode/*.json` files. Each one is listed explicitly in `json.jsonTrailingCommaFiles` in [`dprint.json`](../../../dprint.json).
 
+[`global.json`](../../../global.json) is one of the files in between. It carries `//` comments, and Visual Studio Code associates it with JSONC so that they are not reported as errors, but it is not listed in `jsonTrailingCommaFiles`, so dprint writes it without trailing commas. The same goes for the launch profile of the web API, `source/web-api/host/Properties/launchSettings.json`, whose comments `dotnet run` skips.
+
 Since `jsonTrailingCommaFiles` **replaces** the plugin's defaults rather than extending them, adding a new JSONC-style file means listing it there and keeping every existing entry in place. A file that is not listed has its trailing commas removed, which breaks nothing — but a file that *is* listed and is read by a strict JSON parser does break, which is why `.claude/settings.json` is deliberately absent from the list.
 
 ## Related
 
 - [Line length](../conventions/line-length.md) — the 150-character limit dprint enforces, and where it is also a lower limit.
+- [C# style](../conventions/csharp-style.md) — what the Roslyn plugin does and does not decide.
 - [Git blame](../conventions/git-blame.md) — keeping a repository-wide reformat out of `git blame`.
 - [Tooling](README.md) — the full tool set.

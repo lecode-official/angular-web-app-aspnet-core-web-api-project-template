@@ -46,11 +46,15 @@
         // Package manager files
         "**/node_modules/",
         "**/package-lock.json",
+        "**/packages.lock.json",
 
         // Local environment configuration, which contains secrets and machine-specific values
         "**/.env",
         "**/*.example",
         "**/local.settings.json",
+
+        // Build output, which contains generated code that should not be spell-checked
+        "**/build/",
     ],
 
     // A list of dictionaries that should be added beyond the American English dictionary
@@ -105,6 +109,7 @@
     "words": [
         "ansi",
         "Anson",
+        "ASPNETCORE",
         "betterleaks",
         "betterleaksignore",
         "choosealicense",
@@ -133,6 +138,7 @@
         "libpeerconnection",
         "LINQ",
         "magick",
+        "Mapperly",
         "markdowntable",
         "mkdocs",
         "nuget",
