@@ -1,0 +1,42 @@
+<Project>
+    <!--
+        Imports the repository-wide "Directory.Build.props" at the repository root first, which MSBuild would not import on its own, because it stops
+        at the first "Directory.Build.props" it finds
+    -->
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <!--
+        Applies to every project of the web API; every one of them targets the same framework, enables nullable reference types and implicit usings,
+        writes the XML documentation file, without which a missing documentation comment on a public member would go unreported (see C# Style), and
+        restores with a lock file (see Dependency Management)
+    -->
+    <PropertyGroup>
+        <TargetFramework>[[ target_framework ]]</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+
+        <!-- The web API is deployed as an application, so none of its projects is ever packed as a NuGet package -->
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <Product>[[ product_name ]]</Product>
+        <Authors>[[ author ]]</Authors>
+        <Copyright>Copyright © [[ copyright_year ]] [[ copyright_holder ]]</Copyright>
+        <NeutralLanguage>en-US</NeutralLanguage>
+    </PropertyGroup>
+
+    <!--
+        Redirects "bin/" and "obj/" out of each project's own folder and into "build/web-api/<project folder name>/" at the repository root instead,
+        keeping the source tree free of build output (see Architecture); "$([System.IO.Path]::GetFileName(...))" reads each project's own directory
+        name at evaluation time, so this one file covers every project of the web API without listing them by name
+    -->
+    <PropertyGroup>
+        <ProjectFolderName>$([System.IO.Path]::GetFileName('$(MSBuildProjectDirectory)'))</ProjectFolderName>
+        <BaseOutputPath>$(MSBuildThisFileDirectory)../../build/web-api/$(ProjectFolderName)/bin/</BaseOutputPath>
+        <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../build/web-api/$(ProjectFolderName)/obj/</BaseIntermediateOutputPath>
+    </PropertyGroup>
+</Project>

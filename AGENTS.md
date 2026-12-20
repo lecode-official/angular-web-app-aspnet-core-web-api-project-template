@@ -37,6 +37,7 @@ The template is kept in sync with the other project templates of its author, as 
 - **What a project does by hand when it updates to a release** → [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md).
 - **The template's own continuous integration, `.github/workflows/linters.yml`, `.github/workflows/tests.yml`, `.github/workflows/pull-requests.yml`, `.github/workflows/dependabot-security-updates.yml`, and `.github/workflows/release.yml`** → [docs/conventions/testing.md](docs/conventions/testing.md#continuous-integration).
 - **Dependabot, keeping the root's and the body's tools in step with each other, or the Copier version the workflow pins** → [docs/conventions/dependency-management.md](docs/conventions/dependency-management.md).
+- **C# in the body, and placeholders in code** → [docs/conventions/csharp-style.md](docs/conventions/csharp-style.md).
 - **Comments, or deciding where an explanation belongs** → [docs/conventions/comments-and-documentation.md](docs/conventions/comments-and-documentation.md).
 - **Markdown, including placeholders in body Markdown and tables** → [docs/conventions/markdown-style.md](docs/conventions/markdown-style.md).
 - **Line length, or a placeholder that changes a line's width** → [docs/conventions/line-length.md](docs/conventions/line-length.md).
@@ -60,7 +61,7 @@ The template is kept in sync with the other project templates of its author, as 
 **This is important.** A change here is not done until the documentation reflects it:
 
 - The documentation describes the template as it is, not as it is planned.
-- A new or changed question, default, or validator updates the tables in [docs/project-template/questions.md](docs/project-template/questions.md), including its validation rule and what it feeds.
+- A new or changed question, default, or validator updates the tables in [docs/project-template/questions.md](docs/project-template/questions.md), including its validation rule and what it feeds. A new SDK release raises the `dotnet_sdk_version` default and the bands in its help, and the SDK versions in the render matrix of `.github/workflows/tests.yml`.
 - A new license updates the table in [docs/project-template/licensing.md](docs/project-template/licensing.md) **and** `scripts/refresh-licenses.py`, and gets an entry in the render matrix of `.github/workflows/tests.yml`.
 - A renamed job that a ruleset requires (`Lint Template Repository`, `Tests Passed`, `Check Source Branch`) updates the branch protection script in [docs/development-setup/setting-up-github.md](docs/development-setup/setting-up-github.md#branch-protection).
 - A change that a generated project has to carry over by hand, such as a change to the read me, to the logo, or to another file the template only creates, adds a hint to `_message_after_update` in `copier.yml` and a step to the release's section of [docs/project-template/migration-guide.md](docs/project-template/migration-guide.md), as [writing the update message](docs/project-template/rendering-and-updating.md#writing-the-update-message) describes.

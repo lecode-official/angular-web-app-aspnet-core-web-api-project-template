@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+        The repositories layer, the per-entity persistence of the web API: each repository gives a collection-like view of one entity, implements the
+        repository interface the services layer owns for it, and combines the gateways it needs, keeping their data sources consistent, but holds no
+        business rules (see Architecture)
+    -->
+
+    <!-- Assembly Info -->
+    <PropertyGroup>
+        <AssemblyTitle>[[ product_name ]] Web API Repositories</AssemblyTitle>
+    </PropertyGroup>
+
+    <!-- Referenced Projects -->
+    <ItemGroup>
+        <!--
+            The reference to the services layer points against the direction of the calls on purpose, since the services layer owns the repository
+            interfaces that this layer implements
+        -->
+        <ProjectReference Include="../services/[[ root_namespace ]].Services.csproj" />
+        <ProjectReference Include="../gateways/[[ root_namespace ]].Gateways.csproj" />
+    </ItemGroup>
+</Project>

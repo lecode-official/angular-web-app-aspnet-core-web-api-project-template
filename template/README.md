@@ -4,6 +4,7 @@
 
 ## Project Structure
 
+- **[`source/web-api/`](source/web-api/)** — the web API, an ASP.NET Core solution with a host and one project per layer: controllers, services, repositories, and gateways. See [architecture](docs/developer-manual/architecture.md).
 - **[`docs/`](docs/README.md)** — the project documentation. Start with [`docs/README.md`](docs/README.md).
 - **[`design/`](design/)** — logo and brand assets. See the [logo design](docs/developer-manual/logo-design.md) guide that governs them.
 
@@ -11,11 +12,27 @@
 
 ### Developer Setup
 
-Working on [[ product_name ]] requires Git, Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. Visual Studio Code is recommended, and the GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
+Building and working on [[ product_name ]] requires Git, the .NET SDK at the exact version pinned in [`global.json`](global.json), Node.js with npm, which runs the linters and the code formatter, and Betterleaks, which scans for secrets. Visual Studio Code is recommended, and the GitHub CLI is optional. The [development setup](docs/developer-manual/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
+
+### Building
+
+```shell
+npm run build:web-api
+```
+
+The build settings every project shares live in the root `Directory.Build.props` and in `source/web-api/Directory.Build.props`, which also redirects every project's `bin` and `obj` into `build/web-api/<project folder name>/` instead of next to the source. See [architecture](docs/developer-manual/architecture.md).
+
+### Running
+
+```shell
+npm run start:web-api
+```
+
+runs the web API on <http://localhost:5100>.
 
 ### Dependencies
 
-Every dependency is pinned to an exact version — the dprint plugins, the linters, and Node.js itself. See [dependency management](docs/developer-manual/conventions/dependency-management.md).
+Every dependency is pinned to an exact version — NuGet packages, the dprint plugins, the linters, the .NET SDK, and Node.js itself. NuGet package versions are declared once, in `Directory.Packages.props`, and every project sets `RestorePackagesWithLockFile`, so a package change is followed by `dotnet restore` and the resulting `packages.lock.json` files are committed alongside it. See [dependency management](docs/developer-manual/conventions/dependency-management.md).
 
 ### Code Formatting & Linting
 
@@ -23,7 +40,7 @@ The project separates *formatting* from *linting*: a single formatter, [dprint](
 
 #### Formatting
 
-[dprint](https://dprint.dev) is configured in [`dprint.json`](dprint.json) and formats Markdown, JSON, YAML, and TOML. Visual Studio Code is set up to format on save. It can also be invoked manually:
+[dprint](https://dprint.dev) is configured in [`dprint.json`](dprint.json) and formats C#, XML (including `.csproj` and `.slnx`), Markdown, JSON, YAML, and TOML. Visual Studio Code is set up to format on save. It can also be invoked manually:
 
 ```shell
 # Formats the entire code base

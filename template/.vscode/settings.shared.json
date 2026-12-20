@@ -9,6 +9,8 @@
         "**/.cspell.json": "jsonc",
         "**/.vscode/*.json": "jsonc",
         "**/dprint.json": "jsonc",
+        "**/global.json": "jsonc",
+        "**/launchSettings.json": "jsonc",
         "LICENSE": "plaintext",
     },
 
@@ -17,6 +19,7 @@
         ".VSCodeCounter": true,
         "**/.DS_Store": true,
         "**/.git": true,
+        "**/build": true,
         "**/node_modules": true,
         "**/Thumbs.db": true,
     },
@@ -43,6 +46,7 @@
         ".VSCodeCounter": true,
         "**/.git/objects/**": true,
         "**/.git/subtree-cache/**": true,
+        "**/build": true,
     },
 
     // Excludes certain files from the search
@@ -53,12 +57,13 @@
     },
 
     // Configures the nesting of files that belong together in the explorer (the nested files are not expanded by default); this configuration nests
-    // all Node.js-related configuration files under the "package.json" file, and all linter and code formatter configuration files under the
-    // ".editorconfig" file
+    // all Node.js-related configuration files under the "package.json" file, and all linter, code formatter, and repository-wide build configuration
+    // files under the ".editorconfig" file
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.expand": false,
     "explorer.fileNesting.patterns": {
-        ".editorconfig": ".betterleaks.toml, .betterleaksignore, .copier-answers.yml, .cspell.json, .git-blame-ignore-revs, .gitattributes, .gitignore, .markdownlint.yml, .markdownlint-cli2.yaml, dprint.json",
+        ".editorconfig": ".betterleaks.toml, .betterleaksignore, .copier-answers.yml, .cspell.json, .git-blame-ignore-revs, .gitattributes, .gitignore, .markdownlint.yml, .markdownlint-cli2.yaml, Directory.Build.props, Directory.Packages.props, dprint.json, global.json",
+        "*.slnx": "*.Build.props",
         "launch.json": "launch.local.json, launch.shared.json",
         "package.json": ".nvmrc, package-lock.json",
         "README.md": "AGENTS.md, CHANGELOG.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CONTRIBUTORS.md, LICENSE, SECURITY.md, TODO.md",
@@ -108,6 +113,10 @@
 
     // Configures the Markdown linter MarkdownLint to use the custom configuration of this repository
     "markdownlint.configFile": "${workspaceFolder}/.markdownlint.yml",
+
+    // Points the C# extension at the solution explicitly; without it, the solution's location in "source/web-api/", not the repository root, can lead
+    // the extension to miss the solution and report a file as belonging to no project
+    "dotnet.defaultSolution": "source/web-api/[[ product_name ]] Web API.slnx",
 
     // Configures the code formatter dprint
     "dprint.verbose": true,

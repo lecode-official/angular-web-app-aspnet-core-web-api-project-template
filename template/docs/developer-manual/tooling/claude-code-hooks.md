@@ -4,7 +4,7 @@ This article covers the Claude Code hooks in [`.claude/settings.json`](../../../
 
 ## What the Hooks Do
 
-`PostToolUse` hooks run after `Edit`, `Write`, and `NotebookEdit`, and format or lint the changed file with dprint, MarkdownLint, or CSpell — whichever applies to that file's type and location.
+`PostToolUse` hooks run after `Edit`, `Write`, and `NotebookEdit`, and format or lint the changed file with dprint, MarkdownLint, or CSpell — whichever applies to that file's type and location. A `Stop` hook builds the solution of the web API before a session ends, so that a change which does not compile cannot quietly end a turn.
 
 A hook that finds a problem exits with the status code `2` and writes the tool's output to standard error. That combination is what makes the assistant read the finding and fix it, rather than the failure scrolling past unnoticed. The formatting hook is the exception: it rewrites the file in place and does not fail the turn, because there is nothing for anyone to decide.
 
@@ -18,13 +18,29 @@ Claude Code hands a hook its input as JSON on standard input, and every `PostToo
 
 ## Which Files Reach Which Hook
 
-Each hook filters by path before it does anything, so that an edit to a file the tool has no opinion about does not trip it. First of all, every hook ignores a file outside the project, `"$CLAUDE_PROJECT_DIR"/*`: an assistant also writes files elsewhere, such as scratch files or its own notes, and the project's linters have no business checking them, let alone failing the edit because of them. Inside the project:
+Each hook filters by path before it does anything, so that an edit to a build artifact, or to another file the tool has no opinion about, does not trip it. First of all, every hook ignores a file outside the project, `"$CLAUDE_PROJECT_DIR"/*`: an assistant also writes files elsewhere, such as scratch files or its own notes, and the project's linters have no business checking them, let alone failing the edit because of them. Inside the project:
 
-- **dprint** sees everything except `node_modules` and SVGs — it formats JSON, YAML and TOML as well as Markdown.
-- **MarkdownLint** sees `.md` files only, again except `node_modules`.
-- **CSpell** sees everything except `node_modules` and SVGs.
+- **dprint** sees everything except build output, `node_modules`, and SVGs — it is the only tool here that formats C#, XML, JSON, YAML and TOML as well as Markdown.
+- **MarkdownLint** sees `.md` files only, again except build output and `node_modules`.
+- **CSpell** sees everything except build output, `node_modules`, and SVGs.
+
+Build output means `"$CLAUDE_PROJECT_DIR"/build/*`, the project's own `build/` directory at the repository root, into which every project's `bin` and `obj` are redirected (see [architecture](../architecture.md#build-output)). The pattern is anchored to the project directory on purpose. A bare `*/build/*` would also match a directory named `build` anywhere in the source tree, which is source code like any other.
 
 Each `PostToolUse` hook also checks that its tool is installed, with a guard such as `[ -x node_modules/.bin/dprint ] || exit 0`, so that before the first `npm ci` a hook does nothing rather than fail every edit.
+
+## The `Stop` Hook Builds the Solution
+
+The `Stop` hook runs `dotnet build` against the solution of the web API, and fails the turn with the compiler's output when the build fails, so that the assistant fixes the error before it stops.
+
+It is guarded so that it does nothing when there is nothing to build, or nothing to build it with:
+
+```shell
+[ -f "source/web-api/[[ product_name ]] Web API.slnx" ] || exit 0; command -v dotnet >/dev/null 2>&1 || exit 0;
+```
+
+Without the first guard, a session that only touched documentation in a checkout whose solution has been renamed would end with a confusing build error rather than with a clean stop. The second one does the same for a machine without the .NET SDK.
+
+A build is used rather than a separate type check because in C# they are the same thing — the compiler is the type checker, so there is no cheaper check to run instead.
 
 ## When Adding a New Hook
 
@@ -39,3 +55,4 @@ Claude Code reads [`AGENTS.md`](../../../AGENTS.md) as its project instructions 
 - [Tooling](README.md) — the formatting and linting tools these hooks run.
 - [`AGENTS.md`](../../../AGENTS.md) — the rules an assistant follows beyond what a hook can enforce.
 - [Installing the tools](../development-setup/installing-the-tools.md) — installing `jq` and the tools the hooks run.
+- [Architecture](../architecture.md) — why `build/` is excluded from every hook.

@@ -1,6 +1,7 @@
 # The tests of the template body (see docs/conventions/testing.md); it renders the body with several answer sets, and runs every generated project's
-# own linters, exactly as a consumer would; the template repository's own files are linted in "linters.yml"; neither workflow is part of the template
-# body; the name is the display name of the workflow, shown in the "Actions" tab of the GitHub repository and in the checks of a commit or pull request
+# own linters and build, exactly as a consumer would; the template repository's own files are linted in "linters.yml"; neither workflow is part of the
+# template body; the name is the display name of the workflow, shown in the "Actions" tab of the GitHub repository and in the checks of a commit or
+# pull request
 name: Tests
 
 # Defines the events that trigger this workflow; it runs on every pull request, including one from a fork, whose pushes happen in another repository,
@@ -33,14 +34,14 @@ env:
 # Defines the jobs that make up the workflow; every action is pinned to the full commit SHA of a release, with the version in a comment, because a tag
 # can be moved to point at different code, while a commit SHA cannot; Dependabot keeps the pins up to date (see .github/dependabot.yml)
 jobs:
-  # Renders the template body once per answer set and verifies the generated project; between them, the answer sets cover every license, a product
-  # name with spaces and a dot, the derived defaults of the product slug, the copyright holder, the maintainer's name, and the branch names as well as
-  # answers of their own, and the oldest Copier version the template supports
+  # Renders the template body once per answer set and verifies the generated project; between them, the answer sets cover every license, both serviced
+  # SDK bands, a product name with spaces and a dot, the derived defaults of the product slug, the root namespace, the copyright holder, the
+  # maintainer's name, and the branch names as well as answers of their own, and the oldest Copier version the template supports
   render:
     name: Render (${{ matrix.name }})
     runs-on: ubuntu-latest
 
-    # Stops a run that hangs instead of letting it use up the default limit of six hours; a render with its linters takes a few minutes
+    # Stops a run that hangs instead of letting it use up the default limit of six hours; a render with its linters and its build takes a few minutes
     timeout-minutes: 30
 
     strategy:
@@ -48,16 +49,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The default answers, which leave every question that has a default to it, including the license, "UNLICENSED"
+          # The default answers, which leave every question that has a default to it, including the license, "UNLICENSED", and the SDK, the newest
+          # band
           - name: Default Answers
             product_name: Render Test
 
-          # A product name with spaces and a dot, which is the answer most likely to break a file name, a quoted command, or a link, and answers of
-          # their own for every question whose default is derived from another answer or is a branch name, since the branch names end up in the
-          # editor settings and the documentation
+          # A product name with spaces and a dot, which is the answer most likely to break a file name, a quoted command, or a link, answers of their
+          # own for every question whose default is derived from another answer or is a branch name, since the branch names end up in the editor
+          # settings and the documentation, a root namespace with a dot and without the default's suffix, which names every project, and the other
+          # serviced SDK band
           - name: Spaces and Dots
             product_name: Render.Test Web App
             product_slug: render-test
+            root_namespace: Example.RenderTest
+            dotnet_sdk_version: 10.0.116
             copyright_holder: Continuous Integration Contributors
             maintainer_name: Continuous Integration Maintainers
             default_branch: trunk
@@ -96,6 +101,8 @@ jobs:
     env:
       PRODUCT_NAME: ${{ matrix.product_name || 'Render Test' }}
       PRODUCT_SLUG: ${{ matrix.product_slug }}
+      ROOT_NAMESPACE: ${{ matrix.root_namespace }}
+      DOTNET_SDK_VERSION: ${{ matrix.dotnet_sdk_version || '10.0.405' }}
       COPYRIGHT_HOLDER: ${{ matrix.copyright_holder }}
       MAINTAINER_NAME: ${{ matrix.maintainer_name }}
       DEFAULT_BRANCH: ${{ matrix.default_branch }}
@@ -139,6 +146,7 @@ jobs:
         run: |
           answers=()
           [ -n "$PRODUCT_SLUG" ] && answers+=(--data product_slug="$PRODUCT_SLUG")
+          [ -n "$ROOT_NAMESPACE" ] && answers+=(--data root_namespace="$ROOT_NAMESPACE")
           [ -n "$COPYRIGHT_HOLDER" ] && answers+=(--data copyright_holder="$COPYRIGHT_HOLDER")
           [ -n "$MAINTAINER_NAME" ] && answers+=(--data maintainer_name="$MAINTAINER_NAME")
           [ -n "$DEFAULT_BRANCH" ] && answers+=(--data default_branch="$DEFAULT_BRANCH")
@@ -150,6 +158,7 @@ jobs:
             --data author="Continuous Integration" \
             --data repository_url=https://github.com/lecode-official/render-test \
             --data maintainer_url=https://github.com/lecode-official \
+            --data dotnet_sdk_version="$DOTNET_SDK_VERSION" \
             "${answers[@]}" \
             . "$RENDER_DIRECTORY"
 
@@ -168,11 +177,17 @@ jobs:
           fi
           exit $status
 
-      # Installs Node.js in the version the generated project pins in its ".nvmrc"
+      # Installs Node.js and the .NET SDK in the versions the generated project pins in its ".nvmrc" and "global.json"; the SDK differs between the
+      # answer sets
       - name: Set Up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ${{ env.RENDER_DIRECTORY }}/.nvmrc
+
+      - name: Set Up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: ${{ env.RENDER_DIRECTORY }}/global.json
 
       # Installs the pinned release of Betterleaks, which the generated project's "npm run lint" runs, but which is not an npm package, so
       # "npm install" does not install it (see docs/tooling/secret-scanning-betterleaks.md)
@@ -186,9 +201,17 @@ jobs:
           npm install
           npm run lint
 
-  # Sums up every render job in a single check, so that a ruleset requires this one check rather than every job of the matrix, which would have to be
-  # updated whenever an answer set is added (see docs/development-setup/setting-up-github.md); it runs even when a job it needs failed, since a skipped
-  # job would count as a passed check
+      # Builds the solution of the web API, which "dotnet build" finds as the only solution file in its directory, whatever the product is called
+      # it; the Release configuration is what the generated project is deployed in, and "--warnaserror" fails the build on any warning, such as a
+      # missing documentation comment, since a warning in the body is one that every generated project starts with
+      - name: Build Generated Project
+        if: ${{ !cancelled() }}
+        working-directory: ${{ env.RENDER_DIRECTORY }}
+        run: dotnet build source/web-api --configuration Release --warnaserror
+
+  # Sums up every render job in a single check, so that a ruleset requires this one check rather than every job of the matrix, which would have to
+  # be updated whenever an answer set is added (see docs/development-setup/setting-up-github.md); it runs even when a job it needs failed, since a
+  # skipped job would count as a passed check
   result:
     name: Tests Passed
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 # Installing the Tools
 
-This article covers what to install before working on, linting, or formatting [[ product_name ]] locally. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
+This article covers what to install before building, running, linting, or formatting [[ product_name ]] locally. Installation instructions are kept general here. Each tool links to its official instructions, which cover every operating system and stay up to date.
 
 Not every section is needed for every task: Python is only needed to install Betterleaks on Windows and Linux, `jq` only to let the Claude Code hooks run, and the GitHub CLI only to run the scripts that work on GitHub directly.
 
@@ -49,6 +49,23 @@ npm run lint
 - **Linux:** with [pipx](https://pipx.pypa.io/), `pipx install betterleaks-cli`. It installs the same package as on Windows, but as an isolated command-line tool, which a distribution that locks down its system Python still allows.
 
 Without it, `npm run lint` fails (see [secret scanning](../tooling/secret-scanning-betterleaks.md)).
+
+## .NET SDK
+
+Install the exact .NET SDK version pinned in [`global.json`](../../../global.json) from the [.NET downloads page](https://dotnet.microsoft.com/download). `global.json` sets `rollForward` to `disable`, so a mismatched version fails outright rather than silently substituting a different one.
+
+Once the SDK is installed, restore the web API's NuGet packages, at the versions locked in each project's `packages.lock.json`:
+
+```shell
+dotnet restore "source/web-api/[[ product_name ]] Web API.slnx"
+```
+
+Then build the web API, and run it on <http://localhost:5100>:
+
+```shell
+npm run build:web-api
+npm run start:web-api
+```
 
 ## jq for the Claude Code Hooks
 

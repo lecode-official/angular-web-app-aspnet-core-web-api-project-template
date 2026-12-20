@@ -14,17 +14,18 @@ This is the documentation for the template itself: how it is laid out, what it a
    2. [Setting up GitHub](development-setup/setting-up-github.md) — the labels, the repository settings, and the optional branch protection, as scripts.
    3. [Setting up Visual Studio Code](development-setup/setting-up-visual-studio-code.md) — installing the editor and its extensions.
 3. [Conventions](conventions/README.md) — how the files on both sides of the split are written.
-   1. [Comments and Documentation](conventions/comments-and-documentation.md) — what the root and the body each explain, and how.
-   2. [Markdown Style](conventions/markdown-style.md) — the shared Markdown rules, and placeholders in body Markdown.
-   3. [Line Length](conventions/line-length.md) — the 150-character limit, and what a placeholder does to it.
-   4. [File and Naming Conventions](conventions/file-and-naming-conventions.md) — naming files, and placeholders in paths.
-   5. [Commit Messages](conventions/commit-messages.md) — the 50/72 rule, AI disclosure, and tag messages.
-   6. [Git Workflow](conventions/git-workflow.md) — the branches and their names, rebasing, tags, and who runs which Git command.
-   7. [GitHub Workflow](conventions/github-workflow.md) — issues, labels, milestones, pull requests, and releases.
-   8. [Versioning](conventions/versioning.md) — the template's version, and its tags.
-   9. [Changelog](conventions/changelog-entries.md) — recording each release, and the date of an unreleased one.
-   10. [Dependency Management](conventions/dependency-management.md) — exact pins, and keeping the tools of the root and the body in step.
-   11. [Testing](conventions/testing.md) — rendering as the test suite.
+   1. [C# Style](conventions/csharp-style.md) — styling the C# in the template body, and placeholders in code.
+   2. [Comments and Documentation](conventions/comments-and-documentation.md) — what the root and the body each explain, and how.
+   3. [Markdown Style](conventions/markdown-style.md) — the shared Markdown rules, and placeholders in body Markdown.
+   4. [Line Length](conventions/line-length.md) — the 150-character limit, and what a placeholder does to it.
+   5. [File and Naming Conventions](conventions/file-and-naming-conventions.md) — naming files, and placeholders in paths.
+   6. [Commit Messages](conventions/commit-messages.md) — the 50/72 rule, AI disclosure, and tag messages.
+   7. [Git Workflow](conventions/git-workflow.md) — the branches and their names, rebasing, tags, and who runs which Git command.
+   8. [GitHub Workflow](conventions/github-workflow.md) — issues, labels, milestones, pull requests, and releases.
+   9. [Versioning](conventions/versioning.md) — the template's version, and its tags.
+   10. [Changelog](conventions/changelog-entries.md) — recording each release, and the date of an unreleased one.
+   11. [Dependency Management](conventions/dependency-management.md) — exact pins, and keeping the tools of the root and the body in step.
+   12. [Testing](conventions/testing.md) — rendering as the test suite.
 4. [Tooling](tooling/README.md) — the tools used to work on the template.
    1. [Visual Studio Code Integration](tooling/editor-integration.md) — the root's shared and local editor configuration.
    2. [Code Formatting (dprint)](tooling/formatting-dprint.md) — the root's formatter.

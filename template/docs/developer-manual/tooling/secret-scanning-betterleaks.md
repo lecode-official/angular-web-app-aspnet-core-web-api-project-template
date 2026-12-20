@@ -33,7 +33,7 @@ The prefilter also skips `.git/`, since the history is scanned on its own, and B
 
 A finding is a real secret until proven otherwise.
 
-- **A secret that was never committed:** remove it from the file, and move it where it belongs, such as an environment variable, a `.env` file, or a secret of the repository on GitHub.
+- **A secret that was never committed:** remove it from the file, and move it where it belongs, such as an environment variable, a `.env` file, the .NET user secrets, or a secret of the repository on GitHub.
 - **A secret that was committed or pushed:** revoke it with the service that issued it, and replace it, before anything else. Rewriting the history afterwards does not make it secret again, since every clone and every fork still has it. Once it is revoked, add its fingerprint to `.betterleaksignore`, as for a false positive.
 - **A false positive,** such as a test value that only looks like a key: mark the line with a `betterleaks:allow` comment. Where the line cannot be changed, run `betterleaks fingerprint`, paste the value when it asks for it, which it does not echo, and add the fingerprint it prints to `.betterleaksignore`, one per line, with a comment line above it saying why.
 

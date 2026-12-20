@@ -1,6 +1,6 @@
 # Angular Web App and ASP.NET Core Web API Project Template
 
-A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project with its read me, its documentation, its community files, its formatting and linting, and a placeholder logo.
+A [Copier](https://copier.readthedocs.io/) template for full-stack web apps with an Angular frontend and an ASP.NET Core web API. It is built in the open, and its first release will generate a repository with an Angular web app, an ASP.NET Core web API with a layered architecture on PostgreSQL, sign-in through a configurable OIDC provider, a local environment with Compose, a production setup, tests, a documentation website, and the linting, formatting, editor and continuous integration setup that goes with them. Until then, it renders a project with the ASP.NET Core solution of its web API, its read me, its documentation, its community files, its formatting and linting, and a placeholder logo.
 
 ## Generating a Project
 
@@ -12,7 +12,7 @@ copier copy gh:lecode-official/angular-web-app-aspnet-core-web-api-project-templ
 
 Copier asks a handful of questions and writes the rendered project into `my-new-web-app`. Every answer is validated, so an answer that would break the generated project is rejected with a message that says what is allowed. **No `--trust` flag is needed** — this template deliberately uses no tasks, no migrations and no Jinja extensions, so nothing runs on your machine during generation.
 
-Afterwards, Copier lists what to do before the first commit: create the Git repository, and install the npm packages. The template ships no lock file, so this first `npm install` writes `package-lock.json`. Commit it with the first commit, since every later install uses `npm ci`, which needs it. Everything else, from setting up GitHub to replacing the placeholders, is described in the generated project's own [first steps](template/docs/developer-manual/first-steps.md).
+Afterwards, Copier lists what to do before the first commit: create the Git repository, install the npm packages, and restore the NuGet packages. The template ships no lock files, so this first `npm install` writes `package-lock.json`, and `dotnet restore` writes a `packages.lock.json` per project. Commit all of them with the first commit, so that every later install and restore gets exactly the locked versions. Everything else, from setting up GitHub to replacing the placeholders, is described in the generated project's own [first steps](template/docs/developer-manual/first-steps.md).
 
 See [rendering and updating](docs/project-template/rendering-and-updating.md) for the full walkthrough, and [questions](docs/project-template/questions.md) for what each question means.
 
@@ -65,13 +65,14 @@ The [documentation index](docs/README.md) lists every article. It is split into 
 - **Copier 9.10.3 or newer**, the floor `copier.yml` declares with `_min_copier_version`. The template's continuous integration renders it with Copier 9.19.1, and with that floor.
 - **Git and Node.js**, to work on the template's own files, with the formatter and the linters that check them.
 - **Betterleaks**, which `npm run lint` runs to scan the files for secrets.
+- **The .NET SDK**, to build a rendered project's web API when verifying a change to the template body.
 - **The GitHub CLI**, optionally, to run the scripts that set up a repository on GitHub.
 
 The [development setup](docs/development-setup/README.md) covers installing all of it, setting up the repository on GitHub, and setting up Visual Studio Code.
 
 ## Continuous Integration
 
-Three workflows run on every pull request, and the first two also on every push to `main` and `development`. The [`Linters`](.github/workflows/linters.yml) workflow lints this repository's own files. The [`Tests`](.github/workflows/tests.yml) workflow renders the template body with several answer sets, which together cover every license, and runs each generated project's linters, exactly as a consumer would. The [`Pull Requests`](.github/workflows/pull-requests.yml) workflow checks that a pull request into `main` comes from `development`, and the [`Dependabot Security Updates`](.github/workflows/dependabot-security-updates.yml) workflow points a Dependabot security update, which Dependabot opens against `main`, at `development` and labels it. The [`Release`](.github/workflows/release.yml) workflow tags a release and creates its GitHub Release once the release pull request is merged into `main`. [Testing](docs/conventions/testing.md#continuous-integration) covers what it checks, and why it does not replace rendering a change locally before pushing it.
+Three workflows run on every pull request, and the first two also on every push to `main` and `development`. The [`Linters`](.github/workflows/linters.yml) workflow lints this repository's own files. The [`Tests`](.github/workflows/tests.yml) workflow renders the template body with several answer sets, which together cover every license, and runs each generated project's linters and build, exactly as a consumer would. The [`Pull Requests`](.github/workflows/pull-requests.yml) workflow checks that a pull request into `main` comes from `development`, and the [`Dependabot Security Updates`](.github/workflows/dependabot-security-updates.yml) workflow points a Dependabot security update, which Dependabot opens against `main`, at `development` and labels it. The [`Release`](.github/workflows/release.yml) workflow tags a release and creates its GitHub Release once the release pull request is merged into `main`. [Testing](docs/conventions/testing.md#continuous-integration) covers what it checks, and why it does not replace rendering a change locally before pushing it.
 
 ## Use of AI
 

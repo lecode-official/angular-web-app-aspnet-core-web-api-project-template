@@ -12,6 +12,7 @@
         "**/dotnet-tools.json": "jsonc",
         "**/dprint.json": "jsonc",
         "**/global.json": "jsonc",
+        "**/launchSettings.json": "jsonc",
         "LICENSE": "plaintext",
     },
 
@@ -58,11 +59,12 @@
 
     // Configures the nesting of files that belong together in the explorer (the nested files are not expanded by default); this configuration nests
     // all Node.js-related configuration files, and "package.json" itself, under the "copier.yml" file, which is what the template repository is
-    // about, and all linter and code formatter configuration files under the ".editorconfig" file
+    // about, and all linter, code formatter, and repository-wide build configuration files under the ".editorconfig" file, which also nests the ones
+    // in the template body
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.expand": false,
     "explorer.fileNesting.patterns": {
-        ".editorconfig": ".betterleaks.toml, .betterleaksignore, .copier-answers.yml, .cspell.json, .git-blame-ignore-revs, .gitattributes, .gitignore, .markdownlint.yml, .markdownlint-cli2.yaml, dprint.json, .globalconfig, global.json",
+        ".editorconfig": ".betterleaks.toml, .betterleaksignore, .copier-answers.yml, .cspell.json, .git-blame-ignore-revs, .gitattributes, .gitignore, .markdownlint.yml, .markdownlint-cli2.yaml, Directory.Build.props, Directory.Packages.props, dprint.json, .globalconfig, global.json",
         "*.slnx": "*.Build.props",
         "copier.yml": ".npmrc, .nvmrc, global.json, package-lock.json, package.json, properdocs.yml, requirements.txt",
         "launch.json": "launch.local.json, launch.shared.json",

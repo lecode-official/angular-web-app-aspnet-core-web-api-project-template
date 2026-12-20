@@ -20,15 +20,16 @@ copier copy --vcs-ref v1.0.0 gh:lecode-official/angular-web-app-aspnet-core-web-
 
 ## After Generating
 
-The generated project is complete, but it is not a Git repository yet, and it has no lock file. Copier's message after generating it lists the steps that have to happen before the first commit:
+The generated project is complete, but it is not a Git repository yet, and it has no lock files. Copier's message after generating it lists the steps that have to happen before the first commit:
 
 ```shell
 cd my-new-web-app
 git init --initial-branch=main
 npm install
+dotnet restore "source/web-api/My New Web App Web API.slnx"
 ```
 
-This is the one time `npm install` is right in a generated project. The template ships no `package-lock.json`, so `npm ci` has nothing to install from yet, and `npm install` resolves the pinned dependencies and writes the lock file. [Dependency management](../conventions/dependency-management.md#no-lock-files-in-the-body) explains why the template does not ship it. **Commit the lock file with the first commit**, since every later install uses `npm ci`, which needs it.
+This is the one time `npm install` is right in a generated project. The template ships no `package-lock.json`, so `npm ci` has nothing to install from yet, and `npm install` resolves the pinned dependencies and writes the lock file. `dotnet restore` does the same for the `packages.lock.json` of every project of the web API. [Dependency management](../conventions/dependency-management.md#no-lock-files-in-the-body) explains why the template does not ship them. **Commit all of the lock files with the first commit**, so that every later install and restore gets exactly the locked versions.
 
 Everything else is described in the generated project's own [first steps](../../template/docs/developer-manual/first-steps.md), which the message points to: publishing the project on GitHub and setting up its labels and its repository settings, and replacing the placeholder documentation and logo. The steps live in the project, rather than in this article, so that they stay readable there after the terminal is closed.
 

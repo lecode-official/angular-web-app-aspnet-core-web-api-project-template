@@ -12,7 +12,7 @@ The language dictionaries are `en-us`, `de-DE`, `es-ES`, and `fr-FR`, together w
 
 ## Ignored Paths and Custom Words
 
-Dependencies are ignored, along with the lock file, SVGs, local environment files, and operating-system file-preview databases. `.cspell.json` ignores itself, because it contains the `flagWords` that are always treated as errors and would otherwise report itself as full of spelling mistakes.
+Build output and dependencies are ignored, along with lock files, SVGs, local environment files, and operating-system file-preview databases. `.cspell.json` ignores itself, because it contains the `flagWords` that are always treated as errors and would otherwise report itself as full of spelling mistakes.
 
 The `words` list starts out with only the vocabulary of the toolchain — tool names, extension publishers, configuration keys. The project's own domain vocabulary is added to it as the code and the documentation need it.
 

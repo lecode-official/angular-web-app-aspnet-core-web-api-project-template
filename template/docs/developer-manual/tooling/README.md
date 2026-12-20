@@ -15,9 +15,10 @@ Formatting and linting are kept strictly separate: **one formatter owns all form
 
 ## The Tools
 
-- **Formatting:** [dprint](formatting-dprint.md), which covers Markdown, JSON, YAML, and TOML.
+- **Formatting:** [dprint](formatting-dprint.md), which covers C#, XML (including `.csproj` and `.slnx`), Markdown, JSON, YAML, and TOML.
 - **Linting:** [MarkdownLint](linting-markdownlint.md) for the documentation, and [CSpell](spell-checking-cspell.md) for spelling across the whole repository.
 - **Secret scanning:** [Betterleaks](secret-scanning-betterleaks.md), which finds API keys, tokens, and passwords in the working tree and in the Git history, before they are pushed.
+- **Compiling:** the .NET SDK itself. There is no separate type-check step, because the compiler *is* the type check — `dotnet build` is what catches a type error.
 
 ## Where the Configuration Lives
 
@@ -38,9 +39,11 @@ The one exception is [`.github/.markdownlint.yml`](../../../.github/.markdownlin
 ```shell
 npm run format     # format the whole repository with dprint
 npm run lint       # dprint check, then MarkdownLint, then CSpell, then Betterleaks
+npm run build:web-api   # build the solution of the web API
+npm run start:web-api   # run the web API
 ```
 
-Each check also has its own script: `lint:dprint`, `lint:markdownlint`, `lint:cspell`, and `lint:betterleaks`. The npm scripts are thin wrappers, so that a single command works the same on every developer's machine. The underlying `npx` invocations are equally fine to run directly.
+Each check also has its own script: `lint:dprint`, `lint:markdownlint`, `lint:cspell`, and `lint:betterleaks`. The npm scripts are thin wrappers, so that a single command works the same on every developer's machine. The underlying `dotnet` and `npx` invocations are equally fine to run directly.
 
 Every script is mirrored as a Visual Studio Code task — see [editor integration](editor-integration.md).
 
@@ -55,4 +58,4 @@ This `docs/` tree is Markdown, so MarkdownLint and CSpell check it and dprint fo
 ## Related
 
 - [Conventions](../conventions/README.md) — what the linters and reviewers enforce.
-- [Architecture](../architecture.md) — where the configuration files sit in the repository.
+- [Architecture](../architecture.md) — the projects these tools run against, and where the configuration files sit in the repository.

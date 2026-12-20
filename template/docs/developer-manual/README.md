@@ -1,6 +1,6 @@
 # Developer Manual
 
-This manual is for people working on the [[ product_name ]] codebase itself: where things live, how the repository is set up, how it is linted and formatted, and how changes are made.
+This manual is for people working on the [[ product_name ]] codebase itself: where things live, how the code is styled, how the project is built, linted, and formatted, and how changes are made.
 
 1. [First Steps](first-steps.md)
 2. [Architecture](architecture.md)
@@ -17,14 +17,16 @@ This manual is for people working on the [[ product_name ]] codebase itself: whe
    5. [Secret Scanning (Betterleaks)](tooling/secret-scanning-betterleaks.md)
    6. [Claude Code Hooks](tooling/claude-code-hooks.md)
 6. [Conventions](conventions/README.md)
-   1. [Markdown Style](conventions/markdown-style.md)
-   2. [Line Length](conventions/line-length.md)
-   3. [File and Naming Conventions](conventions/file-and-naming-conventions.md)
-   4. [Commit Messages](conventions/commit-messages.md)
-   5. [Git Workflow](conventions/git-workflow.md)
-   6. [Git Blame](conventions/git-blame.md)
-   7. [GitHub Workflow](conventions/github-workflow.md)
-   8. [Versioning](conventions/versioning.md)
-   9. [Changelog](conventions/changelog-entries.md)
-   10. [Dependency Management](conventions/dependency-management.md)
+   1. [C# Style](conventions/csharp-style.md)
+   2. [Comments and Documentation Comments](conventions/comments-and-documentation.md)
+   3. [Markdown Style](conventions/markdown-style.md)
+   4. [Line Length](conventions/line-length.md)
+   5. [File and Naming Conventions](conventions/file-and-naming-conventions.md)
+   6. [Commit Messages](conventions/commit-messages.md)
+   7. [Git Workflow](conventions/git-workflow.md)
+   8. [Git Blame](conventions/git-blame.md)
+   9. [GitHub Workflow](conventions/github-workflow.md)
+   10. [Versioning](conventions/versioning.md)
+   11. [Changelog](conventions/changelog-entries.md)
+   12. [Dependency Management](conventions/dependency-management.md)
 7. [Contributing](contribution-guide.md)
